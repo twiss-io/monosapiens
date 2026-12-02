@@ -23,7 +23,23 @@ Load `ms-vault` first. The question bank is in `references/questions.md`.
 | 3. Roots | `00-core/root.md`, `02-identity/story-bank/` | Life story in chapters; each strong story becomes a story-bank file |
 | 4. Current season | each pillar's `onboarding.md` and notes, `00-core/current-season.md` | 10 questions per pillar, any order |
 
-The person can start with any round or any pillar. Suggest Round 1 then Round 4 on their most pressing pillar if they have no preference, because a working clone matters more than a complete biography on day one.
+The person can start with any round or any pillar.
+
+## Three ways in (offer the quick start by default)
+
+**A. Quick start, day one (~30 min, ~25 questions).** Round 1 (5 questions), then ask "Which two parts of life need the most attention right now?" and do Round 4 for those two pillars (10 each). Finish with a 3-line reflection and set `onboarding_mode: drip` in `00-core/profile.md`. This makes the clone useful immediately: the brief, people cards and the wheel all start working.
+
+**B. Drip, every night (2 questions).** The evening journal (ms-rhythms) asks 2 onboarding questions after the journal questions, if `onboarding_mode: drip`:
+1. Pick the pillar with the lowest `onboarding_answered`; ties go to the order Time, People, Health, Work, Finance, Identity, Learning, Career, Brand, Faith, Lifestyle, Legacy.
+2. Ask the next unanswered questions for that pillar from `references/questions.md`, skipping any already answered by what the person has said in normal chat (check the pillar's notes first; if a question is clearly covered, mark it `(answered from chat)` in `onboarding.md` and count it).
+3. If the person says "not tonight", skip without comment. If they say "more", keep going.
+At 2 a night the 12 pillars finish in about two months.
+
+**C. Deep sessions, any time.** North star (Round 2) and Roots (Round 3) need a calm hour each. Offer them once the quick start is done, and again at most once a week ("Got an hour this weekend for your north star?"). Never drip these.
+
+## Learning from chat
+
+Anything the person says in normal conversation that answers an onboarding question counts. When `ms-capture` files such a fact, also log it in that pillar's `onboarding.md` as `(answered from chat)` and increment `onboarding_answered`.
 
 ## Procedure
 

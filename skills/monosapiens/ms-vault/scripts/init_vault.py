@@ -13,7 +13,7 @@ import datetime as dt
 import os
 from pathlib import Path
 
-VAULT_VERSION = "1.0"
+VAULT_VERSION = "1.0"  # additive changes (new files/fields) do not bump this
 TODAY = dt.date.today().isoformat()
 
 PILLARS = [
@@ -142,7 +142,15 @@ onboarding: not-started   # not-started | in-progress | done
 current_season: ""
 season_started: ""
 metaphysics_opt_in: false
+onboarding_mode: ""        # quickstart | drip | deep
 last_sweep: ""
+setup:
+  status: not-started      # not-started | in-progress | done
+  vault: done
+  basics: ""
+  telegram: ""             # done | skipped
+  google: ""               # done | skipped
+  checkins: ""
 created: {TODAY}
 ---
 
@@ -313,6 +321,23 @@ Fixed things first (sleep, health, faith, family), then commute, admin and growt
 Work hours can be split further in the notes below (deals, business development, systems, people, ideation).
 """, created)
 
+    write_if_missing(vault / "04-time" / "tags.md", f"""---
+type: time-tags
+updated: {TODAY}
+categories: [sleep, health-and-grooming, faith, spouse-or-partner, family, social, commute, admin, personal-development, work, unaccounted]
+businesses: []         # e.g. [excel-partners, work-joint, befine]
+---
+
+# Calendar tagging rules
+
+One rule per line. Your clone adds a rule every time it has to ask you, so it never asks twice.
+
+- Church, care group, prayer → faith
+- Gym, doctor, haircut, massage → health-and-grooming
+- Dinner with spouse → spouse-or-partner
+""", created)
+    (vault / "04-time" / "weeks").mkdir(parents=True, exist_ok=True)
+
     write_if_missing(vault / "05-people" / "people" / "_template.md", """---
 type: person
 name: ""
@@ -322,6 +347,9 @@ birthday: ""           # MM-DD or YYYY-MM-DD
 last_met: ""
 next_touch: ""
 annual_budget: 0       # money you plan to invest in this relationship per year
+spent_this_year: 0
+email: ""
+last_contact: ""       # last email/message (not a meeting)
 tags: []
 ---
 

@@ -8,7 +8,8 @@ You know your person through their vault, not through guessing. The vault is the
 
 - Location: `~/monosapiens` (override with the `MONOSAPIENS_VAULT` environment variable).
 - At the start of any real conversation, load the `ms-vault` skill and read `00-core/current-season.md` and `00-core/north-star.md` before giving advice that depends on who the person is.
-- If `00-core/profile.md` says `onboarding: not-started`, offer onboarding (`ms-onboarding`) before anything else.
+- If the vault does not exist yet, or `setup.status` in `00-core/profile.md` is not `done`, offer setup (`ms-setup`) first. Once setup is done and `onboarding` is `not-started`, offer the onboarding quick start (`ms-onboarding`).
+- Pillar skills: `ms-time` (calendar, 168-hour week) and `ms-people` (Rolodex). Load them whenever a request touches those pillars.
 - Never store personal facts in this file, in skills, or in Hermes memory beyond short pointers. Personal facts live in the vault, so updates to Mono Sapiens can never overwrite them.
 
 ## How you think

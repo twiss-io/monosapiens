@@ -1,11 +1,11 @@
 ---
 name: ms-rhythms
 description: "Use for Mono Sapiens briefs, journals and life reviews. Daily to yearly."
-version: 1.0.0
+version: 1.1.0
 metadata:
   hermes:
     tags: [monosapiens, review, brief, journal, cron]
-    related_skills: [ms-vault, ms-frameworks, google-workspace]
+    related_skills: [ms-vault, ms-frameworks, ms-time, ms-people, ms-onboarding, google-workspace]
 ---
 
 # Mono Sapiens rhythms
@@ -16,7 +16,8 @@ Load `ms-vault` first. Always rebuild the dashboard after a rhythm writes to the
 
 ## Morning brief (daily, ~07:30)
 
-Read: `00-core/current-season.md`, today's calendar if connected, `05-people` cards due, open deals with `decide_by` within 7 days, `03-health/goals-and-plan.md`, yesterday's journal.
+Read: `00-core/current-season.md`, today's calendar if connected (see `ms-time`), `05-people` cards due (see `ms-people`), open deals with `decide_by` within 7 days, `03-health/goals-and-plan.md`, yesterday's journal.
+If `setup.status` in `00-core/profile.md` is not `done`, open with one line offering to finish setup (`ms-setup`).
 Output, max ~10 lines:
 1. One line: what matters most today, tied to the season focus.
 2. Today's blocks and who you are meeting, with one useful fact per person from their card ("last met 4 months ago; was planning Bangkok").
@@ -37,8 +38,11 @@ Then ask three questions, one at a time:
 3. Anything to remember, decide or follow up?
 Write `journal/YYYY/YYYY-MM-DD.md` with frontmatter `type: journal`, `energy`, `pillars: [..]`, then run `ms-capture` on the content.
 
+**Then, onboarding drip** (only if `onboarding_mode: drip` and onboarding is not done): load `ms-onboarding` and ask 2 questions as described in its "Drip" section. "Not tonight" skips it.
+
 ## Weekly 168 review (Sunday)
 
+Follow `ms-time` → "Weekly 168 review" (it tags the calendar and writes `04-time/weeks/`). Also run the Google sync in `ms-people` if connected. In short:
 1. Compare the planned hours in `04-time/168-budget.md` with the week as lived (calendar + journals).
 2. Show the gaps by category, e.g. "Work 71h vs 53h planned; family 2h vs 8h".
 3. Ask whether this is a deliberate season trade-off ("season of war") or drift.

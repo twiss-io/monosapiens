@@ -1,11 +1,20 @@
 name: monosapiens
-version: 0.1.0
+version: 0.2.0
 description: "Mono Sapiens: a 12-pillar digital clone (life OS) for one person. Personality, pillar skills, onboarding, rhythms and dashboard builder. Your data stays in your own vault (~/monosapiens) and is never part of this package."
 hermes_requires: ">=0.23.0"
 author: "Excel Partners"
 license: "Proprietary"
 
-env_requires: []
+# Optional: the clone works without these. `ms-setup` walks through them.
+env_requires:
+  - name: TELEGRAM_BOT_TOKEN
+    description: "Telegram bot for briefs and chatting on your phone. Easiest: desktop app → Messaging → Telegram → Create with QR."
+    required: false
+    default: ""
+  - name: TELEGRAM_ALLOWED_USERS
+    description: "Your numeric Telegram user ID, so only you can use the bot (get it from @userinfobot)."
+    required: false
+    default: ""
 
 # What updates replace. Everything else (vault, memories, sessions, keys) is yours and never touched.
 distribution_owned:

@@ -20,7 +20,7 @@ The vault is the clone's memory. Everything personal lives here, never in skills
 ```
 vault.yaml                 structure version (see Migrations)
 Home.md                    index (Obsidian start page)
-00-core/                   profile.md · north-star.md · root.md · current-season.md
+00-core/                   profile.md (alias, timezone, setup + onboarding status) · north-star.md · root.md · current-season.md
 01-faith/ … 12-legacy/     one folder per pillar
   README.md                pillar card: frontmatter score, onboarding_answered/total, updated
   onboarding.md            onboarding Q&A for that pillar
@@ -30,6 +30,8 @@ Home.md                    index (Obsidian start page)
 02-identity/story-bank/    one story per file
 02-identity/milestones.md  checkbox list: - [ ] Text (pillar: 10, target: 2027-06)
 04-time/168-budget.md      frontmatter `hours:` map, must total 168
+04-time/tags.md            calendar tagging rules (categories, businesses)
+04-time/weeks/YYYY-Www.md  weekly review: planned, actual, by_business
 journal/YYYY/YYYY-MM-DD.md daily entries, frontmatter: type: journal, energy: 1-10, pillars: [..]
 inbox/                     anything not yet sorted
 dashboard/index.html       generated; never edit by hand

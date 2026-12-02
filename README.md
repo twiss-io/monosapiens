@@ -8,15 +8,10 @@ This repo is a Hermes **profile distribution**. It contains the clone's personal
 
 ```bash
 hermes profile install github.com/twiss-io/monosapiens --alias
-monosapiens chat        # then say: "set up my vault" and "let's do onboarding"
+monosapiens chat        # then say: "set me up"
 ```
 
-Scheduled check-ins arrive paused. Turn on the ones you want:
-
-```bash
-monosapiens cron list
-monosapiens cron resume ms-morning-brief
-```
+Setup (`ms-setup`, ~15 min) creates your vault, sets your timezone, connects Telegram and Google Calendar/Gmail (both optional), and turns on the check-ins you want. Then it offers the onboarding quick start: ~30 minutes for the basics and your top two pillars, then 2 questions a night.
 
 ## Update
 
@@ -32,9 +27,12 @@ Replaces `SOUL.md`, the `monosapiens` skills, scripts and job definitions. Never
 |---|---|
 | `SOUL.md` | How the clone thinks and behaves |
 | `skills/monosapiens/ms-vault` | Vault layout, filing rules, migrations, `init_vault.py`, `build_dashboard.py` |
-| `skills/monosapiens/ms-onboarding` | 4-round onboarding, ~150 questions |
+| `skills/monosapiens/ms-setup` | First-run setup: vault, timezone, Telegram, Google, check-ins |
+| `skills/monosapiens/ms-onboarding` | Quick start, nightly drip, deep sessions; ~140 questions |
+| `skills/monosapiens/ms-time` | Calendar tagging, 168-hour week actual vs plan, meeting template, invite drafts |
+| `skills/monosapiens/ms-people` | Rolodex cards, last-met sync from Google, nudges, birthdays, gatherings |
 | `skills/monosapiens/ms-capture` | Files anything you share into the right pillars |
-| `skills/monosapiens/ms-rhythms` | Morning brief, evening journal + capture sweep, weekly 168, monthly people, quarterly audit |
+| `skills/monosapiens/ms-rhythms` | Morning brief, evening journal + capture sweep + onboarding drip, weekly 168, monthly people, quarterly audit |
 | `skills/monosapiens/ms-frameworks` | 168-hour week, Rolodex (FORM-HD), deal cards, gifting & stacking, AIOO, cash-flow tiers |
 | `scripts/` + `cron/jobs.json` | Triggers for the scheduled check-ins (delivered to the profile's Bot Chat) |
 

@@ -239,6 +239,15 @@ def collect(vault: Path) -> dict:
     budget_meta, _ = read(vault / "04-time" / "168-budget.md")
     hours = budget_meta.get("hours") or {}
     budget = [{"name": str(k), "hours": num(v)} for k, v in hours.items()] if isinstance(hours, dict) else []
+    actual, actual_week = {}, ""
+    weeks = sorted((vault / "04-time" / "weeks").glob("*.md"))
+    if weeks:
+        wmeta, _ = read(weeks[-1])
+        if isinstance(wmeta.get("actual"), dict):
+            actual = {str(k): num(v) for k, v in wmeta["actual"].items()}
+            actual_week = str(wmeta.get("week") or weeks[-1].stem)
+    for b in budget:
+        b["actual"] = actual.get(b["name"])
 
     # recent changes
     recent = []
@@ -268,6 +277,8 @@ def collect(vault: Path) -> dict:
         "journal": journal,
         "streak": streak,
         "budget": budget,
+        "actual_week": actual_week,
+        "setup": (profile.get("setup") or {}).get("status", "not-started") if isinstance(profile.get("setup"), dict) else "not-started",
         "recent": recent,
         "inbox": inbox,
     }
@@ -390,7 +401,9 @@ $('m-streak').textContent = D.streak + (D.streak === 1 ? ' day' : ' days');
 $('m-ver').textContent = 'v' + D.vault_version;
 $('today').textContent = new Date(D.today).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});
 $('built').textContent = 'Built ' + D.built + (D.inbox ? ` · ${D.inbox} item(s) in inbox to sort` : '');
-if (D.onboarding !== 'done') {
+if (D.setup !== 'done') {
+  $('banner').innerHTML = `<div class="banner"><b>Setup not finished.</b> Say <i>"set me up"</i> to your Mono Sapiens: vault, Telegram, Google Calendar and check-ins, about 15 minutes.</div>`;
+} else if (D.onboarding !== 'done') {
   $('banner').innerHTML = `<div class="banner"><b>Onboarding ${D.onboarding === 'in-progress' ? 'in progress' : 'not started'}.</b> Say <i>"let's do onboarding"</i> to your Mono Sapiens. Start with any pillar; each answer fills the ring around the wheel.</div>`;
 }
 
@@ -463,7 +476,8 @@ $('deals').innerHTML = D.deals.length ? D.deals.map(d=>`<div class="row"><span>$
 const tot = D.budget.reduce((a,b)=>a+b.hours,0);
 $('b-total').textContent = tot ? `${tot}/168 h planned` : '';
 $('budget').innerHTML = D.budget.map((b,i)=>`<i title="${esc(b.name)}: ${b.hours}h" style="flex-grow:${b.hours};background:${palette[(i*5)%12]}"></i>`).join('') || '';
-$('legend').innerHTML = D.budget.map((b,i)=>`<div><span style="background:${palette[(i*5)%12]}"></span>${esc(b.name)} ${b.hours}h</div>`).join('');
+$('legend').innerHTML = D.budget.map((b,i)=>`<div><span style="background:${palette[(i*5)%12]}"></span>${esc(b.name)} ${b.actual!=null?`<b style="color:${Math.abs(b.actual-b.hours)>b.hours*0.25?'var(--warm)':'var(--ink)'}">${b.actual}</b>/`:''}${b.hours}h</div>`).join('');
+if (D.actual_week) $('b-total').textContent += ` · actual ${D.actual_week}`;
 if (tot && tot!==168) $('legend').insertAdjacentHTML('afterend', `<div class="empty" style="margin-top:10px">Planned hours add up to ${tot}, not 168.</div>`);
 
 // ---- milestones ----
