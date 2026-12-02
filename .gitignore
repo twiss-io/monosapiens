@@ -1,0 +1,14 @@
+# Allowlist: ship only the Mono Sapiens package. Everything else in this
+# profile (keys, memory, sessions, caches, databases, machine settings) stays local.
+/*
+!/.gitignore
+!/README.md
+!/distribution.yaml
+!/SOUL.md
+!/scripts/
+!/cron/
+/cron/*
+!/cron/jobs.json
+!/skills/
+/skills/*
+!/skills/monosapiens/
