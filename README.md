@@ -388,4 +388,4 @@ python3 skills/monosapiens/ms-vault/scripts/build_dashboard.py --vault /tmp/ms-t
 
 ---
 
-*Mono Sapiens is built by Excel Partners on Hermes Agent. Proprietary; not for redistribution.*
+*Mono Sapiens is built by Axcel Partners on Hermes Agent. Proprietary; not for redistribution.*

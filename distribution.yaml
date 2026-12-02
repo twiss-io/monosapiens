@@ -2,7 +2,7 @@ name: monosapiens
 version: 0.3.0
 description: "Mono Sapiens: a 12-pillar digital clone (life OS) for one person. Personality, pillar skills, onboarding, rhythms and dashboard builder. Your data stays in your own vault (~/monosapiens) and is never part of this package."
 hermes_requires: ">=0.23.0"
-author: "Excel Partners"
+author: "Axcel Partners"
 license: "Proprietary"
 
 # Optional: the clone works without these. `ms-setup` walks through them.
