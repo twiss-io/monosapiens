@@ -143,6 +143,7 @@ current_season: ""
 season_started: ""
 metaphysics_opt_in: false
 onboarding_mode: ""        # quickstart | drip | deep
+dashboard: wheel           # wheel | command | today | constellation | journey | vision | scorecard | quest | garden | broadsheet
 last_sweep: ""
 setup:
   status: not-started      # not-started | in-progress | done
@@ -399,6 +400,12 @@ Fit with north star, cash-flow first vs equity upside, risk, who to do it with.
         src, dst = here / tool, vault / ".system" / tool
         if src.exists() and src.resolve() != dst.resolve():
             shutil.copy2(src, dst)
+    tsrc = here.parent / "dashboards"
+    tdst = vault / ".system" / "dashboards"
+    if tsrc.is_dir() and tsrc.resolve() != tdst.resolve():
+        tdst.mkdir(parents=True, exist_ok=True)
+        for f in tsrc.glob("*.html"):
+            shutil.copy2(f, tdst / f.name)
 
     write_if_missing(vault / "Home.md", """# Mono Sapiens
 

@@ -36,6 +36,17 @@ Replaces `SOUL.md`, the `monosapiens` skills, scripts and job definitions. Never
 | `skills/monosapiens/ms-frameworks` | 168-hour week, Rolodex (FORM-HD), deal cards, gifting & stacking, AIOO, cash-flow tiers |
 | `scripts/` + `cron/jobs.json` | Triggers for the scheduled check-ins (delivered to the profile's Bot Chat) |
 
-## Not yet included
+## Dashboards
 
-- The in-app desktop dashboard page (to be packaged as a plugin).
+Ten styles, all built from the same vault data, fully offline: **Flywheel, Command Center, Today, Constellation, Journey, Vision Board, Scorecard, Quest, Garden, Broadsheet**. Open `~/monosapiens/dashboard/gallery.html` to see them side by side, then tell your clone which one to use as your default.
+
+## Desktop app page (optional)
+
+`extras/desktop-plugin/monosapiens/plugin.js` adds a **Mono Sapiens** page to the Hermes desktop sidebar with a style picker. Install it once:
+
+```bash
+mkdir -p ~/.hermes/desktop-plugins/monosapiens
+cp extras/desktop-plugin/monosapiens/plugin.js ~/.hermes/desktop-plugins/monosapiens/
+```
+
+Then ⌘K → "Reload desktop plugins", open the page and choose your vault folder.

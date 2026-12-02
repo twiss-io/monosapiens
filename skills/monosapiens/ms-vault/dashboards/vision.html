@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mono Sapiens · Vision board</title>
+<style>
+:root{--bg:#1a1613;--ink:#f3ece0;--muted:#b9ad9b;--dim:#7d7365;--line:#3a322a;--warm:#e2b56f;--serif:Georgia,"Times New Roman",serif;--mono:ui-monospace,SFMono-Regular,Menlo,monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--hand:"Noteworthy","Segoe Print","Bradley Hand",Georgia,serif}
+*{box-sizing:border-box}
+html,body{margin:0;color:var(--ink);font-family:var(--sans);background:var(--bg)}
+body{min-height:100vh;padding:24px clamp(14px,3vw,38px) 30px;overflow-x:hidden;
+background:radial-gradient(circle at 20% 10%,rgba(226,181,111,.07),transparent 45%),radial-gradient(circle at 85% 70%,rgba(160,110,80,.08),transparent 50%),
+radial-gradient(rgba(255,235,200,.035) 1px,transparent 1.4px) 0 0/7px 7px,radial-gradient(rgba(0,0,0,.25) 1px,transparent 1.6px) 3px 4px/9px 9px,var(--bg)}
+.wrap{max-width:1320px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.k{font:10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+h1{margin:8px 0 4px;font:400 clamp(32px,5vw,56px)/1.02 var(--serif);letter-spacing:-.02em}
+h1 em{color:var(--warm)}
+.season{font:italic 16px var(--serif);color:var(--muted)}
+.meta{display:flex;gap:22px;flex-wrap:wrap}
+.meta div{font:10.5px var(--mono);color:var(--dim);letter-spacing:.06em;text-transform:uppercase}
+.meta b{display:block;font:500 20px var(--serif);color:var(--ink);margin-top:4px;letter-spacing:0;text-transform:none}
+.tag{display:inline-block;font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#1a1613;background:var(--warm);padding:3px 7px;border-radius:3px;margin-left:8px;vertical-align:middle}
+.banner{margin-top:14px;border:1px solid #4d402c;background:rgba(40,32,22,.8);color:#ecd9b3;padding:10px 14px;border-radius:6px;font-size:13px;line-height:1.5}
+.focus{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.focus span{font:12px var(--sans);color:var(--ink);background:rgba(255,240,215,.06);border:1px solid var(--line);padding:5px 10px;border-radius:20px}
+h2{font:400 22px var(--serif);margin:26px 0 12px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+h2 small{font:10.5px var(--mono);color:var(--dim);letter-spacing:.08em;text-transform:uppercase}
+/* masonry */
+.board{column-count:3;column-gap:16px}
+@media(min-width:1250px){.board{column-count:4}}
+@media(max-width:900px){.board{column-count:2}}
+.card{position:relative;break-inside:avoid;margin:0 0 16px;border-radius:10px;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.38),0 1px 0 rgba(255,255,255,.05) inset;
+opacity:0;transform:translateY(14px) rotate(var(--r,0deg));animation:in .7s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d,0s);display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate}
+@keyframes in{to{opacity:1;transform:translateY(0) rotate(var(--r,0deg))}}
+.card .art{position:absolute;inset:-14px;width:calc(100% + 28px);height:calc(100% + 28px);z-index:-2;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,8,6,0) 25%,rgba(10,8,6,.55) 62%,rgba(10,8,6,.86))}
+.card .body{padding:18px 18px 16px}
+.card .area{font:10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,244,225,.78)}
+.card q{display:block;quotes:none;margin:8px 0 12px;font:400 var(--fs,22px)/1.22 var(--serif);letter-spacing:-.01em;color:#fff8ec;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.card q::first-letter{color:var(--warm)}
+.hint{display:flex;align-items:center;gap:8px;font:10px var(--mono);color:rgba(255,244,225,.72)}
+.dots{display:flex;gap:3px}
+.dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.18);transform:scale(.3);transition:transform .4s,background .4s}
+.dots i.on{background:#ffe7bd}
+.go .dots i{transform:scale(1)}
+.ghost{border:1.5px dashed rgba(240,220,190,.22);box-shadow:none;background:rgba(255,240,215,.025);min-height:220px;justify-content:center;text-align:center}
+.ghost::after{display:none}
+.ghost q{color:var(--muted);font-size:20px}
+.ghost .area{color:var(--dim)}
+.ghost .plus{width:34px;height:34px;border-radius:50%;border:1.5px dashed rgba(240,220,190,.3);margin:0 auto 10px;display:grid;place-items:center;color:var(--dim);font:20px var(--serif)}
+/* notes */
+.notes{display:flex;gap:18px;flex-wrap:wrap;padding:10px 4px 6px}
+.note{position:relative;width:clamp(150px,18vw,200px);min-height:130px;padding:22px 14px 12px;color:#3a2f22;font:15px/1.35 var(--hand);
+box-shadow:0 8px 16px rgba(0,0,0,.35);transform:rotate(var(--r,0deg));opacity:0;animation:pin .6s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d,0s)}
+@keyframes pin{from{opacity:0;transform:translateY(-10px) rotate(var(--r,0deg)) scale(.96)}to{opacity:1;transform:rotate(var(--r,0deg))}}
+.note::before{content:"";position:absolute;top:7px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff9b8a,#b8392b 60%,#7a1f16);box-shadow:0 2px 3px rgba(0,0,0,.4)}
+.note small{display:block;margin-top:10px;font:9.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(58,47,34,.65)}
+.note.done{filter:saturate(.5);opacity:.75}
+.note.done span{text-decoration:line-through;text-decoration-color:rgba(58,47,34,.5)}
+.note.done::after{content:"✓ done";position:absolute;right:10px;top:8px;font:10px var(--mono);color:#3f6b45}
+.note.empty{background:rgba(255,240,215,.04)!important;color:var(--muted);border:1.5px dashed rgba(240,220,190,.2);box-shadow:none;width:min(100%,420px)}
+footer{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:10.5px var(--mono);color:var(--dim)}
+@media(max-width:640px){.board{column-count:1}.meta{gap:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card,.note{opacity:1;transform:rotate(var(--r,0deg))}.dots i{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <div class="k">Mono Sapiens · vision board <span id="demo"></span></div>
+    <h1 id="title">Your vision</h1>
+    <div class="season" id="season"></div>
+  </div>
+  <div class="meta">
+    <div>Declarations<b id="m-dec">0</b></div>
+    <div>Next steps<b id="m-ms">0</b></div>
+    <div>Avg pillar score<b id="m-avg">–</b></div>
+  </div>
+</header>
+<div id="banner"></div>
+<div class="focus" id="focus"></div>
+
+<h2>North star <small id="board-sub">who you are becoming</small></h2>
+<div class="board" id="board"></div>
+
+<h2>Next steps toward the vision <small id="ms-sub"></small></h2>
+<div class="notes" id="notes"></div>
+
+<footer><span id="built"></span><span>Private · built from files on this computer. Nothing here is sent anywhere.</span></footer>
+</div>
+
+<script>
+const D = __DATA__;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const arr = v => Array.isArray(v) ? v : [];
+const pillars = arr(D.pillars), stars = arr(D.north_star).filter(n => n && String(n.text||'').trim()), ms = arr(D.milestones).filter(m => m && String(m.text||'').trim());
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pid = p => String(p && p.id || '').padStart(2,'0');
+
+// ---- header ----
+$('title').innerHTML = D.alias ? `${esc(D.alias)}&#8217;s <em>vision</em>` : 'Your <em>vision</em>';
+$('season').textContent = D.season ? D.season : 'No season named yet. Say "set my season".';
+if (D.demo) $('demo').innerHTML = '<span class="tag">Sample data</span>';
+$('m-dec').textContent = stars.length;
+$('m-ms').textContent = ms.length ? `${ms.filter(m=>!m.done).length} open` : '0';
+const scored = pillars.filter(p => typeof p.score === 'number');
+$('m-avg').textContent = scored.length ? (scored.reduce((a,p)=>a+p.score,0)/scored.length).toFixed(1) + '/10' : 'not rated';
+$('built').textContent = 'Built ' + (D.built || '');
+if (D.setup !== 'done') $('banner').innerHTML = '<div class="banner"><b>Setup not finished.</b> Say <i>"set me up"</i> to your Mono Sapiens.</div>';
+else if (D.onboarding !== 'done') $('banner').innerHTML = `<div class="banner"><b>Onboarding ${D.onboarding === 'in-progress' ? 'in progress' : 'not started'}.</b> Say <i>"let's do onboarding"</i>. The identity round is where your north star gets written.</div>`;
+const focus = arr(D.focus).map(f => String(f||'').trim()).filter(f => f && !/^[#|>-]/.test(f)).slice(0,5);
+if (focus.length) $('focus').innerHTML = '<span class="k" style="margin-right:4px">This season</span>' + focus.map(f => `<span>${esc(f)}</span>`).join('');
+
+// ---- art ----
+const KINDS = [
+  ['waves', /health|body|fitness|longevity|swim|strong/],
+  ['bars', /financ|wealth|money|asset|income/],
+  ['circles', /people|relationship|family|marri|love|father|mother|friend/],
+  ['rays', /faith|spirit|inner|ministry|god|prayer/],
+  ['sunsea', /lifestyle|travel|fulfil|adventure|yacht|holiday/],
+  ['pages', /brand|author|book|writ|authority/],
+  ['skyline', /work|business|career|profession|opportunit|company/],
+  ['tree', /legacy|steward|giving|foundation|children/],
+  ['rings', /time|energy|hour/],
+  ['stars', /learn|skill|study|develop/],
+  ['peak', /identity|vision|purpose/]
+];
+const KIND_PILLAR = {rays:'01',peak:'02',waves:'03',rings:'04',circles:'05',stars:'06',skyline:'07',pages:'08',bars:'10',sunsea:'11',tree:'12'};
+function kindOf(area, text){
+  const a = String(area||'').toLowerCase(), t = String(text||'').toLowerCase();
+  for (const [k, re] of KINDS) if (re.test(a)) return k;
+  for (const [k, re] of KINDS) if (re.test(t)) return k;
+  return 'abstract';
+}
+function pillarFor(area, kind){
+  const w = String(area||'').toLowerCase().split(/[\s&,]+/)[0];
+  return (w && pillars.find(p => String(p.title||'').toLowerCase().split(/[\s&,]+/)[0] === w)) || pillars.find(p => pid(p) === KIND_PILLAR[kind]) || null;
+}
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const grad = (id, a, b, c) => `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/>${c?`<stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${c}"/>`:`<stop offset="1" stop-color="${b}"/>`}</linearGradient></defs><rect width="300" height="400" fill="url(#${id})"/>`;
+function art(kind, i, text){
+  const id = 'g' + i, t = String(text||'').toLowerCase(); let s = '';
+  if (kind === 'waves') {
+    s = grad(id,'#bfe3e0','#4f9aa6','#163f52') + `<circle cx="215" cy="80" r="30" fill="#fff4d6" opacity=".8"/>`;
+    for (let k = 0; k < 5; k++) { const y = 170 + k*38, a = 10 + k*3;
+      s += `<path d="M-20 ${y} Q 40 ${y-a} 80 ${y} T 180 ${y} T 280 ${y} T 380 ${y} V420 H-20Z" fill="#0f3a4c" opacity="${.16+k*.12}"/>`; }
+    s += `<g transform="translate(120 205)" fill="#fff8ec" opacity=".85"><circle cx="0" cy="0" r="8"/><path d="M6 -2 Q 34 -36 58 -4" stroke="#fff8ec" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-12 6 Q -40 8 -60 18" stroke="#fff8ec" stroke-width="4" fill="none" stroke-linecap="round" opacity=".6"/></g>`;
+  } else if (kind === 'bars') {
+    s = grad(id,'#29473a','#16281f') ;
+    for (let k = 0; k < 7; k++) { const h = 40 + k*k*5 + rnd()*14; s += `<rect x="${28+k*36}" y="${320-h}" width="24" height="${h+90}" rx="3" fill="#8fd1a4" opacity="${.18+k*.09}"/>`; }
+    s += `<path d="M30 300 L80 270 L120 280 L170 220 L210 200 L262 120" stroke="#ffe7bd" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M248 118 L264 116 L262 132" stroke="#ffe7bd" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="262" cy="118" r="34" fill="#ffe7bd" opacity=".08"/>`;
+  } else if (kind === 'circles') {
+    s = grad(id,'#f0c4b0','#b96a64','#4f2633') + `<circle cx="125" cy="150" r="70" fill="#fff1e6" opacity=".38"/><circle cx="180" cy="150" r="70" fill="#ffd9c4" opacity=".38"/>`;
+    if (/father|mother|child|kid|son|daughter|parent/.test(t)) s += `<circle cx="152" cy="232" r="26" fill="#fff1e6" opacity=".5"/>`;
+    s += `<circle cx="152" cy="150" r="118" fill="none" stroke="#fff1e6" stroke-opacity=".15" stroke-width="1"/>`;
+  } else if (kind === 'rays') {
+    s = grad(id,'#f6dca0','#c88d4a','#4d2f1f');
+    for (let k = -6; k <= 6; k++) s += `<path d="M150 -10 L${150 + k*42 - 14} 420 L${150 + k*42 + 14} 420Z" fill="#fff6dc" opacity="${.06 + (6-Math.abs(k))*.012}"/>`;
+    s += `<circle cx="150" cy="20" r="60" fill="#fff9e8" opacity=".55"/><circle cx="150" cy="20" r="110" fill="#fff9e8" opacity=".15"/>`;
+  } else if (kind === 'sunsea') {
+    s = grad(id,'#f7c59f','#e98a6b','#2c4a6b') + `<circle cx="150" cy="200" r="54" fill="#ffe2a8"/><rect y="200" width="300" height="220" fill="#244263"/>`;
+    for (let k = 0; k < 7; k++) s += `<rect x="${110 - k*6 + rnd()*10}" y="${212 + k*14}" width="${80 + k*12 - rnd()*20}" height="3" rx="1.5" fill="#ffe2a8" opacity="${.6 - k*.07}"/>`;
+    if (/yacht|boat|sail|sea|ocean/.test(t)) s += `<g transform="translate(222 196)" fill="#fff4e4"><path d="M0 0 L0 -50 L28 0Z" opacity=".9"/><path d="M-4 -4 L0 -40 L-20 -4Z" opacity=".7"/><path d="M-26 2 H36 L28 12 H-18Z"/></g>`;
+  } else if (kind === 'skyline') {
+    s = grad(id,'#3b3f74','#7a5b8c','#e0a07c');
+    let x = -6; while (x < 300) { const w = 22 + rnd()*30, h = 90 + rnd()*170; s += `<rect x="${x}" y="${400-h}" width="${w}" height="${h}" fill="#1c1b33" opacity=".92"/>`;
+      for (let wy = 400-h+12; wy < 390; wy += 16) for (let wx = x+5; wx < x+w-6; wx += 9) if (rnd() > .62) s += `<rect x="${wx}" y="${wy}" width="4" height="6" fill="#ffd89a" opacity=".75"/>`;
+      x += w + 3; }
+    s += `<circle cx="70" cy="70" r="2" fill="#fff"/><circle cx="230" cy="40" r="1.5" fill="#fff"/><circle cx="180" cy="90" r="1.2" fill="#fff" opacity=".7"/>`;
+  } else if (kind === 'tree') {
+    s = grad(id,'#dfe6c8','#8ea779','#3b4d35') + `<rect y="300" width="300" height="100" fill="#2f3b2a" opacity=".55"/>
+      <path d="M150 305 C 146 250 152 210 148 160 M148 210 C 130 190 120 180 104 170 M150 190 C 170 176 182 166 196 150" stroke="#4a3a2a" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <path d="M150 305 C 128 320 110 330 86 336 M150 305 C 170 322 190 330 216 338 M150 305 L150 350" stroke="#4a3a2a" stroke-width="4" fill="none" opacity=".5" stroke-linecap="round"/>`;
+    [[150,120,58],[100,160,40],[200,146,44],[124,104,36],[182,96,34]].forEach(([cx,cy,r]) => s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#55744a" opacity=".55"/>`);
+    s += `<circle cx="160" cy="110" r="5" fill="#f2c26b"/><circle cx="118" cy="150" r="4" fill="#f2c26b"/><circle cx="196" cy="140" r="4" fill="#f2c26b"/>`;
+  } else if (kind === 'pages') {
+    s = grad(id,'#28324f','#141a2c');
+    for (let k = 4; k >= 0; k--) s += `<g transform="translate(${150 + k*7 - 14} ${120 + k*7}) rotate(${-8 + k*4})"><rect x="-70" y="-60" width="140" height="190" rx="3" fill="#f5ead6" opacity="${.25 + (4-k)*.17}"/></g>`;
+    s += `<g transform="translate(136 120) rotate(-8)" stroke="#28324f" stroke-opacity=".35" stroke-width="2">${[0,1,2,3,4,5,6].map(k=>`<line x1="-54" x2="${40 - (k%3)*14}" y1="${-34 + k*16}" y2="${-34 + k*16}"/>`).join('')}</g>`;
+  } else if (kind === 'rings') {
+    s = grad(id,'#d7d2e8','#7c76a8','#2b2843');
+    for (let k = 1; k <= 6; k++) s += `<circle cx="150" cy="150" r="${k*22}" fill="none" stroke="#fff" stroke-opacity="${.32 - k*.04}" stroke-width="${k%2?1.5:.8}"/>`;
+    s += `<path d="M150 150 L150 82 M150 150 L196 170" stroke="#fff6e4" stroke-width="3" stroke-linecap="round"/><circle cx="150" cy="150" r="4" fill="#fff6e4"/>`;
+  } else if (kind === 'stars') {
+    s = grad(id,'#1f2a44','#3b3561');
+    const pts = []; for (let k = 0; k < 7; k++) pts.push([40 + rnd()*220, 40 + rnd()*240]);
+    s += `<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#ffe7bd" stroke-opacity=".35"/>` + pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="#fff3d6"/>`).join('');
+    for (let k = 0; k < 40; k++) s += `<circle cx="${rnd()*300}" cy="${rnd()*400}" r="${rnd()*1.2+.3}" fill="#fff" opacity="${rnd()*.6+.2}"/>`;
+  } else if (kind === 'peak') {
+    s = grad(id,'#283a5c','#6c86a8','#d9c4a4') + `<path d="M-10 330 L90 170 L130 220 L190 110 L310 320 V420 H-10Z" fill="#1d2a40" opacity=".85"/><path d="M190 110 L172 142 L186 136 L196 150 L208 134Z" fill="#f4efe6" opacity=".85"/><path d="M190 40 l4 10 l10 0 l-8 6 l3 10 l-9 -6 l-9 6 l3 -10 l-8 -6 l10 0z" fill="#ffe7bd"/>`;
+  } else {
+    const h = (i * 47) % 360;
+    s = `<rect width="300" height="400" fill="hsl(${h} 30% 28%)"/>` + [0,1,2,3].map(k => `<circle cx="${rnd()*300}" cy="${rnd()*400}" r="${60 + rnd()*90}" fill="hsl(${(h + k*30) % 360} 45% ${45 + k*6}%)" opacity=".35"/>`).join('');
+  }
+  return `<svg class="art" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s}</svg>`;
+}
+
+// ---- board ----
+const HEIGHTS = [380, 290, 340, 430, 300, 360, 270, 410];
+if (stars.length) {
+  $('board').innerHTML = stars.map((n, i) => {
+    seed = 7 + i * 131;
+    const kind = kindOf(n.area, n.text), p = pillarFor(n.area, kind), txt = String(n.text);
+    const sc = p && typeof p.score === 'number' ? Math.max(0, Math.min(10, Math.round(p.score))) : null;
+    const h = HEIGHTS[i % HEIGHTS.length] + Math.min(80, Math.max(0, txt.length - 50));
+    const fs = txt.length < 40 ? 27 : txt.length < 70 ? 23 : 20;
+    const r = ((i * 37) % 5 - 2) * .35;
+    const dots = Array.from({length: 10}, (_, k) => `<i class="${sc != null && k < sc ? 'on' : ''}"></i>`).join('');
+    const label = p ? String(p.title || '').split(/\s*&\s*/)[0] : '';
+    return `<article class="card" style="min-height:${h}px;--fs:${fs}px;--r:${r}deg;--d:${(i*.07).toFixed(2)}s" data-depth="${(.6 + ((i*29) % 9) / 10).toFixed(2)}">
+      ${art(kind, i, txt)}
+      <div class="body"><div class="area">${esc(n.area || (p && p.title) || 'Vision')}</div>
+      <q>${esc(txt)}</q>
+      <div class="hint">${p ? `<div class="dots">${dots}</div><span>${esc(label)} · ${sc != null ? sc + '/10 today' : 'not rated yet'}</span>` : '<span>No matching pillar</span>'}</div></div></article>`;
+  }).join('');
+} else {
+  $('board-sub').textContent = 'blank board, ready for you';
+  const g = [["Your first declaration goes here.", "Say: let's do my north star."], ["Write it in the present tense.", "\u201cI am…\u201d, \u201cI have…\u201d, \u201cI lead…\u201d"], ["One per area of life.", "Health, people, work, wealth, legacy…"]];
+  $('board').innerHTML = g.map((x, i) => `<article class="card ghost" style="min-height:${[300,240,270][i]}px;--d:${i*.12}s;--r:${[-.6,.4,-.2][i]}deg"><div class="body"><div class="plus">+</div><q>${esc(x[0])}</q><div class="area">${esc(x[1])}</div></div></article>`).join('');
+}
+requestAnimationFrame(() => setTimeout(() => $('board').classList.add('go'), reduce ? 0 : 350));
+
+// ---- milestones as pinned notes ----
+const NOTE = ['#fbe7a1', '#f8cfb4', '#cfe8cf', '#cfe0f2', '#f2d4e6'];
+const monthName = t => { const m = /^(\d{4})-(\d{2})/.exec(t || ''); if (!m) return ''; const d = new Date(+m[1], +m[2] - 1, 1); return d.toLocaleDateString(undefined, {month: 'short', year: 'numeric'}); };
+if (ms.length) {
+  const sorted = ms.slice().sort((a, b) => (a.done - b.done) || String(a.target || '9999').localeCompare(String(b.target || '9999')));
+  const done = ms.filter(m => m.done).length;
+  $('ms-sub').textContent = `${done} of ${ms.length} done`;
+  $('notes').innerHTML = sorted.slice(0, 10).map((m, i) => {
+    const p = pillars.find(x => pid(x) === String(m.pillar || '').padStart(2, '0'));
+    const sub = [p ? String(p.title || '').split(/\s*&\s*/)[0] : '', monthName(m.target) ? 'by ' + monthName(m.target) : ''].filter(Boolean).join(' · ');
+    return `<div class="note ${m.done ? 'done' : ''}" style="background:${NOTE[i % NOTE.length]};--r:${((i * 53) % 7 - 3) * .7}deg;--d:${(.25 + i * .06).toFixed(2)}s"><span>${esc(m.text)}</span>${sub ? `<small>${esc(sub)}</small>` : ''}</div>`;
+  }).join('');
+} else {
+  $('notes').innerHTML = `<div class="note empty" style="--d:.3s">No milestones pinned yet. They come from your north star: say <i>"let's do my north star"</i> and ask your clone to break each declaration into next steps.</div>`;
+}
+
+// ---- subtle parallax ----
+if (!reduce && stars.length && matchMedia('(hover: hover)').matches) {
+  const cards = [...document.querySelectorAll('.card[data-depth]')]; let mx = 0, my = 0, raf = 0;
+  addEventListener('mousemove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5;
+    if (!raf) raf = requestAnimationFrame(() => { raf = 0; cards.forEach(c => { const k = +c.dataset.depth * 12;
+      c.querySelector('.art').style.transform = `translate(${(-mx * k).toFixed(1)}px,${(-my * k).toFixed(1)}px)`; }); }); });
+}
+</script>
+</body>
+</html>

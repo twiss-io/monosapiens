@@ -51,6 +51,27 @@ Pillar folders: 01-faith, 02-identity, 03-health, 04-time, 05-people, 06-learnin
 7. After any change, rebuild the dashboard:
    `python3 ~/monosapiens/.system/build_dashboard.py`
 
+## Dashboards (10 styles)
+
+`build_dashboard.py` renders every style into `dashboard/<id>.html`, the person's default into `dashboard/index.html`, plus `dashboard/gallery.html` (all styles side by side) and `dashboard/data.json`.
+
+| id | Name | For people who… |
+|---|---|---|
+| wheel | Flywheel | think in the 12-pillar wheel |
+| command | Command Center | want every number at once |
+| today | Today | want a calm daily front door |
+| constellation | Constellation | think in connected ideas |
+| journey | Journey | are motivated by progress toward a goal |
+| vision | Vision Board | are driven by their declarations |
+| scorecard | Scorecard | like a printable report card |
+| quest | Quest | want to gamify life (XP, quests, stats) |
+| garden | Garden | want something gentle and organic |
+| broadsheet | Broadsheet | like reading their life as a newspaper |
+
+- To change the default: set `dashboard: <id>` in `00-core/profile.md`, rebuild, and tell them where it is. Suggest the gallery if they are unsure.
+- In the Hermes desktop app, the Mono Sapiens sidebar page has a View picker; it changes only that app view, not the default.
+- Templates live in `skills/monosapiens/ms-vault/dashboards/` (contract in `CONTRACT.md`). Never edit generated files in `dashboard/`.
+
 ## Setting up a new vault
 
 `python3 $HERMES_HOME/skills/monosapiens/ms-vault/scripts/init_vault.py` (on this machine `~/.hermes/profiles/monosapiens/skills/...`) creates any missing folders and files and refreshes the vault's copy of the tools in `.system/`. It never overwrites the person's notes, so it is safe to re-run, and it should be re-run after every Mono Sapiens update so the dashboard builder stays current.

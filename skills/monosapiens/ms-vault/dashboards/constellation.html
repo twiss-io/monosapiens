@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mono Sapiens · Constellation</title>
+<style>
+:root{--bg:#05070d;--card:#0b0f19cc;--line:#1c2335;--ink:#e9ecf4;--muted:#9aa3b8;--dim:#5d667c;--warm:#f0c674;--mono:ui-monospace,SFMono-Regular,Menlo,monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:radial-gradient(ellipse at 50% 30%,#0c1222 0%,#05070d 62%) fixed,var(--bg);color:var(--ink);font-family:var(--sans)}
+body{padding:22px clamp(12px,3vw,34px) 30px;overflow-x:hidden}
+.wrap{max-width:1500px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px}
+.k{font:10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+h1{margin:6px 0 0;font:400 clamp(26px,4vw,40px)/1.1 var(--serif);letter-spacing:-.02em}
+h1 i{color:var(--muted)}
+.meta{display:flex;gap:18px;flex-wrap:wrap}
+.meta div{font:11px var(--mono);color:var(--muted)}.meta b{display:block;color:var(--ink);font-weight:500;font-size:13px;margin-top:3px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.demo{display:inline-block;margin-left:8px;padding:2px 7px;border:1px solid #4b5571;border-radius:20px;font:9.5px var(--mono);letter-spacing:.1em;color:#b9c3dd;vertical-align:middle;text-transform:uppercase}
+.banner{margin-top:14px;border:1px solid #3c3626;background:#15130d;color:#ead7b0;padding:10px 14px;border-radius:6px;font-size:13px;line-height:1.5}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;margin-top:16px;align-items:start}
+.skybox{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#03050a;min-width:0}
+canvas{display:block;width:100%;touch-action:manipulation}
+.hint{position:absolute;left:12px;bottom:10px;font:10px var(--mono);color:var(--dim);pointer-events:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0;backdrop-filter:blur(4px)}
+.card .t{font:400 21px/1.2 var(--serif);margin:6px 0 8px}
+.card p{color:var(--muted);font-size:12.5px;line-height:1.55;margin:0 0 12px}
+.stat{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:8px 0;font:11.5px var(--mono);color:var(--muted)}
+.stat b{color:var(--ink);font-weight:500;text-align:right}
+.bar{height:4px;background:#151b2b;border-radius:3px;overflow:hidden;margin:2px 0 8px}.bar i{display:block;height:100%;width:0;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.conn{margin-top:10px}
+.conn .it{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.4;padding:6px 0;border-top:1px solid var(--line);cursor:pointer}
+.conn .it:hover{color:#fff}
+.conn .it small{display:block;font:10px var(--mono);color:var(--dim);margin-top:2px}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;margin-top:5px}
+.empty{color:var(--dim);font-size:12px;line-height:1.5;padding:10px;border:1px dashed var(--line);border-radius:6px;margin-top:8px}
+.empty i{color:var(--muted)}
+.chips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:12px}
+.chip{background:#0a0e18;border:1px solid var(--line);border-radius:7px;padding:8px 9px;color:var(--ink);text-align:left;cursor:pointer;font:inherit;min-width:0;transition:border-color .2s}
+.chip:hover,.chip.on{border-color:#56607c}
+.chip .n{font:10px var(--mono);color:var(--dim);display:flex;align-items:center;gap:6px}
+.chip .l{font-size:12px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font:10.5px var(--mono);color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+footer{margin-top:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:10.5px var(--mono);color:var(--dim);border-top:1px solid var(--line);padding-top:12px}
+@media(max-width:980px){.main{grid-template-columns:1fr}.chips{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:640px){.chips{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><div class="k">Mono Sapiens · constellation<span id="demo"></span></div><h1 id="hello">Your sky</h1></div>
+  <div class="meta">
+    <div>Season<b id="m-season">—</b></div>
+    <div>Onboarding<b id="m-onb">—</b></div>
+    <div>Stars<b id="m-stars">—</b></div>
+    <div>Vault<b id="m-ver">—</b></div>
+  </div>
+</header>
+<div id="banner"></div>
+<div class="main">
+  <div>
+    <div class="skybox" id="skybox"><canvas id="sky" aria-label="Star map of your twelve pillars and everything connected to them" role="img"></canvas><div class="hint" id="hint">hover or tap a star</div></div>
+    <div class="legend" id="legend"></div>
+    <div class="chips" id="chips"></div>
+  </div>
+  <aside class="card" id="card" aria-live="polite"></aside>
+</div>
+<footer><span id="built"></span><span>Private · built from files on this computer. Nothing here is sent anywhere.</span></footer>
+</div>
+<script>
+const D = __DATA__;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const arr = v => Array.isArray(v) ? v : [];
+const num = v => (typeof v === 'number' && isFinite(v)) ? v : null;
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const HUES = ['#c9b8ff','#9db4f0','#8fdca4','#f0c674','#f6a58f','#7fd8cc','#b4c6ff','#ef9fd0','#ffd58a','#a8e07a','#e2bb8e','#efe9d6'];
+const P = arr(D.pillars);
+const N = P.length || 12;
+const pid = p => parseInt(p && p.id, 10) || 0;
+const pad2 = n => String(n).padStart(2, '0');
+const idxOf = n => { const i = P.findIndex(p => pid(p) === n); return i >= 0 ? i : Math.min(n - 1, N - 1); };
+const IDENT = idxOf(2);
+function pillarForArea(area){
+  const a = String(area || '').toLowerCase().trim(); if (!a) return IDENT;
+  let i = P.findIndex(p => { const t = String(p.title || '').toLowerCase(); return t.startsWith(a) || a.startsWith(t); });
+  if (i < 0) i = P.findIndex(p => { const w = String(p.title || '').toLowerCase().split(/[\s&,]+/)[0]; return w && a.startsWith(w); });
+  return i < 0 ? IDENT : i;
+}
+const short = t => String(t || '').split(/\s*&\s*|\s+and\s+/i)[0];
+const fmtMonth = s => { const m = /^(\d{4})-(\d{2})/.exec(s || ''); if (!m) return ''; return new Date(+m[1], +m[2] - 1, 1).toLocaleDateString(undefined, {month:'short', year:'numeric'}); };
+
+// ---- header, banner ----
+const answered = P.reduce((a,p)=>a+(num(p.answered)||0),0), total = P.reduce((a,p)=>a+(num(p.total)||0),0);
+const onbPct = total ? answered/total : 0;
+$('hello').innerHTML = D.alias ? `${esc(D.alias)}<i>'s sky</i>` : 'Your sky';
+$('m-season').textContent = D.season || 'not set';
+$('m-season').title = D.season || '';
+$('m-onb').textContent = total ? `${answered}/${total} · ${Math.round(onbPct*100)}%` : 'not started';
+$('m-ver').textContent = D.vault_version ? 'v' + D.vault_version : '—';
+$('built').textContent = 'Built ' + (D.built || '—') + (D.inbox ? ` · ${D.inbox} item(s) in inbox to sort` : '');
+if (D.demo) $('demo').innerHTML = '<span class="demo">Sample data</span>';
+if (D.setup !== 'done') $('banner').innerHTML = `<div class="banner"><b>Setup not finished.</b> Say <i>"set me up"</i> to your Mono Sapiens.</div>`;
+else if (D.onboarding !== 'done') $('banner').innerHTML = `<div class="banner"><b>Onboarding ${D.onboarding === 'in-progress' ? 'in progress' : 'not started'}.</b> Say <i>"let's do onboarding"</i>. Every answer brightens a star.</div>`;
+
+// ---- nodes ----
+const nodes = [], sats = [];
+const me = {kind:'me', label: D.alias || 'You', r:20, color:'#fff6e0', ph:0};
+nodes.push(me);
+const pillarNodes = P.map((p,i) => {
+  const s = num(p.score);
+  const n = {kind:'pillar', i, p, label: short(p.title) || ('Pillar ' + (i+1)), color: HUES[i%12], score:s,
+    r: s == null ? 4.5 : 5 + s*1.05, alpha: s == null ? .32 : .55 + s*.045,
+    onb: num(p.total) ? Math.min(1, (num(p.answered)||0)/p.total) : 0, ph: i*1.7, delay: 80 + i*45};
+  nodes.push(n); return n;
+});
+function addSat(kind, pi, label, data){
+  if (pi < 0 || pi >= pillarNodes.length) return;
+  const n = {kind, pi, label, data, r: kind === 'ns' ? 4.2 : 3.4, color: {person:'#9fc3ff', deal:'#ffcf7a', ms:'#9be3a9', ns:'#ffffff'}[kind], ph: sats.length*2.3+.7, delay: 520 + sats.length*28};
+  sats.push(n); nodes.push(n);
+}
+const PEOPLE = idxOf(5), WORK = idxOf(9);
+arr(D.due).forEach(d => addSat('person', PEOPLE, d.name || 'Someone', d));
+arr(D.deals).forEach(d => addSat('deal', WORK, d.title || 'Untitled deal', d));
+arr(D.milestones).forEach(m => { const n = parseInt(m.pillar, 10); addSat('ms', n ? idxOf(n) : IDENT, m.text || 'Milestone', m); });
+arr(D.north_star).forEach(s => addSat('ns', pillarForArea(s.area), s.text || s.area || 'North star', s));
+$('m-stars').textContent = sats.length ? `${sats.length} linked` : 'none yet';
+const KIND = {person:'Person to reach', deal:'Open deal', ms:'Milestone', ns:'North star'};
+
+// ---- canvas & layout ----
+const cv = $('sky'), ctx = cv.getContext('2d'), box = $('skybox');
+let W = 0, H = 0, DPR = 1, cx = 0, cy = 0, R = 0, stars = null, t0 = performance.now();
+function rng(seed){ let s = seed >>> 0; return () => (s = (s*1664525 + 1013904223) >>> 0) / 4294967296; }
+function layout(){
+  const w = box.clientWidth; if (!w) return;
+  const h = Math.round(Math.max(440, Math.min(760, w*.68)));
+  if (w === W && h === H) return;
+  W = w; H = h; DPR = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = W*DPR; cv.height = H*DPR; cv.style.height = H + 'px';
+  cx = W/2; cy = H/2; R = Math.max(110, Math.min(W, H)/2 - (sats.length ? 92 : 64));
+  // background stars, prerendered
+  stars = document.createElement('canvas'); stars.width = cv.width; stars.height = cv.height;
+  const s = stars.getContext('2d'), rnd = rng(7); s.scale(DPR, DPR);
+  for (let k = 0; k < Math.round(W*H/2600); k++) {
+    const x = rnd()*W, y = rnd()*H, r = rnd() < .92 ? rnd()*.8+.2 : rnd()*1.2+.8;
+    s.fillStyle = `rgba(${200+rnd()*55|0},${205+rnd()*50|0},255,${.08+rnd()*.38})`;
+    s.beginPath(); s.arc(x, y, r, 0, 7); s.fill();
+  }
+  const g = s.createRadialGradient(cx, cy, 0, cx, cy, Math.max(W,H)*.6);
+  g.addColorStop(0, 'rgba(70,90,160,.10)'); g.addColorStop(1, 'rgba(0,0,0,0)'); s.fillStyle = g; s.fillRect(0, 0, W, H);
+  // targets
+  me.tx = cx; me.ty = cy;
+  pillarNodes.forEach((n,i) => { n.a = -Math.PI/2 + i*2*Math.PI/N; n.tx = cx + R*Math.cos(n.a); n.ty = cy + R*Math.sin(n.a); });
+  const by = {}; sats.forEach(n => (by[n.pi] = by[n.pi] || []).push(n));
+  Object.keys(by).forEach(k => {
+    const list = by[k], pn = pillarNodes[k], m = list.length, step = Math.min(.13, .44/Math.max(1, m-1) || .13);
+    list.forEach((n,j) => {
+      const a = pn.a + (j - (m-1)/2)*step*(m > 1 ? 1 : 0), rr = R + 40 + (j%2)*24 + (j%3===2?10:0);
+      n.tx = cx + rr*Math.cos(a); n.ty = cy + rr*Math.sin(a);
+    });
+  });
+  // light relaxation: satellites repel each other, spring back to their anchor
+  for (let it = 0; it < 40; it++) {
+    for (let a = 0; a < sats.length; a++) for (let b = a+1; b < sats.length; b++) {
+      const A = sats[a], B = sats[b], dx = B.tx - A.tx, dy = B.ty - A.ty, d = Math.hypot(dx, dy) || .01;
+      if (d < 22) { const f = (22 - d)/2/d; A.tx -= dx*f; A.ty -= dy*f; B.tx += dx*f; B.ty += dy*f; }
+    }
+    sats.forEach(n => { const pn = pillarNodes[n.pi], dx = n.tx - pn.tx, dy = n.ty - pn.ty, d = Math.hypot(dx, dy) || 1;
+      if (d < 34) { n.tx = pn.tx + dx/d*34; n.ty = pn.ty + dy/d*34; }
+      n.tx = Math.max(14, Math.min(W-14, n.tx)); n.ty = Math.max(14, Math.min(H-14, n.ty)); });
+  }
+  nodes.forEach(n => { if (n.sx == null) { n.sx = cx; n.sy = cy; } });
+  draw(performance.now());
+}
+new ResizeObserver(() => requestAnimationFrame(layout)).observe(box);
+
+// ---- interaction ----
+let hover = null, sel = me;
+function pos(n, now){
+  if (REDUCED || n.sx == null) return [n.tx || 0, n.ty || 0];
+  // time-based ease-out from the centre (deterministic, independent of frame rate)
+  const k = Math.min(1, Math.max(0, (now - t0 - (n.delay || 0))/1100)), e = 1 - Math.pow(1 - k, 3);
+  const bx = n.sx + (n.tx - n.sx)*e, by = n.sy + (n.ty - n.sy)*e;
+  const t = (now - t0)/1000, amp = n.kind === 'me' ? 1.2 : n.kind === 'pillar' ? 2.2 : 3.2;
+  return [bx + amp*Math.sin(t*.55 + n.ph), by + amp*Math.cos(t*.43 + n.ph*1.3)];
+}
+function hit(mx, my){
+  let best = null, bd = 1e9; const now = performance.now();
+  nodes.forEach(n => { const [x,y] = pos(n, now), d = Math.hypot(mx-x, my-y); if (d < Math.max(12, n.r+8) && d < bd) { bd = d; best = n; } });
+  return best;
+}
+cv.addEventListener('mousemove', e => { const r = cv.getBoundingClientRect(), h = hit(e.clientX-r.left, e.clientY-r.top);
+  if (h !== hover) { hover = h; cv.style.cursor = h ? 'pointer' : 'default'; renderCard(); if (REDUCED) draw(performance.now()); } });
+cv.addEventListener('mouseleave', () => { hover = null; renderCard(); if (REDUCED) draw(performance.now()); });
+cv.addEventListener('click', e => { const r = cv.getBoundingClientRect(), h = hit(e.clientX-r.left, e.clientY-r.top); select(h || me); });
+function select(n){ sel = n || me; hover = null; renderCard(); markChips(); if (REDUCED) draw(performance.now()); }
+const related = n => { if (!n) return null; const s = new Set([n]);
+  if (n.kind === 'pillar') sats.forEach(x => x.pi === n.i && s.add(x));
+  else if (n.kind !== 'me') s.add(pillarNodes[n.pi]); return s; };
+
+// ---- draw ----
+function glow(x, y, r, color, a){
+  const g = ctx.createRadialGradient(x, y, 0, x, y, r*3.2);
+  g.addColorStop(0, color); g.addColorStop(.25, color); g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.globalAlpha = a*.35; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r*3.2, 0, 7); ctx.fill();
+  ctx.globalAlpha = a; ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
+}
+function star4(x, y, r){ ctx.beginPath(); for (let k = 0; k < 8; k++) { const a = k*Math.PI/4 - Math.PI/2, rr = k%2 ? r*.38 : r*1.6; ctx.lineTo(x + rr*Math.cos(a), y + rr*Math.sin(a)); } ctx.closePath(); ctx.fill(); }
+function draw(now){
+  if (!W) return;
+  const el = (now - t0)/1000, focus = hover || (sel !== me ? sel : null), rel = related(focus);
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, W, H);
+  if (stars) { ctx.setTransform(1,0,0,1,0,0); ctx.drawImage(stars, 0, 0); ctx.setTransform(DPR, 0, 0, DPR, 0, 0); }
+  // twinkles
+  if (!REDUCED) { const rnd = rng(42); for (let k = 0; k < 26; k++) { const x = rnd()*W, y = rnd()*H, ph = rnd()*6; ctx.globalAlpha = .15 + .45*Math.max(0, Math.sin(el*.9 + ph)); ctx.fillStyle = '#dfe7ff'; ctx.fillRect(x, y, 1.4, 1.4); } ctx.globalAlpha = 1; }
+  const fade = REDUCED ? 1 : Math.min(1, (now - t0)/900);
+  const P2 = new Map(); nodes.forEach(n => P2.set(n, pos(n, now)));
+  const [mx, my] = P2.get(me);
+  // orbit
+  ctx.strokeStyle = 'rgba(150,170,230,.07)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.stroke();
+  // spokes
+  pillarNodes.forEach(n => { const [x,y] = P2.get(n), on = rel && rel.has(n);
+    ctx.strokeStyle = on ? 'rgba(255,240,210,.35)' : `rgba(150,170,230,${.06 + (n.score||0)*.008})`; ctx.setLineDash([2,5]);
+    ctx.beginPath(); ctx.moveTo(mx, my); ctx.lineTo(x, y); ctx.stroke(); });
+  ctx.setLineDash([]);
+  // flywheel loop 01 -> 12 -> 01
+  if (pillarNodes.length > 1) { ctx.globalAlpha = fade; ctx.strokeStyle = 'rgba(190,205,255,.22)'; ctx.lineWidth = .9; ctx.beginPath();
+    pillarNodes.forEach((n,i) => { const [x,y] = P2.get(n); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.closePath(); ctx.stroke(); ctx.globalAlpha = 1; }
+  // satellite edges
+  sats.forEach(n => { const [x,y] = P2.get(n), [px,py] = P2.get(pillarNodes[n.pi]), on = rel && rel.has(n);
+    ctx.strokeStyle = on ? 'rgba(255,255,255,.55)' : (rel ? 'rgba(150,170,230,.07)' : 'rgba(150,170,230,.2)'); ctx.lineWidth = on ? 1.1 : .8;
+    ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(x, y); ctx.stroke(); });
+  // onboarding arc around the person (overall) + per pillar
+  const ra = me.r + 9; ctx.lineWidth = 2; ctx.lineCap = 'round';
+  ctx.strokeStyle = 'rgba(255,255,255,.08)'; ctx.beginPath(); ctx.arc(mx, my, ra, 0, 7); ctx.stroke();
+  if (onbPct > 0) { ctx.strokeStyle = 'rgba(255,226,170,.75)'; ctx.beginPath(); ctx.arc(mx, my, ra, -Math.PI/2, -Math.PI/2 + 2*Math.PI*onbPct*fade); ctx.stroke(); }
+  // satellites
+  sats.forEach(n => { const [x,y] = P2.get(n), dim = rel && !rel.has(n) ? .3 : 1, hi = n === hover || n === sel;
+    ctx.globalAlpha = dim;
+    if (n.kind === 'ns') { ctx.fillStyle = '#fff'; ctx.shadowColor = '#fff'; ctx.shadowBlur = 8; star4(x, y, n.r*(hi?1.4:1)); ctx.shadowBlur = 0; }
+    else if (n.kind === 'ms' && !n.data.done) { ctx.strokeStyle = n.color; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.arc(x, y, n.r*(hi?1.5:1)+.6, 0, 7); ctx.stroke(); }
+    else glow(x, y, n.r*(hi?1.5:1), n.color, dim);
+    ctx.globalAlpha = 1;
+    if (hi || (rel && rel.has(n) && focus && focus.kind === 'pillar')) {
+      ctx.font = '11px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif'; ctx.fillStyle = 'rgba(233,236,244,.9)';
+      let s = String(n.label); if (s.length > 34) s = s.slice(0, 33) + '…';
+      const right = x >= cx; ctx.textAlign = right ? 'left' : 'right'; ctx.textBaseline = 'middle';
+      const tx = Math.max(4, Math.min(W-4, x + (right ? 9 : -9))); ctx.fillText(s, tx, y);
+    } });
+  // pillars
+  pillarNodes.forEach(n => { const [x,y] = P2.get(n), hi = n === hover || n === sel, dim = rel && !rel.has(n) ? .45 : 1;
+    const pulse = REDUCED || n.score == null ? 1 : 1 + .06*Math.sin(el*1.4 + n.ph);
+    glow(x, y, n.r*pulse*(hi?1.2:1), n.color, n.alpha*dim);
+    // onboarding ring arc
+    const rr = n.r + 6; ctx.lineWidth = 1.4; ctx.strokeStyle = 'rgba(255,255,255,.09)'; ctx.beginPath(); ctx.arc(x, y, rr, 0, 7); ctx.stroke();
+    if (n.onb > 0) { ctx.strokeStyle = n.color; ctx.globalAlpha = .75*dim; ctx.beginPath(); ctx.arc(x, y, rr, -Math.PI/2, -Math.PI/2 + 2*Math.PI*n.onb*fade); ctx.stroke(); ctx.globalAlpha = 1; }
+    // label, inside the ring
+    const lx = x - Math.cos(n.a)*(n.r + 22), ly = y - Math.sin(n.a)*(n.r + 22);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.globalAlpha = fade*(hi ? 1 : .55 + .45*dim);
+    ctx.font = '9.5px ui-monospace,Menlo,monospace'; ctx.fillStyle = n.score == null ? '#5d667c' : '#9aa3b8'; ctx.fillText(pad2(pid(n.p) || n.i+1), lx, ly - 7);
+    ctx.font = (hi ? '600 ' : '') + '11.5px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif'; ctx.fillStyle = n.score == null ? '#7c859c' : '#e9ecf4'; ctx.fillText(n.label, lx, ly + 6);
+    ctx.globalAlpha = 1; });
+  // person
+  glow(mx, my, me.r, '#fff1d6', 1);
+  ctx.fillStyle = '#1a1406'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '600 15px Georgia,"Times New Roman",serif';
+  ctx.fillText((String(me.label).trim()[0] || 'Y').toUpperCase(), mx, my + 1);
+  ctx.font = '12px Georgia,"Times New Roman",serif'; ctx.fillStyle = '#f3e6c8'; ctx.fillText(String(me.label).slice(0, 28), mx, my + me.r + 22);
+  ctx.font = '9.5px ui-monospace,Menlo,monospace'; ctx.fillStyle = '#7c859c'; ctx.fillText(`${Math.round(onbPct*100)}% ONBOARDED`, mx, my + me.r + 37);
+  // empty sky message
+  if (!sats.length && pillarNodes.every(n => n.score == null)) {
+    ctx.globalAlpha = fade; ctx.font = 'italic 15px Georgia,"Times New Roman",serif'; ctx.fillStyle = '#c9cfe0';
+    ctx.fillText('Your sky fills in as you onboard', cx, cy - me.r - 44);
+    ctx.font = '10.5px ui-monospace,Menlo,monospace'; ctx.fillStyle = '#6f7891'; ctx.fillText('say "let\'s do onboarding"', cx, cy - me.r - 26); ctx.globalAlpha = 1;
+  }
+}
+function loop(now){ draw(now); requestAnimationFrame(loop); }
+if (!REDUCED) requestAnimationFrame(loop);
+
+// ---- card ----
+const satMeta = n => {
+  const d = n.data || {};
+  if (n.kind === 'person') return [d.circle ? d.circle + ' circle' : '', num(d.days_since) != null ? d.days_since + ' days since last met' : 'never logged'].filter(Boolean).join(' · ');
+  if (n.kind === 'deal') return d.decide_by ? 'decide by ' + d.decide_by : 'open, no decision date';
+  if (n.kind === 'ms') return (d.done ? 'done' : 'ahead') + (d.target ? ' · ' + fmtMonth(d.target) : '');
+  if (n.kind === 'ns') return d.area || '';
+  return '';
+};
+const itemHTML = n => `<div class="it" data-s="${sats.indexOf(n)}"><span class="dot" style="background:${n.kind==='ms'&&!n.data.done?'transparent;border:1px solid '+n.color:n.color}"></span><span>${esc(n.label)}<small>${esc(KIND[n.kind])}${satMeta(n)?' · '+esc(satMeta(n)):''}</small></span></div>`;
+function renderCard(){
+  const n = hover || sel, c = $('card');
+  if (!n || n.kind === 'me') {
+    const focus = arr(D.focus).map(String).filter(s => s.trim() && !/^\s*[#|]/.test(s));
+    c.innerHTML = `<div class="k">Centre · you</div><div class="t">${esc(D.alias || 'You')}</div>
+      <p>${D.season ? esc(D.season) : 'No season named yet. Tell your clone what this season of life is about.'}</p>
+      <div class="stat"><span>Onboarding</span><b>${answered}/${total || 0} answers</b></div><div class="bar"><i id="pb" style="background:#ffe2aa"></i></div>
+      <div class="stat"><span>Pillars rated</span><b>${pillarNodes.filter(p=>p.score!=null).length}/${N}</b></div>
+      <div class="stat"><span>Connected stars</span><b>${sats.length}</b></div>
+      ${focus.length ? `<div class="k" style="margin-top:12px">This season's focus</div><div class="conn">${focus.map(f=>`<div class="it" style="cursor:default"><span class="dot" style="background:#ffe2aa"></span><span>${esc(f)}</span></div>`).join('')}</div>` : ''}
+      ${sats.length ? '' : `<div class="empty">Your sky fills in as you onboard. Say <i>"let's do onboarding"</i>; people, deals, milestones and your north star will appear as stars around each pillar.</div>`}`;
+    bar(onbPct); return;
+  }
+  if (n.kind === 'pillar') {
+    const p = n.p, list = sats.filter(s => s.pi === n.i);
+    c.innerHTML = `<div class="k" style="color:${n.color}">Pillar ${esc(pad2(pid(p)||n.i+1))} · gives ${esc(p.gives || '—')}</div><div class="t">${esc(p.title)}</div><p>${esc(p.governs)}</p>
+      <div class="stat"><span>Your score</span><b>${n.score == null ? 'not rated yet' : n.score + '/10'}</b></div>
+      <div class="stat"><span>Onboarding</span><b>${num(p.answered)||0}/${num(p.total)||0}</b></div><div class="bar"><i id="pb" style="background:${n.color}"></i></div>
+      <div class="stat"><span>Notes with content</span><b>${num(p.filled)||0}/${num(p.notes)||0}</b></div>
+      <div class="stat"><span>Last touched</span><b>${esc(p.updated || '—')}</b></div>
+      <div class="k" style="margin-top:12px">Connected · ${list.length}</div>
+      ${list.length ? `<div class="conn">${list.map(itemHTML).join('')}</div>` : `<div class="empty">Nothing orbits this pillar yet.${num(p.answered) ? '' : ` Say <i>"onboard me on ${esc(short(p.title).toLowerCase())}"</i>.`}</div>`}`;
+    bar(n.onb); bindItems(); return;
+  }
+  const pn = pillarNodes[n.pi], others = sats.filter(s => s.pi === n.pi && s !== n && s.kind === n.kind);
+  c.innerHTML = `<div class="k" style="color:${n.color === '#ffffff' ? '#e9ecf4' : n.color}">${esc(KIND[n.kind])}</div><div class="t">${esc(n.label)}</div>
+    <p>${esc(satMeta(n)) || '&nbsp;'}</p>
+    <div class="stat"><span>Orbits</span><b style="color:${pn.color}">${esc(pad2(pid(pn.p)||pn.i+1))} ${esc(pn.p.title)}</b></div>
+    <div class="stat"><span>Pillar score</span><b>${pn.score == null ? 'not rated' : pn.score + '/10'}</b></div>
+    ${n.kind==='person' && n.data.next_touch ? `<div class="stat"><span>Next touch</span><b>${esc(n.data.next_touch)}</b></div>` : ''}
+    ${n.kind==='person' && n.data.last_met ? `<div class="stat"><span>Last met</span><b>${esc(n.data.last_met)}</b></div>` : ''}
+    ${others.length ? `<div class="k" style="margin-top:12px">Also around this pillar</div><div class="conn">${others.slice(0,6).map(itemHTML).join('')}</div>` : ''}
+    <div class="empty" style="border-style:solid;cursor:pointer" id="back">← back to ${esc(pn.label)}</div>`;
+  const b = $('back'); if (b) b.onclick = () => select(pn);
+  bindItems();
+}
+function bar(v){ requestAnimationFrame(() => { const b = $('pb'); if (b) b.style.width = Math.round(v*100) + '%'; }); }
+function bindItems(){ document.querySelectorAll('#card .it[data-s]').forEach(x => x.onclick = () => select(sats[+x.dataset.s])); }
+
+// ---- chips & legend ----
+$('chips').innerHTML = pillarNodes.map((n,i) => `<button class="chip" data-i="${i}"><div class="n"><span class="dot" style="margin:0;background:${n.color};opacity:${n.score==null?.35:1}"></span>${esc(pad2(pid(n.p)||i+1))} · ${n.score==null?'—':n.score+'/10'}</div><div class="l">${esc(n.p.title)}</div></button>`).join('');
+document.querySelectorAll('.chip').forEach(x => x.addEventListener('click', () => select(pillarNodes[+x.dataset.i])));
+function markChips(){ document.querySelectorAll('.chip').forEach((x,j) => x.classList.toggle('on', sel && sel.kind === 'pillar' && sel.i === j)); }
+const cnt = k => sats.filter(s => s.kind === k).length;
+$('legend').innerHTML = [['#fff1d6','you'],['#c9b8ff','pillar · size = score, ring = onboarding'],['#9fc3ff',`people due (${cnt('person')})`],['#ffcf7a',`open deals (${cnt('deal')})`],['#9be3a9',`milestones (${cnt('ms')})`],['#ffffff',`north star (${cnt('ns')})`]]
+  .map(([c,l]) => `<span><span class="dot" style="margin:0;background:${c}"></span>${esc(l)}</span>`).join('') + '<span style="color:var(--dim)">— line = flywheel 01→12</span>';
+renderCard(); layout();
+</script>
+</body>
+</html>

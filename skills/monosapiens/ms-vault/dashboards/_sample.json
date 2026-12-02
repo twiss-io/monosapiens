@@ -1,0 +1,473 @@
+{
+  "built": "Thu 03 Dec 2026, 07:30",
+  "today": "2026-12-03",
+  "alias": "Alex",
+  "onboarding": "in-progress",
+  "season": "Season of build: scaling Excel Partners",
+  "vault_version": "1.0",
+  "setup": "done",
+  "dashboard": "wheel",
+  "demo": true,
+  "pillars": [
+    {
+      "id": "01",
+      "folder": "01-faith",
+      "title": "Faith & Inner Compass",
+      "gives": "direction",
+      "governs": "What you believe and the practices that keep you centred.",
+      "score": 7,
+      "answered": 6,
+      "total": 10,
+      "notes": 3,
+      "filled": 2,
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "02",
+      "folder": "02-identity",
+      "title": "Identity & Life Vision",
+      "gives": "clarity",
+      "governs": "Who you are and where you are going.",
+      "score": 6,
+      "answered": 10,
+      "total": 10,
+      "notes": 6,
+      "filled": 4,
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "03",
+      "folder": "03-health",
+      "title": "Health & Longevity",
+      "gives": "capacity",
+      "governs": "Body and mind: tests, food, sleep, strength, mental wellness.",
+      "score": 4,
+      "answered": 8,
+      "total": 10,
+      "notes": 4,
+      "filled": 2,
+      "updated": "2026-11-28"
+    },
+    {
+      "id": "04",
+      "folder": "04-time",
+      "title": "Time & Energy",
+      "gives": "allocation",
+      "governs": "How the 168 hours of every week are spent.",
+      "score": 5,
+      "answered": 10,
+      "total": 10,
+      "notes": 6,
+      "filled": 5,
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "05",
+      "folder": "05-people",
+      "title": "People & Relationships",
+      "gives": "access",
+      "governs": "Your Rolodex: family, friends, partners, clients.",
+      "score": 8,
+      "answered": 10,
+      "total": 10,
+      "notes": 3,
+      "filled": 3,
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "06",
+      "folder": "06-learning",
+      "title": "Learning & Development",
+      "gives": "skill",
+      "governs": "Gifting, skill stack, what to learn next.",
+      "score": 6,
+      "answered": 4,
+      "total": 10,
+      "notes": 4,
+      "filled": 2,
+      "updated": "2026-11-24"
+    },
+    {
+      "id": "07",
+      "folder": "07-career",
+      "title": "Career & Profession",
+      "gives": "credibility",
+      "governs": "Your professional record and path.",
+      "score": 7,
+      "answered": 7,
+      "total": 10,
+      "notes": 3,
+      "filled": 2,
+      "updated": "2026-11-21"
+    },
+    {
+      "id": "08",
+      "folder": "08-brand",
+      "title": "Branding & Authority",
+      "gives": "visibility",
+      "governs": "What the world knows about you.",
+      "score": 5,
+      "answered": 3,
+      "total": 10,
+      "notes": 3,
+      "filled": 1,
+      "updated": "2026-11-13"
+    },
+    {
+      "id": "09",
+      "folder": "09-work",
+      "title": "Work & Opportunity",
+      "gives": "opportunity",
+      "governs": "Businesses, projects and every opportunity.",
+      "score": 8,
+      "answered": 10,
+      "total": 10,
+      "notes": 5,
+      "filled": 4,
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "10",
+      "folder": "10-finance",
+      "title": "Finance & Wealth",
+      "gives": "resources",
+      "governs": "Net worth, cash flow, investments.",
+      "score": 6,
+      "answered": 7,
+      "total": 10,
+      "notes": 3,
+      "filled": 2,
+      "updated": "2026-11-27"
+    },
+    {
+      "id": "11",
+      "folder": "11-lifestyle",
+      "title": "Lifestyle & Fulfilment",
+      "gives": "fulfilment",
+      "governs": "What you enjoy: travel, hobbies, favourite places.",
+      "score": 5,
+      "answered": 2,
+      "total": 10,
+      "notes": 3,
+      "filled": 1,
+      "updated": "2026-11-03"
+    },
+    {
+      "id": "12",
+      "folder": "12-legacy",
+      "title": "Legacy & Stewardship",
+      "gives": "meaning",
+      "governs": "Giving, succession, what you pass on.",
+      "score": 4,
+      "answered": 1,
+      "total": 10,
+      "notes": 2,
+      "filled": 0,
+      "updated": "2026-10-19"
+    }
+  ],
+  "people_total": 23,
+  "circles": {
+    "weekly": 4,
+    "monthly": 8,
+    "quarterly": 7,
+    "yearly": 3,
+    "archive": 1
+  },
+  "due": [
+    {
+      "name": "Chris Tan",
+      "circle": "weekly",
+      "last_met": "2026-11-24",
+      "next_touch": "2026-12-01",
+      "days_since": 9
+    },
+    {
+      "name": "Sharon Lim",
+      "circle": "monthly",
+      "last_met": "2026-10-20",
+      "next_touch": "2026-11-20",
+      "days_since": 44
+    },
+    {
+      "name": "Xavier Ong",
+      "circle": "monthly",
+      "last_met": "2026-10-30",
+      "next_touch": "2026-11-30",
+      "days_since": 34
+    },
+    {
+      "name": "Uncle Ben",
+      "circle": "quarterly",
+      "last_met": "2026-08-15",
+      "next_touch": "2026-11-15",
+      "days_since": 110
+    }
+  ],
+  "birthdays": [
+    {
+      "name": "Rachel",
+      "date": "2026-12-09",
+      "in_days": 6
+    },
+    {
+      "name": "Edmond Koh",
+      "date": "2026-12-21",
+      "in_days": 18
+    }
+  ],
+  "deals": [
+    {
+      "title": "Bangkok expansion advisory",
+      "status": "open",
+      "decide_by": "2026-12-12"
+    },
+    {
+      "title": "AIA partnership retainer",
+      "status": "open",
+      "decide_by": "2026-12-20"
+    },
+    {
+      "title": "Pre-A3 round lead investor",
+      "status": "open",
+      "decide_by": ""
+    }
+  ],
+  "deals_total": 7,
+  "milestones": [
+    {
+      "text": "Close pre-A3 round at 280M valuation",
+      "done": false,
+      "pillar": "10",
+      "target": "2027-03"
+    },
+    {
+      "text": "Lose 6 kg",
+      "done": false,
+      "pillar": "03",
+      "target": "2027-06"
+    },
+    {
+      "text": "Launch The Way to Excel book",
+      "done": false,
+      "pillar": "08",
+      "target": "2027-04"
+    },
+    {
+      "text": "Weekly date night for 8 weeks straight",
+      "done": true,
+      "pillar": "05",
+      "target": "2026-11"
+    },
+    {
+      "text": "Hire COO for Excel Partners",
+      "done": true,
+      "pillar": "09",
+      "target": "2026-10"
+    },
+    {
+      "text": "Blood test every quarter",
+      "done": false,
+      "pillar": "03",
+      "target": "2026-12"
+    },
+    {
+      "text": "Serve in care group leadership",
+      "done": false,
+      "pillar": "01",
+      "target": "2027-01"
+    }
+  ],
+  "journal": {
+    "2026-12-03": 7,
+    "2026-12-02": 6,
+    "2026-12-01": 8,
+    "2026-11-30": 4,
+    "2026-11-29": 5,
+    "2026-11-28": 9,
+    "2026-11-27": 5,
+    "2026-11-26": 7,
+    "2026-11-25": 4,
+    "2026-11-23": 5,
+    "2026-11-22": 5,
+    "2026-11-21": 9,
+    "2026-11-20": 5,
+    "2026-11-17": 4,
+    "2026-11-16": 8,
+    "2026-11-15": 6,
+    "2026-11-14": 6,
+    "2026-11-13": 6,
+    "2026-11-12": 7,
+    "2026-11-11": 6,
+    "2026-11-10": 6,
+    "2026-11-09": 9,
+    "2026-11-07": 6,
+    "2026-11-06": 9,
+    "2026-11-05": 7,
+    "2026-11-04": 8,
+    "2026-11-03": 6,
+    "2026-10-31": 7,
+    "2026-10-30": 7,
+    "2026-10-28": 5,
+    "2026-10-27": 8,
+    "2026-10-26": 7,
+    "2026-10-25": 8,
+    "2026-10-24": 5,
+    "2026-10-22": 7,
+    "2026-10-21": 7,
+    "2026-10-20": 8,
+    "2026-10-19": 5,
+    "2026-10-17": 5,
+    "2026-10-16": 7,
+    "2026-10-12": 8,
+    "2026-10-10": 8,
+    "2026-10-09": 5,
+    "2026-10-08": 6,
+    "2026-10-06": 6,
+    "2026-10-05": 8,
+    "2026-10-04": 8,
+    "2026-10-03": 7,
+    "2026-09-29": 8,
+    "2026-09-26": 6,
+    "2026-09-25": 6,
+    "2026-09-24": 6,
+    "2026-09-23": 6,
+    "2026-09-22": 4,
+    "2026-09-21": 9,
+    "2026-09-20": 7,
+    "2026-09-17": 4,
+    "2026-09-16": 9,
+    "2026-09-15": 8,
+    "2026-09-14": 8,
+    "2026-09-12": 5
+  },
+  "streak": 9,
+  "budget": [
+    {
+      "name": "sleep",
+      "hours": 49,
+      "actual": 40
+    },
+    {
+      "name": "health-and-grooming",
+      "hours": 8,
+      "actual": 3
+    },
+    {
+      "name": "faith",
+      "hours": 6,
+      "actual": 6
+    },
+    {
+      "name": "spouse-or-partner",
+      "hours": 8,
+      "actual": 5
+    },
+    {
+      "name": "family",
+      "hours": 8,
+      "actual": 2
+    },
+    {
+      "name": "social",
+      "hours": 6,
+      "actual": 4
+    },
+    {
+      "name": "commute",
+      "hours": 10,
+      "actual": 9
+    },
+    {
+      "name": "admin",
+      "hours": 10,
+      "actual": 12
+    },
+    {
+      "name": "personal-development",
+      "hours": 10,
+      "actual": 4
+    },
+    {
+      "name": "work",
+      "hours": 53,
+      "actual": 71
+    }
+  ],
+  "actual_week": "2026-W48",
+  "recent": [
+    {
+      "path": "05-people/people/chris-tan.md",
+      "when": "02 Dec 22:14"
+    },
+    {
+      "path": "09-work/deals/bangkok-expansion.md",
+      "when": "02 Dec 22:13"
+    },
+    {
+      "path": "journal/2026/2026-12-02.md",
+      "when": "02 Dec 21:20"
+    },
+    {
+      "path": "03-health/logs/2026-12-02.md",
+      "when": "02 Dec 13:05"
+    },
+    {
+      "path": "04-time/weeks/2026-W48.md",
+      "when": "29 Nov 18:40"
+    }
+  ],
+  "inbox": 2,
+  "north_star": [
+    {
+      "area": "Faith & inner compass",
+      "text": "I serve full-time in ministry and lead my care group."
+    },
+    {
+      "area": "Health & longevity",
+      "text": "I am extremely healthy; all my organs and limbs are strong."
+    },
+    {
+      "area": "Health & longevity",
+      "text": "I am a fast, strong swimmer."
+    },
+    {
+      "area": "People & relationships",
+      "text": "Rachel and I are happily married; I am a present, loving father."
+    },
+    {
+      "area": "Career & profession",
+      "text": "I am a renowned business authority worldwide."
+    },
+    {
+      "area": "Work & opportunity",
+      "text": "I own 100 profitable, cash-flowing businesses."
+    },
+    {
+      "area": "Finance & wealth",
+      "text": "I have 10M in liquid assets and growing passive income."
+    },
+    {
+      "area": "Branding & authority",
+      "text": "I am the author of multiple best-selling books."
+    },
+    {
+      "area": "Lifestyle & fulfilment",
+      "text": "I host the people I love on my own yacht."
+    },
+    {
+      "area": "Legacy & stewardship",
+      "text": "I have started a foundation that helps the needy."
+    }
+  ],
+  "focus": [
+    "Close the pre-A3 round",
+    "Get health back: sleep 7h, train 3x a week",
+    "Hand off daily ops to the new COO"
+  ],
+  "last_journal": {
+    "date": "2026-12-02",
+    "energy": 6,
+    "excerpt": "Long day. Good dinner with Chris, he wants me to advise on Bangkok. Tired after back-to-back meetings; skipped the gym again."
+  }
+}

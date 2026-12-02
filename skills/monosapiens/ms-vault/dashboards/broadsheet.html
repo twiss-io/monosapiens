@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Broadsheet · Mono Sapiens</title>
+<style>
+:root{--paper:#f3efe4;--ink:#161513;--grey:#57534c;--light:#8a857a;--rule:#c8c1b1;--red:#8e2a1f;--green:#2f5a32;--serif:Georgia,"Times New Roman",serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--mono:ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:#e4dfd2;color:var(--ink);font-family:var(--serif)}
+body{padding:clamp(10px,2.4vw,30px)}
+.sheet{max-width:1320px;margin:0 auto;background:var(--paper);padding:clamp(16px,3vw,38px) clamp(14px,3vw,40px) 26px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 8px 30px rgba(60,50,30,.08)}
+.ears{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) minmax(0,170px);align-items:center;gap:14px}
+.ear{border:1px solid var(--ink);padding:7px 9px;font-size:11.5px;line-height:1.35;text-align:center}
+.ear b{display:block;font:9.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;margin-bottom:3px}
+.mast{text-align:center}
+.mast h1{margin:0;font-weight:700;font-size:clamp(38px,7.4vw,96px);letter-spacing:-.025em;line-height:.95;font-family:var(--serif)}
+.mast .demo{display:inline-block;margin-top:8px;font:9.5px var(--sans);letter-spacing:.18em;text-transform:uppercase;border:1px solid var(--red);color:var(--red);padding:2px 7px}
+.edition{display:flex;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;border-top:3px double var(--ink);border-bottom:1px solid var(--ink);margin-top:14px;padding:6px 2px;font-size:12px;font-style:italic;color:var(--grey)}
+.edition span:first-child,.edition span:last-child{font-style:normal;font:10.5px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);align-self:center}
+.banner{margin-top:10px;border:1px solid var(--ink);padding:7px 11px;font-size:13px;text-align:center;background:#ece6d6}
+.page{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);margin-top:16px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+article{background:var(--paper);padding:16px 18px 18px;min-width:0}
+.lead,.op{grid-column:span 2}
+.sec{font:10px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:5px;margin-bottom:10px;display:flex;justify-content:space-between;gap:8px}
+.sec i{font-style:normal;color:var(--light);letter-spacing:.08em}
+h2{font-weight:700;margin:0 0 8px;letter-spacing:-.015em;line-height:1.1}
+.lead h2{font-size:clamp(28px,3.6vw,46px);clip-path:inset(0 100% 0 0);animation:ink 1s cubic-bezier(.3,.7,.2,1) .15s forwards}
+@keyframes ink{to{clip-path:inset(0 0 0 0)}}
+.deck{font-size:clamp(16px,1.6vw,19px);font-style:italic;color:var(--grey);line-height:1.35;margin:0 0 12px}
+.byline{font:10px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--light);margin-bottom:10px}
+.body{font-size:15px;line-height:1.55;text-align:justify;hyphens:auto}
+.body p{margin:0 0 .75em}
+.lead .body{column-count:2;column-gap:26px;column-rule:1px solid var(--rule)}
+.lead .body p:first-child::first-letter,.op .body p:first-child::first-letter{float:left;font-size:3.3em;line-height:.85;padding:4px 6px 0 0;font-weight:700}
+h3{font-size:19px;margin:0 0 8px;line-height:1.15}
+.small{font-size:13.5px;line-height:1.5}
+table{width:100%;border-collapse:collapse;font:12px var(--mono)}
+th{font:9.5px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--light);text-align:left;font-weight:400;padding:0 4px 5px;border-bottom:1px solid var(--ink)}
+td{padding:4px;border-bottom:1px dotted var(--rule);white-space:nowrap}
+td.nm{font-family:var(--serif);font-size:12.5px;white-space:normal;color:var(--grey)}
+td.r,th.r{text-align:right}
+.up{color:var(--green)}.dn{color:var(--red)}.fl{color:var(--light)}
+.ticker{font-weight:700}
+.idx{display:flex;justify-content:space-between;margin-top:8px;font:11px var(--mono);color:var(--grey)}
+.li{padding:7px 0;border-bottom:1px dotted var(--rule);font-size:14px;line-height:1.4}
+.li:last-child{border-bottom:0}
+.li small{display:block;font:11px var(--sans);color:var(--light);margin-top:1px}
+.kicker{font:10px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin:12px 0 4px}
+.kicker:first-child{margin-top:0}
+.fig{display:flex;align-items:baseline;gap:8px;margin:2px 0 8px}
+.fig b{font-size:44px;line-height:1;font-weight:700}
+.fig span{font-size:13px;color:var(--grey);font-style:italic}
+.quiet{color:var(--grey);font-style:italic;font-size:14px;line-height:1.5}
+.ads{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.ad{border:1px solid var(--ink);padding:7px 8px;font-size:12.5px;line-height:1.35}
+.ad b{display:block;font:9.5px var(--sans);letter-spacing:.16em;margin-bottom:3px}
+.ad small{display:block;font:10px var(--mono);color:var(--light);margin-top:4px}
+.ad.done{border-style:dashed;color:var(--grey)}.ad.done b{color:var(--green)}
+footer{margin-top:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:10.5px var(--sans);letter-spacing:.06em;color:var(--light)}
+.fade{opacity:0;animation:fd .8s ease forwards}
+@keyframes fd{to{opacity:1}}
+@media(max-width:1000px){.page{grid-template-columns:repeat(2,minmax(0,1fr))}.cls{grid-column:span 2}}
+@media(max-width:760px){.ears{grid-template-columns:1fr}.ear{display:none}.lead .body{column-count:1}}
+@media(max-width:680px){.page{grid-template-columns:1fr}.lead,.op,.cls{grid-column:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fade{opacity:1}.lead h2{clip-path:none}}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="ears fade">
+    <div class="ear" id="ear-l"></div>
+    <div class="mast"><h1 id="mast">The Daily Mono</h1><div id="demo"></div></div>
+    <div class="ear" id="ear-r"></div>
+  </div>
+  <div class="edition fade" id="edition"></div>
+  <div id="banner"></div>
+  <main class="page">
+    <article class="lead fade" style="animation-delay:.05s"><div class="sec">Front page <i id="lead-tag"></i></div><h2 id="hl"></h2><p class="deck" id="deck"></p><div class="byline" id="byline"></div><div class="body" id="lead-body"></div></article>
+    <article class="mkt fade" style="animation-delay:.15s"><div class="sec">Markets <i>vs par of 5</i></div><div id="markets"></div></article>
+    <article class="fade" style="animation-delay:.25s"><div class="sec">Society <i id="soc-tag"></i></div><div id="society"></div></article>
+    <article class="fade" style="animation-delay:.3s"><div class="sec">Business <i id="biz-tag"></i></div><div id="business"></div></article>
+    <article class="fade" style="animation-delay:.35s"><div class="sec">Health desk</div><div id="health"></div></article>
+    <article class="op fade" style="animation-delay:.4s"><div class="sec">Opinion <i id="op-tag"></i></div><div id="opinion"></div></article>
+    <article class="cls fade" style="animation-delay:.45s"><div class="sec">Classifieds <i id="cls-tag"></i></div><div id="classifieds"></div></article>
+  </main>
+  <footer><span id="built"></span><span>Private · built from files on this computer</span></footer>
+</div>
+
+<script>
+const D = __DATA__;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const arr = v => Array.isArray(v) ? v : [];
+const num = v => (typeof v === 'number' && isFinite(v)) ? v : null;
+const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+const parseDay = s => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || '')); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
+const key = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const today = parseDay(D.today) || (() => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); })();
+const diffDays = d => Math.round((d - today) / 86400000);
+const fmt = (d, o) => d.toLocaleDateString('en-GB', o || {day: 'numeric', month: 'short'});
+const quiet = html => `<p class="quiet">${html}</p>`;
+const words = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
+const W = n => words[n] || String(n);
+const alias = String(D.alias || '').trim();
+const who = alias || 'Our subject';
+
+// ---- data prep ----
+const P = arr(D.pillars).map((p, i) => ({...p, n: parseInt(p.id, 10) || i + 1, s: num(p.score)}));
+const short = p => String(p.title || 'Pillar ' + p.n).split(/\s*&\s*|\s+and\s+/)[0];
+const rated = P.filter(p => p.s != null);
+const avg = rated.length ? rated.reduce((a, p) => a + p.s, 0) / rated.length : null;
+const B = arr(D.budget).filter(b => b && num(b.hours) != null);
+const labels = {sleep: 'Sleep', 'health-and-grooming': 'Health', faith: 'Faith', 'spouse-or-partner': 'Partner Time', family: 'Family Time', social: 'Social Life', commute: 'The Commute', admin: 'Admin', 'personal-development': 'Learning', work: 'Work'};
+const lab = n => labels[n] || String(n || '').replace(/[-_]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+const gaps = B.filter(b => num(b.actual) != null).map(b => ({...b, gap: b.actual - b.hours})).sort((a, b) => Math.abs(b.gap) - Math.abs(a.gap));
+const J = D.journal && typeof D.journal === 'object' ? D.journal : {};
+const week = []; for (let i = 0; i < 7; i++) { const d = new Date(today); d.setDate(d.getDate() - i); const v = num(J[key(d)]); if (v) week.push(v); }
+const eAvg = week.length ? week.reduce((a, b) => a + b, 0) / week.length : null;
+const focus = arr(D.focus).filter(f => typeof f === 'string' && f.trim() && !/^\s*(#|\||-{3}|>)/.test(f)).map(f => f.replace(/^\s*[-*]\s+(\[.\]\s*)?/, '').trim()).filter(Boolean);
+const due = arr(D.due), bdays = arr(D.birthdays).filter(b => num(b.in_days) != null).sort((a, b) => a.in_days - b.in_days);
+const deals = arr(D.deals), ms = arr(D.milestones);
+const lj = D.last_journal && typeof D.last_journal === 'object' ? D.last_journal : {};
+
+// ---- masthead & edition ----
+$('mast').textContent = alias ? `The ${alias} Times` : 'The Daily Mono';
+document.title = $('mast').textContent + ' · Broadsheet';
+if (D.demo) $('demo').innerHTML = '<span class="demo">Sample edition</span>';
+const doy = Math.round((today - new Date(today.getFullYear(), 0, 1)) / 86400000) + 1;
+$('edition').innerHTML = `<span>Vol. ${esc(D.vault_version || '1')} · No. ${doy}</span><span>${esc(fmt(today, {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'}))}</span><span>Season: ${esc(D.season || 'not yet declared')}</span><span>Price: one honest look</span>`;
+$('ear-l').innerHTML = `<b>Weather</b>${eAvg != null ? `Energy ${eAvg.toFixed(1)}/10 this week` : 'No readings filed'}${num(D.streak) ? `<br>${plural(D.streak, 'day')} journaling` : ''}`;
+$('ear-r').innerHTML = `<b>Inside</b>${num(D.people_total) ? plural(D.people_total, 'contact') : 'No contacts yet'}<br>${num(D.inbox) ? plural(D.inbox, 'letter') + ' to the editor' : 'Inbox clear'}`;
+if (D.setup !== 'done') $('banner').innerHTML = '<div class="banner"><b>Press notice:</b> setup not finished. Say <i>"set me up"</i> to start the presses.</div>';
+else if (D.onboarding !== 'done') $('banner').innerHTML = `<div class="banner"><b>Press notice:</b> onboarding ${D.onboarding === 'in-progress' ? 'in progress' : 'not started'}. Say <i>"let's do onboarding"</i> for fuller coverage.</div>`;
+$('built').textContent = 'Built ' + (D.built || '—') + ' · Printed on this machine, delivered to no one else';
+
+// ---- lead story ----
+const hlOver = {work: 'Work Swallows the Week', admin: 'Admin Creeps Over Its Banks', commute: 'The Road Takes Its Toll', social: 'Social Calendar Overflows'};
+const hlUnder = {sleep: 'Sleep Goes Missing', family: 'Family Time Squeezed Out', 'spouse-or-partner': 'Partner Time Runs Short', 'health-and-grooming': 'Health Left Waiting', 'personal-development': 'Learning Falls Behind', faith: 'Quiet Time Crowded Out'};
+const hours = n => `${n} ${n === 1 ? 'Hour' : 'Hours'}`;
+let hl, deck, body = [], tag = '';
+const pillarLine = () => {
+  if (!rated.length) return '';
+  const hi = Math.max(...rated.map(p => p.s)), lo = Math.min(...rated.map(p => p.s));
+  const top = rated.filter(p => p.s === hi).map(short), bot = rated.filter(p => p.s === lo).map(short);
+  const join = a => a.length > 2 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a.join(' and ');
+  return hi === lo ? `Every rated pillar sits level at ${hi}, a market without conviction.` : `On the wider index, ${join(top)} ${top.length > 1 ? 'lead' : 'leads'} at ${hi}, while ${join(bot)} ${bot.length > 1 ? 'trail' : 'trails'} at ${lo}. The composite stands at ${avg.toFixed(1)} across ${plural(rated.length, 'rated pillar')}.`;
+};
+if (gaps.length && Math.abs(gaps[0].gap) >= 4) {
+  const g = gaps[0], over = g.gap > 0;
+  hl = `${(over ? hlOver : hlUnder)[g.name] || lab(g.name) + (over ? ' Runs Over' : ' Squeezed Out')}: ${hours(g.actual)} Against ${g.hours} Planned`;
+  const others = gaps.slice(1).filter(x => Math.abs(x.gap) >= 3).slice(0, 2).map(x => `${lab(x.name).toLowerCase()} ${x.gap > 0 ? 'runs ' + x.gap + ' hours over' : 'comes up ' + (-x.gap) + ' hours short'}`);
+  deck = others.length ? `Elsewhere, ${others.join(' and ')}${D.season ? ', as the ' + String(D.season).split(':')[0].toLowerCase() + ' presses on' : ''}.` : 'The rest of the week held roughly to plan.';
+  const sumA = B.reduce((a, b) => a + (num(b.actual) || 0), 0);
+  body.push(`In the week ${D.actual_week ? 'filed as ' + D.actual_week : 'just ended'}, ${who} logged ${g.actual} hours of ${lab(g.name).toLowerCase()} against a plan of ${g.hours}, ${Math.abs(g.gap)} hours ${over ? 'over' : 'under'} budget. In all, ${sumA} of the week's 168 hours are accounted for in the ledger.`);
+  if (over) { const lost = gaps.filter(x => x.gap < 0).slice(0, 3); if (lost.length) body.push(`Those hours came from somewhere. The losses were felt most in ${lost.map(x => `${lab(x.name).toLowerCase()} (${x.actual} of ${x.hours})`).join(', ')}.`); }
+  tag = 'The 168';
+} else if (rated.length >= 2) {
+  const s = [...rated].sort((a, b) => b.s - a.s), hi = s[0], lo = s[s.length - 1];
+  hl = hi.s === lo.s ? `All Quiet on the Index: Every Pillar at ${hi.s}` : `${short(hi)} Leads the Index at ${W(hi.s)}; ${short(lo)} Trails at ${W(lo.s)}`;
+  deck = avg >= 5 ? `The composite holds at ${avg.toFixed(1)}, above par, with work still to do at the bottom of the table.` : `The composite slips to ${avg.toFixed(1)}, below par, and analysts expect a correction.`;
+  tag = 'The index';
+} else {
+  hl = 'Quiet Edition';
+  deck = `Your clone has nothing to report yet. Say "let's do onboarding" and tomorrow's paper writes itself.`;
+  body.push(`Our correspondents are in place, the presses are oiled, and the crossword is already set. What we lack is news. Every story in this paper is drawn from your own vault, and so far the vault is keeping its counsel.`);
+  body.push(`Rate your twelve pillars, name the people who matter and log a week of hours, and the front page will start to argue with you. Until then: a calm day, and nothing in the headlines you didn't write yourself.`);
+  tag = 'Late edition';
+}
+if (tag !== 'Late edition') {
+  const pl = pillarLine(); if (pl && gaps.length && Math.abs(gaps[0].gap) >= 4) body.push(pl);
+  if (rated.length >= 2 && !(gaps.length && Math.abs(gaps[0].gap) >= 4)) {
+    body.push(pillarLine());
+    const unr = P.length - rated.length; if (unr) body.push(`${W(unr)} ${unr === 1 ? 'pillar remains' : 'pillars remain'} unlisted, awaiting a first rating.`);
+  }
+  if (focus.length) body.push(`The stated priority this season remains "${focus[0]}"${focus.length > 1 ? `, with ${focus.slice(1).map(f => '"' + f + '"').join(' and ')} close behind` : ''}.`);
+  if (eAvg != null) body.push(`Energy readings averaged ${eAvg.toFixed(1)} out of 10 over the past seven days${num(D.streak) ? `, with the journal kept ${plural(D.streak, 'day')} running` : ''}.`);
+}
+$('hl').textContent = hl; $('deck').textContent = deck; $('lead-tag').textContent = tag;
+$('byline').textContent = 'By the Mono Sapiens desk · ' + fmt(today, {day: 'numeric', month: 'long'});
+$('lead-body').innerHTML = body.map(p => `<p>${esc(p)}</p>`).join('');
+
+// ---- markets ----
+const tick = ['FAITH', 'IDNT', 'HLTH', 'TIME', 'PPL', 'LRN', 'CRR', 'BRND', 'WORK', 'FIN', 'LIFE', 'LGCY'];
+if (P.length) {
+  $('markets').innerHTML = `<table><thead><tr><th>Sym</th><th>Pillar</th><th class="r">Last</th><th class="r">Chg</th></tr></thead><tbody>${P.map(p => {
+    const t = tick[p.n - 1] || String(p.folder || p.n).replace(/^\d+-/, '').slice(0, 5).toUpperCase();
+    if (p.s == null) return `<tr><td class="ticker">${esc(t)}</td><td class="nm">${esc(short(p))}</td><td class="r fl">—</td><td class="r fl">n/r</td></tr>`;
+    const d = p.s - 5, c = d > 0 ? 'up' : d < 0 ? 'dn' : 'fl';
+    return `<tr><td class="ticker">${esc(t)}</td><td class="nm">${esc(short(p))}</td><td class="r">${p.s.toFixed(2)}</td><td class="r ${c}">${d > 0 ? '▲ +' + d : d < 0 ? '▼ ' + d : '◆ unch'}</td></tr>`;
+  }).join('')}</tbody></table>
+  <div class="idx"><span>MONO COMPOSITE</span><span>${avg != null ? `<b class="${avg >= 5 ? 'up' : 'dn'}">${avg.toFixed(2)}</b> ${avg >= 5 ? '▲' : '▼'}` : 'suspended'}</span></div>
+  ${rated.length ? `<p class="quiet" style="margin:8px 0 0;font-size:12.5px">${rated.filter(p => p.s > 5).length} advancing, ${rated.filter(p => p.s < 5).length} declining, ${rated.filter(p => p.s === 5).length} unchanged.</p>` : quiet(`Trading suspended: no pillar has been rated. Say "let's do onboarding" to list your first stock.`)}`;
+} else $('markets').innerHTML = quiet(`The exchange has not opened. Say "let's do onboarding" to list your twelve pillars.`);
+
+// ---- society ----
+let soc = '';
+if (due.length) soc += `<div class="kicker">Overdue for a call</div>` + due.slice(0, 5).map(p => `<div class="li">${esc(p.name)}<small>${p.circle ? esc(p.circle) + ' circle · ' : ''}${num(p.days_since) != null ? 'last seen ' + plural(p.days_since, 'day') + ' ago' : 'no meeting on record'}</small></div>`).join('');
+if (bdays.length) soc += `<div class="kicker">Birthdays</div>` + bdays.slice(0, 4).map(b => { const d = parseDay(b.date); return `<div class="li">${esc(b.name)}<small>${b.in_days === 0 ? 'today. Cake is advised' : b.in_days === 1 ? 'tomorrow' : 'in ' + b.in_days + ' days'}${d ? ' · ' + esc(fmt(d, {weekday: 'short', day: 'numeric', month: 'short'})) : ''}</small></div>`; }).join('');
+$('society').innerHTML = soc || quiet(num(D.people_total) ? 'A quiet week in society. Everyone is accounted for and no birthdays loom.' : 'The society pages await their first guest. Tell your clone about someone you met and the column begins.');
+$('soc-tag').textContent = num(D.people_total) ? plural(D.people_total, 'name') + ' on file' : '';
+
+// ---- business ----
+if (deals.length) {
+  const ds = deals.map(d => ({...d, dd: parseDay(d.decide_by)})).sort((a, b) => (a.dd ? a.dd : 9e15) - (b.dd ? b.dd : 9e15));
+  $('business').innerHTML = `<h3>${W(deals.length)} ${deals.length === 1 ? 'Deal' : 'Deals'} Await a Verdict</h3>` + ds.map(d => { const n = d.dd ? diffDays(d.dd) : null;
+    return `<div class="li">${esc(d.title)}<small>${d.dd ? `decide by ${esc(fmt(d.dd))} · ${n < 0 ? Math.abs(n) + ' days overdue' : n === 0 ? 'today' : 'in ' + plural(n, 'day')}` : 'no deadline set, which is itself a decision'}</small></div>`; }).join('');
+  $('biz-tag').textContent = num(D.deals_total) ? D.deals_total + ' on the books' : '';
+} else $('business').innerHTML = quiet(num(D.deals_total) ? 'No open deals. The trading floor is closed for lunch.' : 'No deals on the wire. Describe an opportunity to your clone and our business desk will weigh it.');
+
+// ---- health desk ----
+const hp = P.find(p => p.n === 3 || /health/i.test(p.folder || ''));
+const sl = B.find(b => b.name === 'sleep'), hg = B.find(b => b.name === 'health-and-grooming');
+let hd = '';
+if (hp && hp.s != null) hd += `<div class="fig"><b>${hp.s}</b><span>/10 · ${hp.s >= 7 ? 'in robust form' : hp.s >= 5 ? 'stable, under observation' : 'doctors recommend attention'}</span></div>`;
+else hd += `<div class="fig"><b>—</b><span>health not yet rated</span></div>`;
+if (sl) hd += `<div class="li">Sleep<small>${num(sl.actual) != null ? `${sl.actual}h logged of ${sl.hours}h planned · about ${(sl.actual / 7).toFixed(1)}h a night` : `${sl.hours}h planned · no actuals filed`}</small></div>`;
+if (hg) hd += `<div class="li">Health &amp; grooming<small>${num(hg.actual) != null ? `${hg.actual}h of ${hg.hours}h planned` : `${hg.hours}h planned · no actuals filed`}</small></div>`;
+if (eAvg != null) hd += `<div class="li">Energy<small>averaging ${eAvg.toFixed(1)}/10 over ${plural(week.length, 'reading')}</small></div>`;
+const hms = ms.filter(m => String(m.pillar || '').replace(/^0/, '') === '3' && !m.done);
+if (hms.length) hd += `<div class="kicker">On the chart</div>` + hms.slice(0, 3).map(m => `<div class="li">${esc(m.text)}${m.target ? `<small>target ${esc(m.target)}</small>` : ''}</div>`).join('');
+$('health').innerHTML = hd + (!hp || hp.s == null ? quiet('Our health correspondent awaits your first check-in.') : '');
+
+// ---- opinion ----
+if (lj.excerpt) {
+  const ld = parseDay(lj.date), first = String(lj.excerpt).split(/(?<=[.!?])\s+/)[0];
+  const title = first.length <= 70 && first.length < String(lj.excerpt).length ? first.replace(/[.!]$/, '') : 'Notes From the Day';
+  $('opinion').innerHTML = `<h3 style="font-size:24px;font-style:italic">${esc(title)}</h3><div class="byline">By ${esc(alias || 'our columnist')}${ld ? ' · filed ' + esc(fmt(ld, {weekday: 'long', day: 'numeric', month: 'short'})) : ''}${num(lj.energy) ? ' · energy ' + lj.energy + '/10' : ''}</div><div class="body"><p>${esc(lj.excerpt)}</p></div>`;
+  $('op-tag').textContent = 'From the journal';
+} else $('opinion').innerHTML = `<h3 style="font-size:24px;font-style:italic">This Column Intentionally Left Blank</h3>${quiet('The opinion pages run on your journal. At the end of the day, tell your clone how it went. One line will do; we have printed shorter.')}`;
+
+// ---- classifieds ----
+if (ms.length) {
+  const open = ms.filter(m => !m.done), done = ms.filter(m => m.done);
+  const tgt = t => { const m = /^(\d{4})-(\d{2})/.exec(String(t || '')); return m ? fmt(new Date(+m[1], +m[2] - 1, 1), {month: 'short', year: 'numeric'}) : ''; };
+  $('classifieds').innerHTML = `<div class="ads">${[...open, ...done].slice(0, 12).map(m => `<div class="ad ${m.done ? 'done' : ''}"><b>${m.done ? 'ACHIEVED' : 'WANTED'}</b>${esc(m.text)}<small>${m.done ? 'thank you, all enquiries closed' : tgt(m.target) ? 'by ' + esc(tgt(m.target)) : 'no deadline'}${m.pillar ? ' · P' + esc(String(m.pillar).padStart(2, '0')) : ''}</small></div>`).join('')}</div>`;
+  $('cls-tag').textContent = `${done.length} of ${ms.length} filled`;
+} else $('classifieds').innerHTML = `<div class="ads"><div class="ad"><b>THIS SPACE AVAILABLE</b>Milestones appear here once you set them during onboarding.<small>rates: one honest conversation</small></div></div>`;
+</script>
+</body>
+</html>

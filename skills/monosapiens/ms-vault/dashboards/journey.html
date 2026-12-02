@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mono Sapiens · Journey</title>
+<style>
+:root{--bg:#110e1a;--card:#1a1526d9;--line:#2d2538;--ink:#f3ebdf;--muted:#b6a9b9;--dim:#7a6d80;--warm:#f3a65a;--gold:#ffd38a;--mono:ui-monospace,SFMono-Regular,Menlo,monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+html,body{margin:0;color:var(--ink);font-family:var(--sans);background:linear-gradient(180deg,#0d0b16 0%,#181226 38%,#2a1a2c 72%,#3a2230 100%) fixed,var(--bg)}
+body{padding:22px clamp(12px,3vw,36px) 30px;overflow-x:hidden;min-height:100vh}
+.wrap{max-width:1440px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px}
+.k{font:10px var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--dim)}
+h1{margin:6px 0 0;font:400 clamp(28px,4.2vw,46px)/1.05 var(--serif);letter-spacing:-.02em}
+h1 em{color:var(--warm);font-style:italic}
+.meta{display:flex;gap:20px;flex-wrap:wrap}
+.meta div{font:11px var(--mono);color:var(--muted)}
+.meta b{display:block;color:var(--ink);font-weight:500;font-size:14px;margin-top:3px}
+.demo{display:inline-block;margin-left:8px;padding:2px 7px;border:1px solid #6b5160;border-radius:20px;font:9.5px var(--mono);letter-spacing:.1em;color:#e8c9b5;vertical-align:middle}
+.banner{margin-top:14px;border:1px solid #4a3826;background:#21180f;color:#f0d9b5;padding:9px 14px;border-radius:7px;font-size:13px;line-height:1.5}
+section{margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-width:0}
+.leg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:18px;align-items:center}
+.leg .t{font:italic 400 clamp(18px,2.2vw,24px)/1.3 var(--serif);margin-top:6px}
+.focus{display:flex;flex-wrap:wrap;gap:8px}
+.focus span{border:1px solid #4a3a46;background:#231b2c;border-radius:20px;padding:6px 12px;font-size:13px;line-height:1.35;opacity:0;transform:translateY(6px);animation:up .6s ease forwards}
+.focus span::before{content:"→ ";color:var(--warm)}
+@keyframes up{to{opacity:1;transform:none}}
+.empty{color:var(--dim);font-size:13px;line-height:1.5;padding:10px 12px;border:1px dashed #3d3246;border-radius:8px}
+.empty i{color:var(--muted)}
+.roadbox{position:relative;padding:0;overflow:hidden;background:radial-gradient(ellipse at 92% 30%,rgba(255,211,138,.10),transparent 45%),linear-gradient(180deg,#120f1d,#1d1525 70%,#2a1b27)}
+#road{position:relative}
+#road svg{display:block}
+.lbl{position:absolute;font-size:12.5px;line-height:1.3;color:var(--ink);opacity:0;transition:opacity .6s ease}
+.lbl.in{opacity:1}
+.lbl small{display:block;font:10px var(--mono);color:var(--muted);margin-top:2px;letter-spacing:.03em}
+.lbl.done{color:var(--muted)}
+.lbl.done span{text-decoration:line-through;text-decoration-color:rgba(182,169,185,.5)}
+.lbl.h{text-align:center}
+.lbl.over small{color:#f28c74}
+.lbl.now{font:italic 14px var(--serif);color:var(--gold)}
+.lbl.now small{font-style:normal}
+.lbl.star{font:italic 15px var(--serif);color:var(--gold);text-align:center}
+.msg{position:absolute;left:0;right:0;text-align:center;font:italic 16px var(--serif);color:#d9c9c0;padding:0 20px}
+.msg small{display:block;font:11px var(--mono);font-style:normal;color:var(--dim);margin-top:6px}
+.dash{transition:stroke-dashoffset 1.6s cubic-bezier(.45,.1,.2,1)}
+.fade{opacity:0;transition:opacity .6s ease}.fade.in{opacity:1}
+.pulse{animation:pulse 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{50%{opacity:.55;transform:scale(1.12)}}
+.legend{display:flex;gap:14px;flex-wrap:wrap;padding:10px 18px 14px;font:10.5px var(--mono);color:var(--muted);border-top:1px solid var(--line)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.lower{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px;align-items:start}
+h2{font:400 20px var(--serif);margin:4px 0 12px}
+.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.post{position:relative;padding-left:14px;opacity:0;animation:up .6s ease forwards}
+.post::before{content:"";position:absolute;left:3px;top:8px;bottom:-4px;width:3px;border-radius:2px;background:linear-gradient(#6d5644,#3a2d28)}
+.board{display:inline-block;max-width:100%;padding:5px 22px 5px 10px;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#1c140e;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.post ul{list-style:none;margin:8px 0 0;padding:0}
+.post li{font:italic 14px/1.45 var(--serif);color:#e9dfd2;padding:3px 0}
+.terrain svg{display:block;width:100%;height:120px}
+.ticks{display:grid;grid-template-columns:repeat(12,1fr);font:9.5px var(--mono);color:var(--dim);margin-top:4px}
+.ticks span{border-left:1px solid #33293b;padding-left:3px;white-space:nowrap;overflow:hidden}
+#ter{transform:scaleY(0);transform-origin:50% 100%;transform-box:fill-box;transition:transform 1.1s cubic-bezier(.2,.8,.2,1) .25s}
+#ter.in{transform:none}
+.stats{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}
+.stats div{font:10.5px var(--mono);color:var(--muted)}.stats b{display:block;font-size:15px;color:var(--ink);font-weight:500;margin-top:2px}
+.quote{margin-top:12px;font:italic 13.5px/1.5 var(--serif);color:#d9cbc2;border-left:2px solid var(--warm);padding-left:10px}
+.quote small{display:block;font:10px var(--mono);font-style:normal;color:var(--dim);margin-top:4px}
+footer{margin-top:20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:10.5px var(--mono);color:var(--dim);border-top:1px solid var(--line);padding-top:12px}
+@media(max-width:900px){.lower{grid-template-columns:1fr}.leg{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.focus span,.post{opacity:1;transform:none}#ter{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><div class="k">Mono Sapiens · journey<span id="demo"></span></div><h1 id="hello">Your road</h1></div>
+  <div class="meta">
+    <div>Today<b id="m-today">—</b></div>
+    <div>Milestones<b id="m-ms">—</b></div>
+    <div>North star<b id="m-ns">—</b></div>
+    <div>Journal streak<b id="m-streak">—</b></div>
+  </div>
+</header>
+<div id="banner"></div>
+<section class="card leg">
+  <div><div class="k">This leg of the journey</div><div class="t" id="season"></div></div>
+  <div id="focus"></div>
+</section>
+<section class="card roadbox">
+  <div id="road" role="img" aria-label="A road from today toward your north star, with your milestones along the way"></div>
+  <div class="legend" id="legend"></div>
+</section>
+<section class="lower">
+  <div class="card"><div class="k">Signposts</div><h2>Where the road leads</h2><div id="posts"></div></div>
+  <div class="card terrain"><div class="k">Terrain · last 12 weeks</div><h2>Energy, as elevation</h2><div id="terrain"></div></div>
+</section>
+<footer><span id="built"></span><span>Private · built from files on this computer</span></footer>
+</div>
+<script>
+const D = __DATA__;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const arr = v => Array.isArray(v) ? v : [];
+const num = v => (typeof v === 'number' && isFinite(v)) ? v : null;
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NS = 'http://www.w3.org/2000/svg';
+const HUES = ['#e9c46a','#c7a8ff','#7fd1a8','#f4a261','#f28482','#84c7e8','#a3b4ff','#f6b8d0','#ffd27f','#9ad06e','#e0a96d','#efe3c8'];
+const P = arr(D.pillars);
+const pid = p => parseInt(p && p.id, 10) || 0;
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const pd = s => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ''); return m ? new Date(Date.UTC(+m[1], +m[2]-1, +m[3])) : null; };
+const iso = d => d.toISOString().slice(0, 10);
+const TODAY = pd(D.today) || pd(new Date().toISOString());
+const TODAY_M = iso(TODAY).slice(0, 7);
+const fmtDay = d => `${d.getUTCDate()} ${MON[d.getUTCMonth()]}`;
+const fmtMonth = s => { const m = /^(\d{4})-(\d{2})/.exec(s || ''); return m ? `${MON[+m[2]-1] || ''} ${m[1]}`.trim() : ''; };
+const short = t => String(t || '').split(/\s*&\s*|\s+and\s+/i)[0];
+function pillarOf(code){ const n = parseInt(code, 10); if (!n) return null; const i = P.findIndex(p => pid(p) === n); return i >= 0 ? {i, p:P[i], c:HUES[i % 12]} : (n <= 12 ? {i:n-1, p:null, c:HUES[n-1]} : null); }
+function pillarForArea(area){
+  const a = String(area || '').toLowerCase().trim(); if (!a) return null;
+  let i = P.findIndex(p => { const t = String(p.title || '').toLowerCase(); return t && (t.startsWith(a) || a.startsWith(t)); });
+  if (i < 0) i = P.findIndex(p => { const w = String(p.title || '').toLowerCase().split(/[\s&,]+/)[0]; return w && a.split(/[\s&,]+/)[0] === w; });
+  return i < 0 ? null : {i, p:P[i], c:HUES[i % 12]};
+}
+
+// ---- header & banner ----
+$('hello').innerHTML = D.alias ? `${esc(D.alias)}<em>'s road</em>` : 'Your <em>road</em>';
+$('m-today').textContent = fmtDay(TODAY) + ' ' + TODAY.getUTCFullYear();
+const MS = arr(D.milestones).filter(m => m && String(m.text || '').trim());
+const nDone = MS.filter(m => m.done).length;
+$('m-ms').textContent = MS.length ? `${nDone} of ${MS.length} done` : 'none yet';
+const STARS = arr(D.north_star).filter(s => s && String(s.text || '').trim());
+$('m-ns').textContent = STARS.length ? `${STARS.length} declaration${STARS.length === 1 ? '' : 's'}` : 'not declared';
+const streak = num(D.streak) || 0;
+$('m-streak').textContent = streak ? `${streak} day${streak === 1 ? '' : 's'}` : '—';
+$('built').textContent = 'Built ' + (D.built || '—');
+if (D.demo) $('demo').innerHTML = '<span class="demo">SAMPLE DATA</span>';
+if (D.setup !== 'done') $('banner').innerHTML = `<div class="banner"><b>Setup not finished.</b> Say <i>"set me up"</i> to your Mono Sapiens.</div>`;
+else if (D.onboarding !== 'done') $('banner').innerHTML = `<div class="banner"><b>Onboarding ${D.onboarding === 'in-progress' ? 'in progress' : 'not started'}.</b> Say <i>"let's do onboarding"</i> to keep going; your road gets clearer with every answer.</div>`;
+
+// ---- this leg ----
+$('season').innerHTML = D.season ? esc(D.season) : '<span style="color:var(--dim)">An unnamed season</span>';
+const FOCUS = arr(D.focus).map(s => String(s ?? '').trim()).filter(s => s && !/^[#|>]/.test(s)).slice(0, 5);
+$('focus').innerHTML = FOCUS.length
+  ? `<div class="focus">${FOCUS.map((f, i) => `<span style="animation-delay:${.15 + i*.1}s">${esc(f)}</span>`).join('')}</div>`
+  : `<div class="empty">No focus set for this leg yet. Say <i>"let's set my season focus"</i> and name up to five things that matter most right now.</div>`;
+
+// ---- the road ----
+const ord = m => /^\d{4}-\d{2}/.test(m.target || '') ? m.target : '9999';
+const done = MS.filter(m => m.done).sort((a, b) => ord(a) < ord(b) ? -1 : ord(a) > ord(b) ? 1 : 0);
+const ahead = MS.filter(m => !m.done).sort((a, b) => ord(a) < ord(b) ? -1 : ord(a) > ord(b) ? 1 : 0);
+const road = $('road');
+let lastKey = '', drawn = false;
+function el(tag, attrs, parent){ const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+function buildPath(vert, W, H){
+  const pts = [];
+  if (!vert) {
+    const x0 = 46, x1 = W - 74, cy = H/2 + 12, A = 30, segs = Math.max(3, Math.round((x1 - x0)/230));
+    for (let i = 0; i <= segs; i++) pts.push([x0 + (x1 - x0)*i/segs, i === 0 ? cy : i === segs ? cy - A*1.5 : cy + (i % 2 ? -A : A)]);
+    let d = `M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
+    for (let i = 1; i < pts.length; i++) { const [ax, ay] = pts[i-1], [bx, by] = pts[i], mx = (ax + bx)/2; d += ` C${mx.toFixed(1)},${ay.toFixed(1)} ${mx.toFixed(1)},${by.toFixed(1)} ${bx.toFixed(1)},${by.toFixed(1)}`; }
+    return {d, end:pts[pts.length-1]};
+  }
+  const y0 = 44, y1 = H - 96, xc = 64, A = 22, segs = Math.max(3, Math.round((y1 - y0)/150));
+  for (let i = 0; i <= segs; i++) pts.push([i === 0 || i === segs ? xc : xc + (i % 2 ? A : -A), y0 + (y1 - y0)*i/segs]);
+  let d = `M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
+  for (let i = 1; i < pts.length; i++) { const [ax, ay] = pts[i-1], [bx, by] = pts[i], my = (ay + by)/2; d += ` C${ax.toFixed(1)},${my.toFixed(1)} ${bx.toFixed(1)},${my.toFixed(1)} ${bx.toFixed(1)},${by.toFixed(1)}`; }
+  return {d, end:pts[pts.length-1]};
+}
+function renderRoad(){
+  const W = road.clientWidth; if (!W) return;
+  const slots = done.length + ahead.length + 1;
+  const vert = W < 760 || slots*62 > W - 140;
+  const H = vert ? Math.max(380, 150 + slots*78) : 400;
+  const key = `${W}|${vert}`; if (key === lastKey) return; lastKey = key;
+  const animate = !drawn && !REDUCED; drawn = true;
+  road.innerHTML = ''; road.style.height = H + 'px';
+  const svg = el('svg', {width:W, height:H, viewBox:`0 0 ${W} ${H}`, 'aria-hidden':'true'}, road);
+  const defs = el('defs', {}, svg);
+  const sg = el('radialGradient', {id:'sg'}, defs);
+  el('stop', {offset:'0', 'stop-color':'#fff3d6', 'stop-opacity':'1'}, sg); el('stop', {offset:'.25', 'stop-color':'#ffd38a', 'stop-opacity':'.55'}, sg); el('stop', {offset:'1', 'stop-color':'#f3a65a', 'stop-opacity':'0'}, sg);
+  // faint sky stars
+  let s = 11; const rnd = () => (s = (s*1664525 + 1013904223) >>> 0)/4294967296;
+  const sky = el('g', {fill:'#f6e9ff'}, svg);
+  for (let k = 0; k < Math.round(W*H/5200); k++) el('circle', {cx:(rnd()*W).toFixed(1), cy:(rnd()*H*.8).toFixed(1), r:(rnd()*.9 + .2).toFixed(2), opacity:(.1 + rnd()*.35).toFixed(2)}, sky);
+  const {d, end} = buildPath(vert, W, H);
+  const mask = el('mask', {id:'rm', maskUnits:'userSpaceOnUse', x:0, y:0, width:W, height:H}, defs);
+  const mp = el('path', {d, fill:'none', stroke:'#fff', 'stroke-width':48, 'stroke-linecap':'round'}, mask);
+  const g = el('g', {mask:'url(#rm)'}, svg);
+  el('path', {d, fill:'none', stroke:'#000', 'stroke-opacity':'.35', 'stroke-width':30, 'stroke-linecap':'round', transform:'translate(0,4)'}, g);
+  el('path', {d, fill:'none', stroke:'#3a2d3f', 'stroke-width':24, 'stroke-linecap':'round'}, g);
+  el('path', {d, fill:'none', stroke:'#4b3a4c', 'stroke-width':24, 'stroke-linecap':'round', 'stroke-opacity':'.5', 'stroke-dasharray':'1 3'}, g);
+  const centre = el('path', {d, fill:'none', stroke:'#e8d6b8', 'stroke-opacity':'.45', 'stroke-width':1.6, 'stroke-dasharray':'9 11'}, g);
+  const L = centre.getTotalLength() || 1;
+  // where the traveller stands
+  const tf = !MS.length ? 0 : done.length ? Math.min(.42, .06 + done.length*.11) : .03;
+  const frac = [];
+  done.forEach((m, j) => frac.push([m, .015 + (tf - .06)*(done.length === 1 ? .5 : j/(done.length - 1))]));
+  ahead.forEach((m, j) => frac.push([m, tf + .09 + (.9 - tf - .09)*(ahead.length === 1 ? .35 : j/(ahead.length - 1))]));
+  // travelled stretch glows warm
+  if (tf > 0) el('path', {d, fill:'none', stroke:'#f3a65a', 'stroke-opacity':'.55', 'stroke-width':3, 'stroke-linecap':'round', 'stroke-dasharray':`${(L*tf).toFixed(1)} ${L*2}`}, g);
+  // draw-in
+  const ML = mp.getTotalLength() || L;
+  mp.setAttribute('stroke-dasharray', `${ML + 60} ${ML + 60}`);
+  mp.setAttribute('stroke-dashoffset', animate ? ML + 60 : 0);
+  if (animate) { mp.getBoundingClientRect(); const go = () => { mp.classList.add('dash'); mp.setAttribute('stroke-dashoffset', 0); };
+    requestAnimationFrame(() => requestAnimationFrame(go)); setTimeout(go, 120); }
+  const CY = H/2 + 12, BAND_UP = CY - 54, BAND_DN = CY + 54;
+  const at = f => { const p = centre.getPointAtLength(Math.max(0, Math.min(1, f))*L); return [p.x, p.y]; };
+  const delay = f => animate ? Math.round(150 + f*1300) : 0;
+  const lbls = [];
+  const reveal = (node, f) => { if (!animate) { node.classList.add('in'); return; } setTimeout(() => node.classList.add('in'), delay(f)); };
+  // north star
+  const [ex, ey] = end, sx = vert ? ex : ex + 30, sy = vert ? ey + 46 : ey - 26, faint = !MS.length && !STARS.length;
+  const star = el('g', {class:'fade', opacity:faint ? .4 : 1}, svg);
+  el('circle', {cx:sx, cy:sy, r:faint ? 30 : 46, fill:'url(#sg)', class:REDUCED ? '' : 'pulse'}, star);
+  const sp = []; for (let k = 0; k < 8; k++) { const a = k*Math.PI/4 - Math.PI/2, rr = k % 2 ? 3.4 : 12; sp.push(`${(sx + rr*Math.cos(a)).toFixed(1)},${(sy + rr*Math.sin(a)).toFixed(1)}`); }
+  el('polygon', {points:sp.join(' '), fill:'#fff8e6'}, star);
+  reveal(star, 1);
+  lbls.push({cls:'star', html:`North Star<small>${STARS.length ? esc(STARS.length + ' declaration' + (STARS.length === 1 ? '' : 's')) : 'not yet declared'}</small>`, x:sx, y:sy, side:vert ? 'right' : 'up', f:1, off:vert ? 24 : 34, w:150});
+  // milestones
+  const items = frac.map(([m, f]) => ({m, f, pos:at(f)}));
+  const slotsArr = [...items.filter(x => x.m.done), {now:true, f:tf, pos:at(tf)}, ...items.filter(x => !x.m.done)];
+  const nowIdx = done.length;
+  slotsArr.forEach((it, k) => { it.side = vert ? 'right' : ((k - nowIdx) % 2 === 0 ? 'down' : 'up'); });
+  slotsArr.forEach((it, k) => {
+    const [x, y] = it.pos;
+    if (it.now) {
+      const tg = el('g', {class:'fade'}, svg);
+      el('circle', {cx:x, cy:y, r:15, fill:'#f3a65a', 'fill-opacity':'.18', class:REDUCED ? '' : 'pulse'}, tg);
+      el('circle', {cx:x, cy:y, r:8, fill:'#ffd38a', stroke:'#2a1d18', 'stroke-width':2}, tg);
+      el('circle', {cx:x, cy:y, r:2.6, fill:'#2a1d18'}, tg);
+      reveal(tg, 0);
+      const season = D.season ? `<small>${esc(D.season)}</small>` : '';
+      lbls.push({cls:'now', html:`Now · ${esc(fmtDay(TODAY))}${season}`, x, y, side:it.side, f:0, off:22, w:vert ? 0 : 190});
+      return;
+    }
+    const m = it.m, po = pillarOf(m.pillar), c = po ? po.c : '#cdbfae', over = !m.done && m.target && m.target.slice(0, 7) < TODAY_M;
+    const mg = el('g', {class:'fade'}, svg);
+    if (!vert) el('line', {x1:x, y1:y + (it.side === 'up' ? -10 : 10), x2:x, y2:it.side === 'up' ? BAND_UP + 4 : BAND_DN - 4, stroke:c, 'stroke-opacity':'.45', 'stroke-width':1}, mg);
+    if (m.done) { el('circle', {cx:x, cy:y, r:6.5, fill:c, 'fill-opacity':'.55'}, mg); el('path', {d:`M${x-3},${y} l2.2,2.4 l4,-4.6`, fill:'none', stroke:'#1a1320', 'stroke-width':1.6, 'stroke-linecap':'round'}, mg); }
+    else { el('circle', {cx:x, cy:y, r:7.5, fill:'#1a1320', stroke:c, 'stroke-width':2.4}, mg); el('circle', {cx:x, cy:y, r:2.4, fill:c}, mg); }
+    const t = el('title', {}, mg); t.textContent = `${m.text}${po && po.p ? ' · ' + po.p.title : ''}`;
+    reveal(mg, it.f);
+    const tgt = m.target ? fmtMonth(m.target) || String(m.target) : 'no date set';
+    const tag = m.done ? 'done' : over ? 'overdue' : '';
+    lbls.push({cls:(m.done ? 'done ' : '') + (over ? 'over' : ''), html:`<span>${esc(m.text)}</span><small><i class="dot" style="background:${c};width:6px;height:6px;margin-right:5px;vertical-align:1px"></i>${esc(tgt)}${tag ? ' · ' + tag : ''}${po && po.p ? ' · ' + esc(short(po.p.title)) : ''}</small>`, x, y, side:it.side, f:it.f, off:26});
+  });
+  // label boxes: centre on the marker, keep inside the road, then split overlaps between same-side neighbours
+  lbls.forEach(a => { if (a.side === 'right') return; const w = a.w || 180; a.l = a.x - w/2; a.r = a.x + w/2;
+    if (a.l < 6) { a.r += 6 - a.l; a.l = 6; } if (a.r > W - 6) { a.l -= a.r - (W - 6); a.r = W - 6; } });
+  ['up', 'down'].forEach(side => { const s = lbls.filter(a => a.side === side).sort((a, b) => a.x - b.x);
+    for (let k = 1; k < s.length; k++) { const a = s[k-1], b = s[k]; if (a.r <= b.l - 10) continue;
+      const m = Math.max(a.l + 60, Math.min(b.r - 60, (a.x + b.x)/2)); a.r = Math.min(a.r, m - 6); b.l = Math.max(b.l, m + 6); } });
+  lbls.forEach(a => {
+    const div = document.createElement('div'); div.className = 'lbl ' + a.cls; div.innerHTML = a.html;
+    if (a.side === 'right') { const left = a.x + a.off; div.style.left = left + 'px'; div.style.width = Math.max(120, W - left - 18) + 'px'; div.style.top = a.y + 'px'; div.style.transform = 'translateY(-50%)'; }
+    else { div.classList.add('h'); div.style.left = a.l + 'px'; div.style.width = Math.max(40, a.r - a.l) + 'px';
+      const band = a.cls !== 'star';
+      if (a.side === 'up') div.style.bottom = (H - (band ? BAND_UP : a.y - a.off)) + 'px'; else div.style.top = (band ? BAND_DN : a.y + a.off) + 'px'; }
+    road.appendChild(div); reveal(div, a.f);
+  });
+  if (!MS.length) {
+    const msg = document.createElement('div'); msg.className = 'msg';
+    msg.innerHTML = `Your road appears as you set milestones.<small>Say "let's do my north star."</small>`;
+    if (vert) { msg.style.top = Math.round(H*.42) + 'px'; msg.style.left = '110px'; msg.style.textAlign = 'left'; }
+    else { msg.style.top = '70px'; msg.style.left = '22%'; msg.style.right = '22%'; }
+    road.appendChild(msg);
+  }
+}
+new ResizeObserver(() => requestAnimationFrame(renderRoad)).observe(road);
+renderRoad();
+const used = []; MS.forEach(m => { const po = pillarOf(m.pillar); if (po && po.p && !used.some(u => u.i === po.i)) used.push(po); });
+used.sort((a, b) => a.i - b.i);
+$('legend').innerHTML = `<span><i class="dot" style="background:#ffd38a"></i>you, today</span><span><i class="dot" style="border:2px solid #cdbfae;width:9px;height:9px"></i>ahead</span><span><i class="dot" style="background:#cdbfae;opacity:.6"></i>done</span>`
+  + used.map(u => `<span><i class="dot" style="background:${u.c}"></i>${esc(short(u.p.title))}</span>`).join('');
+
+// ---- signposts ----
+const groups = [];
+STARS.forEach(s => { const a = String(s.area || '').trim() || 'North star'; let g = groups.find(x => x.a.toLowerCase() === a.toLowerCase()); if (!g) groups.push(g = {a, items:[], po:pillarForArea(a)}); g.items.push(s.text); });
+groups.sort((x, y) => (x.po ? x.po.i : 99) - (y.po ? y.po.i : 99));
+$('posts').innerHTML = groups.length
+  ? `<div class="posts">${groups.map((g, i) => `<div class="post" style="animation-delay:${.3 + i*.07}s"><span class="board" style="background:${g.po ? g.po.c : '#e0c9a6'}" title="${esc(g.a)}">${esc(g.a)}</span><ul>${g.items.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`).join('')}</div>`
+  : `<div class="empty">No signposts yet. Your north star is who you are becoming in each area of life. Say <i>"let's do my north star"</i>.</div>`;
+
+// ---- terrain ----
+(function(){
+  const J = (D.journal && typeof D.journal === 'object') ? D.journal : {};
+  const days = []; for (let i = 83; i >= 0; i--) { const d = new Date(TODAY.getTime() - i*864e5), k = iso(d), e = num(J[k]); days.push({d, k, e:e && e > 0 ? Math.min(10, e) : 0}); }
+  const rec = days.filter(x => x.e);
+  const box = $('terrain');
+  const ticks = `<div class="ticks">${Array.from({length:12}, (_, w) => `<span>${esc(fmtDay(days[w*7].d))}</span>`).join('')}</div>`;
+  const X = i => i*10 + 5, Y = e => 112 - e*10;
+  let areas = '', ridge = '', dots = '', hits = '';
+  let seg = [];
+  const flush = () => { if (!seg.length) return;
+    const pts = seg.length === 1 ? [[X(seg[0].i) - 4, Y(seg[0].e)], [X(seg[0].i) + 4, Y(seg[0].e)]] : seg.map(s => [X(s.i), Y(s.e)]);
+    let d = `M${pts[0][0]},${pts[0][1]}`; for (let k = 1; k < pts.length; k++) { const [ax, ay] = pts[k-1], [bx, by] = pts[k], mx = (ax + bx)/2; d += ` C${mx},${ay} ${mx},${by} ${bx},${by}`; }
+    areas += `<path d="${d} L${pts[pts.length-1][0]},118 L${pts[0][0]},118 Z" fill="url(#tg)"/>`; ridge += `<path d="${d}" fill="none" stroke="#ffd38a" stroke-width="1.6" vector-effect="non-scaling-stroke"/>`; seg = []; };
+  days.forEach((x, i) => { if (x.e) seg.push({i, e:x.e}); else { flush(); dots += `<rect x="${X(i) - 1.5}" y="116" width="3" height="2" fill="#5a4a5e"/>`; }
+    hits += `<rect x="${i*10}" y="0" width="10" height="120" fill="transparent"><title>${esc(x.k)} · ${x.e ? 'energy ' + x.e + '/10' : 'no entry'}</title></rect>`; });
+  flush();
+  const svg = `<svg viewBox="0 0 840 120" preserveAspectRatio="none" aria-label="Journal energy over the last 84 days"><defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3a65a" stop-opacity=".55"/><stop offset="1" stop-color="#6b3b4a" stop-opacity=".15"/></linearGradient></defs>
+    <line x1="0" y1="62" x2="840" y2="62" stroke="#ffffff" stroke-opacity=".07" stroke-dasharray="3 5" vector-effect="non-scaling-stroke"/>
+    <line x1="0" y1="118" x2="840" y2="118" stroke="#4a3c4e" vector-effect="non-scaling-stroke"/><g id="ter">${areas}${ridge}</g>${dots}${hits}</svg>`;
+  if (!rec.length) {
+    box.innerHTML = svg + ticks + `<div class="empty" style="margin-top:12px">Flat ground so far. Each journal entry with an energy score raises the terrain. Say <i>"let's journal"</i>.</div>`;
+  } else {
+    const avg = rec.reduce((a, x) => a + x.e, 0)/rec.length;
+    const best = rec.reduce((a, x) => x.e > a.e ? x : a, rec[0]);
+    const recent = rec.filter(x => x.d.getTime() > TODAY.getTime() - 14*864e5), prev = rec.filter(x => x.d.getTime() <= TODAY.getTime() - 14*864e5 && x.d.getTime() > TODAY.getTime() - 28*864e5);
+    const mean = a => a.reduce((s, x) => s + x.e, 0)/a.length;
+    const trend = recent.length && prev.length ? mean(recent) - mean(prev) : null;
+    const lj = D.last_journal && typeof D.last_journal === 'object' ? D.last_journal : {};
+    box.innerHTML = svg + ticks + `<div class="stats"><div>Average<b>${avg.toFixed(1)}/10</b></div><div>Days logged<b>${rec.length}/84</b></div><div>Peak<b>${best.e}/10 · ${esc(fmtDay(best.d))}</b></div>${trend == null ? '' : `<div>Last 2 weeks<b>${trend >= 0 ? '▲ +' : '▼ '}${trend.toFixed(1)}</b></div>`}</div>`
+      + (lj.excerpt ? `<div class="quote">"${esc(lj.excerpt)}"<small>${esc(lj.date || '')}${num(lj.energy) ? ' · energy ' + lj.energy + '/10' : ''}</small></div>` : '');
+  }
+  const ter = document.getElementById('ter');
+  if (REDUCED) ter.classList.add('in'); else requestAnimationFrame(() => requestAnimationFrame(() => ter.classList.add('in')));
+  setTimeout(() => ter.classList.add('in'), 400);
+})();
+</script>
+</body>
+</html>

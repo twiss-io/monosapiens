@@ -6,6 +6,7 @@
 !/distribution.yaml
 !/SOUL.md
 !/scripts/
+!/extras/
 !/cron/
 /cron/*
 !/cron/jobs.json

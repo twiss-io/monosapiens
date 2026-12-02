@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Today · Mono Sapiens</title>
+<style>
+:root{--bg:#f5f1ea;--paper:#fbf9f5;--ink:#2b2724;--soft:#5f5851;--muted:#8d857c;--line:#e6dfd4;--wash:#efe8dd;--accent:#c0683a;--accent-soft:#f3e0d2;--serif:Georgia,"Times New Roman",serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--mono:ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{padding:clamp(22px,5vw,64px) clamp(16px,4vw,48px) 36px}
+.wrap{max-width:860px;margin:0 auto}
+.k{font:11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.tag{font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);padding:3px 8px;border-radius:20px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,6vw,58px);letter-spacing:-.02em;line-height:1.05;margin:18px 0 8px}
+.date{font-size:clamp(15px,1.8vw,18px);color:var(--soft)}
+.season{margin-top:6px;font-size:13.5px;color:var(--muted);font-style:italic;font-family:var(--serif)}
+.banner{margin-top:22px;background:var(--accent-soft);color:#6e3a1d;padding:11px 15px;border-radius:10px;font-size:13.5px;line-height:1.5}
+.one{margin-top:38px;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px;padding:clamp(20px,3vw,30px)}
+.one .t{font-family:var(--serif);font-size:clamp(22px,3.2vw,30px);line-height:1.3;margin:10px 0 0}
+.one .also{margin-top:14px;font-size:13.5px;color:var(--muted);line-height:1.6}
+.one .also span{color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,26px);margin-top:clamp(18px,2.4vw,26px)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,2.4vw,24px);min-width:0}
+.card h2{font-family:var(--serif);font-weight:400;font-size:20px;margin:6px 0 14px;letter-spacing:-.01em}
+.wide{grid-column:1/-1}
+.item{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.item:first-of-type{border-top:0;padding-top:2px}
+.item small{color:var(--muted);font-size:13px;white-space:nowrap}
+.item em{font-style:normal;color:var(--muted);font-size:12.5px;margin-left:6px}
+.cd{font-family:var(--serif);font-size:22px;color:var(--accent);white-space:nowrap}
+.cd small{font-family:var(--sans);font-size:12px;color:var(--muted);margin-left:3px}
+.empty{color:var(--muted);font-size:14px;line-height:1.6}
+.empty i{color:var(--soft)}
+.quote{font-family:var(--serif);font-size:17px;line-height:1.6;color:var(--soft);margin:0;padding-left:14px;border-left:2px solid var(--line)}
+.qmeta{margin-top:12px;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pips{display:inline-flex;gap:3px}.pips i{width:7px;height:7px;border-radius:50%;background:var(--line)}.pips i.on{background:var(--accent)}
+.strip{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:92px}
+.day{display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.bar{width:100%;max-width:34px;border-radius:6px 6px 3px 3px;background:var(--accent);opacity:.85;height:0;transition:height .9s cubic-bezier(.2,.8,.2,1)}
+.bar.none{background:transparent;border:1px dashed var(--line);opacity:1}
+.day.today .bar{opacity:1}
+.day span{font:10.5px var(--mono);color:var(--muted)}
+.day.today span{color:var(--accent)}
+.note{font-size:13px;color:var(--muted);margin-top:12px;line-height:1.5}
+.time p{font-size:17px;line-height:1.55;margin:0 0 6px;font-family:var(--serif)}
+.time p b{font-weight:400;color:var(--accent)}
+.time p small{font-family:var(--sans);font-size:13px;color:var(--muted)}
+.pillars{margin-top:clamp(26px,4vw,42px);text-align:center}
+.dots{display:flex;justify-content:center;gap:clamp(8px,1.6vw,16px);flex-wrap:wrap;margin-top:12px}
+.dot{display:flex;flex-direction:column;align-items:center;gap:6px;width:34px}
+.dot i{width:16px;height:16px;border-radius:50%;background:var(--accent);transform:scale(0);transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+.dot i.null{background:transparent;border:1.5px solid #cfc6b9}
+.dot span{font:10px var(--mono);color:var(--muted)}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:11px var(--mono);color:var(--muted)}
+.fade{opacity:0;transform:translateY(8px);animation:up .7s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.fade{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top fade"><div class="k">Mono Sapiens · Today</div><div id="demo"></div></div>
+  <header class="fade" style="animation-delay:.05s">
+    <h1 id="hello">Good morning</h1>
+    <div class="date" id="date"></div>
+    <div class="season" id="season"></div>
+  </header>
+  <div id="banner"></div>
+
+  <section class="one fade" style="animation-delay:.12s"><div class="k">The one thing</div><div id="one"></div></section>
+
+  <div class="grid">
+    <section class="card fade" style="animation-delay:.2s"><div class="k">Reach out</div><h2>People to reach today</h2><div id="due"></div></section>
+    <section class="card fade" style="animation-delay:.26s"><div class="k">Celebrate</div><h2>Birthdays this week</h2><div id="bdays"></div></section>
+    <section class="card fade wide" style="animation-delay:.32s"><div class="k">Decide</div><h2>Decisions due</h2><div id="deals"></div></section>
+    <section class="card fade" style="animation-delay:.38s"><div class="k" id="j-k">Yesterday</div><h2>From your journal</h2><div id="journal"></div></section>
+    <section class="card fade" style="animation-delay:.44s"><div class="k">Energy · last 7 days</div><h2 id="e-h">How you've been feeling</h2><div class="strip" id="strip"></div><div class="note" id="e-note"></div></section>
+    <section class="card fade wide time" style="animation-delay:.5s"><div class="k" id="t-k">This week's time</div><h2>Where the hours went</h2><div id="time"></div></section>
+  </div>
+
+  <section class="pillars fade" style="animation-delay:.56s"><div class="k">Twelve pillars</div><div class="dots" id="dots"></div></section>
+
+  <footer><span id="built"></span><span>Private · built from files on this computer</span></footer>
+</div>
+
+<script>
+const D = __DATA__;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const arr = v => Array.isArray(v) ? v : [];
+const num = v => (typeof v === 'number' && isFinite(v)) ? v : null;
+const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+const parseDay = s => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || '')); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
+const key = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const today = parseDay(D.today) || (() => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); })();
+const diffDays = d => Math.round((d - today) / 86400000);
+const fmtShort = d => d.toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short'});
+const empty = html => `<div class="empty">${html}</div>`;
+
+// ---- header ----
+const h = new Date().getHours();
+const greet = h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
+$('hello').textContent = D.alias ? `${greet}, ${D.alias}` : greet;
+$('date').textContent = today.toLocaleDateString('en-GB', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'});
+$('season').textContent = D.season ? D.season : '';
+if (D.demo) $('demo').innerHTML = '<span class="tag">Sample data</span>';
+if (D.setup !== 'done') $('banner').innerHTML = '<div class="banner"><b>Setup not finished.</b> Say <i>"set me up"</i> to your clone and this page will fill in as you go.</div>';
+else if (D.onboarding !== 'done') $('banner').innerHTML = `<div class="banner"><b>Onboarding ${D.onboarding === 'in-progress' ? 'in progress' : 'not started'}.</b> Say <i>"let's do onboarding"</i> whenever you have ten quiet minutes.</div>`;
+$('built').textContent = 'Built ' + (D.built || '—') + (num(D.inbox) ? ` · ${plural(D.inbox, 'item')} waiting in your inbox` : '');
+
+// ---- the one thing ----
+const focus = arr(D.focus).filter(f => typeof f === 'string' && f.trim() && !/^\s*(#|\||-{3}|>)/.test(f)).map(f => f.replace(/^\s*[-*]\s+(\[.\]\s*)?/, '').trim()).filter(Boolean);
+$('one').innerHTML = focus.length
+  ? `<p class="t">${esc(focus[0])}</p>${focus.length > 1 ? `<div class="also">Also this season: ${focus.slice(1).map(f => `<span>${esc(f)}</span>`).join(' · ')}</div>` : ''}`
+  : `<p class="t" style="color:var(--muted)">Nothing chosen yet.</p><div class="also">Tell your clone <i>"my focus this season is …"</i> and the most important thing will wait for you here every morning.</div>`;
+
+// ---- people ----
+const due = arr(D.due);
+$('due').innerHTML = due.length
+  ? due.slice(0, 6).map(p => { const ds = num(p.days_since);
+      return `<div class="item"><span>${esc(p.name)}${p.circle ? `<em>${esc(p.circle)}</em>` : ''}</span><small>${ds == null ? 'not logged yet' : ds === 0 ? 'spoke today' : plural(ds, 'day') + ' since'}</small></div>`; }).join('')
+    + (due.length > 6 ? `<div class="note">and ${due.length - 6} more when you have time.</div>` : '')
+  : empty(num(D.people_total) ? 'Everyone is in good standing. No one is waiting to hear from you.' : 'No people yet. Tell your clone about someone you met and it will start remembering who to reach.');
+
+// ---- birthdays ----
+const bd = arr(D.birthdays).filter(b => num(b.in_days) != null).sort((a, b) => a.in_days - b.in_days);
+const week = bd.filter(b => b.in_days <= 7);
+const bdLabel = n => n === 0 ? 'today' : n === 1 ? 'tomorrow' : 'in ' + n + ' days';
+$('bdays').innerHTML = week.length
+  ? week.map(b => { const d = parseDay(b.date); return `<div class="item"><span>${esc(b.name)}${d ? `<em>${esc(fmtShort(d))}</em>` : ''}</span><small style="${b.in_days <= 1 ? 'color:var(--accent)' : ''}">${bdLabel(b.in_days)}</small></div>`; }).join('')
+  : empty(bd.length ? `None this week. Next up: <i>${esc(bd[0].name)}</i> ${bdLabel(bd[0].in_days)}.` : 'No birthdays this week. Mention a birthday when you talk about someone and your clone will remind you.');
+
+// ---- decisions ----
+const deals = arr(D.deals);
+const soon = deals.map(d => ({...d, dd: parseDay(d.decide_by)})).filter(d => d.dd).map(d => ({...d, n: diffDays(d.dd)})).filter(d => d.n <= 14).sort((a, b) => a.n - b.n);
+$('deals').innerHTML = soon.length
+  ? soon.map(d => `<div class="item"><span>${esc(d.title)}<em>decide by ${esc(fmtShort(d.dd))}</em></span><span class="cd">${d.n < 0 ? Math.abs(d.n) + '<small>days overdue</small>' : d.n === 0 ? 'today' : d.n + `<small>${d.n === 1 ? 'day' : 'days'} left</small>`}</span></div>`).join('')
+  : empty(deals.length ? `Nothing to decide in the next two weeks. ${plural(deals.length, 'open deal')} on the table, none urgent.` : 'No open decisions. Describe an opportunity to your clone and it will help you weigh it up, with a date to decide by.');
+
+// ---- journal ----
+const lj = D.last_journal && typeof D.last_journal === 'object' ? D.last_journal : {};
+const ljd = parseDay(lj.date);
+if (ljd) { const n = diffDays(ljd); $('j-k').textContent = n === -1 ? 'Yesterday' : n === 0 ? 'Today' : fmtShort(ljd); }
+const pips = e => `<span class="pips">${Array.from({length: 10}, (_, i) => `<i class="${i < e ? 'on' : ''}"></i>`).join('')}</span>`;
+const lje = num(lj.energy);
+$('journal').innerHTML = lj.excerpt
+  ? `<p class="quote">${esc(lj.excerpt)}</p><div class="qmeta">${lje ? `Energy ${lje}/10 ${pips(lje)}` : 'Energy not recorded'}${num(D.streak) ? ` · ${plural(D.streak, 'day')} in a row` : ''}</div>`
+  : empty('No journal yet. At the end of the day, just tell your clone how it went. One line is enough.');
+
+// ---- energy strip ----
+const J = D.journal && typeof D.journal === 'object' ? D.journal : {};
+const days = [];
+for (let i = 6; i >= 0; i--) { const d = new Date(today); d.setDate(d.getDate() - i); const v = num(J[key(d)]); days.push({d, v: v && v > 0 ? v : null}); }
+const logged = days.filter(x => x.v);
+$('strip').innerHTML = days.map((x, i) => `<div class="day ${i === 6 ? 'today' : ''}" title="${esc(fmtShort(x.d))}${x.v ? ' · energy ' + x.v + '/10' : ' · not recorded'}"><div class="bar ${x.v ? '' : 'none'}" data-h="${x.v ? Math.max(7, x.v * 7) : 12}"></div><span>${esc(x.d.toLocaleDateString('en-GB', {weekday: 'narrow'}))}</span></div>`).join('');
+if (logged.length) {
+  const avg = logged.reduce((a, x) => a + x.v, 0) / logged.length;
+  const hi = logged.reduce((a, x) => x.v > a.v ? x : a);
+  $('e-note').textContent = `Average ${avg.toFixed(1)} across ${plural(logged.length, 'day')}. Best was ${hi.d.toLocaleDateString('en-GB', {weekday: 'long'})} at ${hi.v}.`;
+} else $('e-note').innerHTML = 'Nothing recorded this week. Mention your energy (1 to 10) when you journal and it will show up here.';
+setTimeout(() => document.querySelectorAll('.bar').forEach(b => { b.style.height = b.dataset.h + 'px'; }), 80);
+
+// ---- time ----
+const B = arr(D.budget);
+const line = (name, label) => {
+  const b = B.find(x => x && x.name === name); if (!b) return '';
+  const plan = num(b.hours), act = num(b.actual);
+  if (plan == null) return '';
+  if (act == null) return `<p>${label} ${plan}h planned <small>· actual not logged yet</small></p>`;
+  const gap = act - plan, rel = plan ? Math.abs(gap) / plan : 0;
+  const tail = gap === 0 ? 'right on plan' : rel < .1 ? 'close to plan' : gap > 0 ? `${gap}h over` : `${-gap}h short`;
+  return `<p>${label} <b>${act}h</b> of ${plan}h planned <small>· ${tail}</small></p>`;
+};
+const tl = line('work', 'Work') + line('family', 'Family');
+if (D.actual_week) $('t-k').textContent = `This week's time · ${D.actual_week}`;
+$('time').innerHTML = tl
+  ? tl + (B.some(x => num(x && x.actual) != null) ? '' : '<div class="note">Say <i>"log my week"</i> on Sunday and your clone will compare it with your plan.</div>')
+  : empty('No 168-hour plan yet. Say <i>"plan my week"</i> to set one.');
+
+// ---- pillars ----
+const P = arr(D.pillars);
+$('dots').innerHTML = (P.length ? P : Array.from({length: 12}, (_, i) => ({id: i + 1, title: '', score: null}))).map(p => {
+  const s = num(p.score), id = String(p.id ?? '').padStart(2, '0');
+  const sz = s == null ? 14 : 8 + s * 1.4;
+  return `<div class="dot" title="${esc(p.title || 'Pillar ' + id)}: ${s == null ? 'not rated yet' : s + '/10'}"><i class="${s == null ? 'null' : ''}" style="width:${sz}px;height:${sz}px;opacity:${s == null ? 1 : (.35 + s * .065).toFixed(2)}"></i><span>${esc(id)}</span></div>`;
+}).join('');
+if (!P.some(p => num(p.score) != null)) $('dots').insertAdjacentHTML('afterend', '<div class="note">Not rated yet. Onboarding will ask how each pillar feels, 1 to 10.</div>');
+const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+setTimeout(() => document.querySelectorAll('.dot i').forEach((d, i) => { d.style.transitionDelay = (i * 35) + 'ms'; d.style.transform = 'scale(1)'; }), RM ? 0 : 450);
+</script>
+</body>
+</html>

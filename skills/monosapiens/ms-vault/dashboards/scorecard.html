@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mono Sapiens · Scorecard</title>
+<style>
+:root{--paper:#fffdf8;--desk:#efeae0;--ink:#1f1d1a;--muted:#6d675e;--dim:#a39c90;--rule:#e2dccf;--rule2:#cfc7b7;--accent:#7a2e1f;--good:#2f6b4a;--warn:#a5631a;--serif:Georgia,"Times New Roman",serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box}
+html{background:var(--desk)}
+body{margin:0;color:var(--ink);font-family:var(--sans);font-size:13px;line-height:1.45;padding:24px clamp(10px,3vw,36px) 30px}
+.sheet{max-width:960px;margin:0 auto;background:var(--paper);padding:clamp(20px,4vw,48px) clamp(18px,4.5vw,54px) 30px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 12px 40px rgba(60,45,20,.10);border-radius:3px;animation:in .6s ease-out both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.tools{max-width:960px;margin:0 auto 12px;display:flex;justify-content:flex-end;gap:8px;align-items:center}
+button{font:500 12px var(--sans);background:var(--ink);color:var(--paper);border:0;border-radius:4px;padding:8px 14px;cursor:pointer}
+button:hover{background:var(--accent)}
+.tag{font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--warn);color:var(--warn);padding:3px 7px;border-radius:3px}
+.k{font:10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+header{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:14px}
+h1{font:400 clamp(28px,4.2vw,42px)/1.05 var(--serif);margin:6px 0 4px;letter-spacing:-.01em}
+.season{font:italic 15px var(--serif);color:var(--muted)}
+.hd{display:flex;gap:22px;align-items:flex-end}
+.hd div{font:11px var(--mono);color:var(--muted);text-align:right}
+.hd b{display:block;font:400 15px var(--serif);color:var(--ink);margin-top:3px}
+.gpa{border:2px solid var(--ink);width:68px;height:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%;flex:none}
+.gpa b{font:400 30px/1 var(--serif);margin:0}
+.gpa span{font:9px var(--mono);color:var(--muted);letter-spacing:.1em;margin-top:2px}
+.banner{margin-top:14px;border:1px solid #e3cfa5;background:#fbf3e2;color:#6b4a12;padding:9px 12px;border-radius:3px;font-size:12.5px}
+h2{font:400 21px var(--serif);margin:28px 0 10px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--rule2);padding-bottom:6px}
+h2 span{font:10.5px var(--mono);color:var(--muted);font-weight:400}
+table{width:100%;border-collapse:collapse}
+th{font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;font-weight:400;padding:6px 8px 6px 0;border-bottom:1px solid var(--rule2)}
+td{padding:8px 8px 8px 0;border-bottom:1px solid var(--rule);vertical-align:middle}
+tr{break-inside:avoid}
+.n{font:11px var(--mono);color:var(--dim);width:26px}
+.pn{font:15px var(--serif)}
+.pn small{display:none;font:italic 12px var(--serif);color:var(--muted)}
+.gv{font:italic 13px var(--serif);color:var(--muted)}
+.dots{white-space:nowrap;display:inline-flex;gap:2.5px}
+.dots i{width:7px;height:7px;border-radius:50%;border:1px solid var(--rule2);display:inline-block}
+.dots i.f{background:var(--ink);border-color:var(--ink);animation:pop .35s ease-out both}
+@keyframes pop{from{transform:scale(0)}}
+.sc{font:10.5px var(--mono);color:var(--muted);margin-left:6px}
+.gr{font:400 20px var(--serif);text-align:center;width:42px}
+.gA{color:var(--good)}.gE,.gD{color:var(--accent)}.gN{color:var(--dim)}
+.ob{font:10.5px var(--mono);color:var(--muted);white-space:nowrap}
+.ob .bar{width:58px;height:4px;background:var(--rule);display:inline-block;vertical-align:middle;margin-right:6px;border-radius:2px;overflow:hidden}
+.ob .bar i{display:block;height:100%;background:var(--ink);width:0;transition:width .9s ease-out}
+.up{font:10.5px var(--mono);color:var(--muted);white-space:nowrap}
+.note{font-size:12px;color:var(--muted);line-height:1.35}
+.note b{color:var(--accent);font-weight:600}
+.note.ok b{color:var(--good)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 34px}
+.rank{display:flex;gap:12px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--rule)}
+.rank .g{font:400 22px var(--serif);width:24px}
+.rank .t{font:15px var(--serif);flex:1;min-width:0}
+.rank .t small{display:block;font:11px var(--sans);color:var(--muted)}
+.rank .s{font:11px var(--mono);color:var(--muted)}
+.num{text-align:right;font:12px var(--mono);white-space:nowrap}
+.flag{color:var(--warn);font-weight:600}
+tfoot td{border-top:1.5px solid var(--ink);border-bottom:0;font-weight:600}
+.ck{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--rule);break-inside:avoid}
+.ck .b{width:13px;height:13px;border:1.5px solid var(--ink);flex:none;margin-top:3px;position:relative}
+.ck.done .b:after{content:"";position:absolute;left:3px;top:0;width:4px;height:8px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.ck.done .tx{color:var(--muted);text-decoration:line-through}
+.ck small{font:10.5px var(--mono);color:var(--muted);margin-left:auto;white-space:nowrap;padding-left:10px}
+.focus{margin:0;padding-left:22px;font:16px/1.6 var(--serif)}
+.focus li::marker{font:12px var(--mono);color:var(--muted)}
+.ns{font:italic 13.5px var(--serif);color:var(--muted);margin:3px 0}
+.empty{font:italic 14px var(--serif);color:var(--muted);padding:10px 0}
+.empty i{font-style:normal;color:var(--ink)}
+.key{margin-top:10px;font:10.5px var(--mono);color:var(--muted)}
+footer{margin-top:30px;padding-top:10px;border-top:1px solid var(--rule2);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:10.5px var(--mono);color:var(--muted)}
+@media(max-width:760px){.c-gv{display:none}.pn small{display:block}.cols{grid-template-columns:1fr}.hd{gap:14px}}
+@media(max-width:620px){.c-up{display:none}.dots{gap:1.5px}.dots i{width:6px;height:6px}.sc{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@page{size:A4;margin:14mm 13mm}
+@media print{
+  html,body{background:#fff;padding:0}
+  .tools{display:none!important}
+  .sheet{box-shadow:none;padding:0;max-width:none;animation:none}
+  *{animation:none!important;transition:none!important}
+  body{font-size:10.5px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  h1{font-size:30px}h2{font-size:16px;margin:16px 0 6px;break-after:avoid}
+  td{padding:5px 6px 5px 0}.pn{font-size:12.5px}.gr{font-size:16px}
+  .c-gv{display:table-cell!important}.c-up{display:table-cell!important}.pn small{display:none!important}
+  .cols{grid-template-columns:1fr 1fr!important}
+  section{break-inside:avoid}
+  .pillars{break-inside:auto}
+  .banner{border-color:#ccc;background:#fff}
+}
+</style>
+</head>
+<body>
+<div class="tools"><span id="demo"></span><button type="button" onclick="window.print()">Print</button></div>
+<main class="sheet">
+<header>
+  <div><div class="k">Mono Sapiens · scorecard</div><h1 id="name">Scorecard</h1><div class="season" id="season"></div></div>
+  <div class="hd"><div>Date<b id="date">—</b></div><div>Rated<b id="rated">—</b></div><div class="gpa"><b id="gpa">—</b><span id="gpa-s">OVERALL</span></div></div>
+</header>
+<div id="banner"></div>
+
+<section class="pillars">
+<h2>The twelve pillars <span id="p-sum"></span></h2>
+<table>
+<thead><tr><th>#</th><th>Pillar</th><th class="c-gv">Gives</th><th>Score</th><th style="text-align:center">Grade</th><th>Onboarding</th><th class="c-up">Updated</th><th>Note</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<div class="key">Grades: A 9–10 · B 7–8 · C 5–6 · D 3–4 · E 1–2 · — unrated. Flywheel: each pillar is fed by the one before it.</div>
+</section>
+
+<section><h2>Strongest &amp; weakest</h2><div class="cols"><div><div class="k">Strongest 3</div><div id="top"></div></div><div><div class="k">Weakest 3</div><div id="bottom"></div></div></div></section>
+
+<section><h2>168-hour week <span id="w-sum"></span></h2><div id="week"></div></section>
+
+<section><h2>Milestones <span id="m-sum"></span></h2><div id="ms"></div></section>
+
+<section><h2>Season focus</h2><div id="focus"></div></section>
+
+<footer><span id="built"></span><span>Private · built from files on this computer</span></footer>
+</main>
+
+<script>
+const D = __DATA__;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const arr = x => Array.isArray(x) ? x : [];
+const num = x => (typeof x === 'number' && isFinite(x)) ? x : null;
+const pad = id => String(id ?? '').padStart(2, '0');
+const P = arr(D.pillars), budget = arr(D.budget), ms = arr(D.milestones);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const empty = m => `<div class="empty">${m}</div>`;
+const fmt1 = n => (Math.round(n * 10) / 10).toString();
+const nice = s => { s = String(s || '').replace(/-and-/g, ' & ').replace(/-/g, ' '); return s.charAt(0).toUpperCase() + s.slice(1); };
+const grade = s => s == null ? '—' : s >= 9 ? 'A' : s >= 7 ? 'B' : s >= 5 ? 'C' : s >= 3 ? 'D' : 'E';
+const short = p => p ? String(p.title || '').split(' & ')[0] : '';
+const fmtDate = s => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ''); if (!m) return '—'; return new Date(Date.UTC(+m[1], m[2] - 1, +m[3])).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'}); };
+
+// ---- header ----
+$('name').textContent = D.alias ? D.alias + "'s scorecard" : 'Your scorecard';
+$('season').textContent = D.season || 'No season set yet';
+$('date').textContent = fmtDate(D.today);
+if (D.demo) $('demo').innerHTML = '<span class="tag">Sample data</span>';
+$('built').textContent = 'Built ' + (D.built || '—');
+if (D.setup !== 'done') $('banner').innerHTML = `<div class="banner"><b>Setup not finished.</b> Say <i>"set me up"</i> to your Mono Sapiens.</div>`;
+else if (D.onboarding !== 'done') $('banner').innerHTML = `<div class="banner"><b>Onboarding ${D.onboarding === 'in-progress' ? 'in progress' : 'not started'}.</b> Say <i>"let's do onboarding"</i> to fill in the pillars this card is graded on.</div>`;
+
+const rated = P.filter(p => num(p.score) != null);
+const avg = rated.length ? rated.reduce((a, p) => a + p.score, 0) / rated.length : null;
+$('rated').textContent = `${rated.length}/${P.length || 12}`;
+$('gpa').textContent = avg == null ? '—' : grade(Math.round(avg));
+$('gpa-s').textContent = avg == null ? 'UNRATED' : fmt1(avg) + ' AVG';
+const ans = P.reduce((a, p) => a + (num(p.answered) || 0), 0), tot = P.reduce((a, p) => a + (num(p.total) || 0), 0);
+$('p-sum').textContent = `${ans}/${tot} onboarding answers`;
+
+// ---- notes (flywheel: pillar N is fed by pillar N-1, wrapping 01 <- 12) ----
+const minS = rated.length ? Math.min(...rated.map(p => p.score)) : null;
+const maxS = rated.length ? Math.max(...rated.map(p => p.score)) : null;
+function note(p, i) {
+  const s = num(p.score), up = P[(i - 1 + P.length) % P.length], us = up ? num(up.score) : null;
+  const a = num(p.answered) || 0;
+  if (s == null) return `<span class="note">Not rated yet${a ? '' : ' · onboarding not started'}</span>`;
+  if (rated.length > 1 && s === minS) return `<span class="note"><b>Lowest pillar</b> — look upstream at ${esc(short(up))}${us != null ? ` (${us})` : ''}</span>`;
+  if (rated.length > 1 && s === maxS) { const dn = P[(i + 1) % P.length]; return `<span class="note ok"><b>Strongest</b> — use it to feed ${esc(short(dn))}</span>`; }
+  if (us != null && us - s >= 3) return `<span class="note"><b>Flow stalls here</b> — ${esc(short(up))} (${us}) is not converting</span>`;
+  if (s <= 4) return `<span class="note"><b>Needs attention</b> — fed by ${esc(short(up))}</span>`;
+  if (a < (num(p.total) || 10) / 2) return `<span class="note">Score set; onboarding ${a}/${num(p.total) || 10}, keep answering</span>`;
+  return `<span class="note">${s >= 7 ? 'Solid' : 'Steady'}${us != null && s - us >= 3 ? ` — outperforming its feeder ${esc(short(up))}` : ''}</span>`;
+}
+
+$('rows').innerHTML = P.map((p, i) => {
+  const s = num(p.score), g = grade(s), a = num(p.answered) || 0, t = num(p.total) || 10;
+  const dots = Array.from({length: 10}, (_, k) => `<i class="${s != null && k < s ? 'f' : ''}" style="animation-delay:${i * 40 + k * 30}ms"></i>`).join('');
+  return `<tr><td class="n">${esc(pad(p.id))}</td><td class="pn">${esc(p.title)}<small>gives ${esc(p.gives)}</small></td><td class="gv c-gv">${esc(p.gives)}</td>
+  <td style="white-space:nowrap"><span class="dots" title="${s == null ? 'not rated' : s + '/10'}">${dots}</span><span class="sc">${s == null ? '' : s}</span></td>
+  <td class="gr g${g === '—' ? 'N' : g}">${g}</td>
+  <td class="ob"><span class="bar"><i data-w="${Math.min(100, a / t * 100)}"></i></span>${a}/${t}</td>
+  <td class="up c-up">${esc(fmtDate(p.updated))}</td><td>${note(p, i)}</td></tr>`;
+}).join('') || `<tr><td colspan="8">${empty('No pillars found in the vault.')}</td></tr>`;
+
+// ---- strongest / weakest ----
+const sorted = rated.map(p => ({p, i: P.indexOf(p)})).sort((a, b) => b.p.score - a.p.score || a.i - b.i);
+const rank = x => `<div class="rank"><span class="g g${grade(x.p.score)}">${grade(x.p.score)}</span><span class="t">${esc(x.p.title)}<small>gives ${esc(x.p.gives)} · fed by ${esc(short(P[(x.i - 1 + P.length) % P.length]))}</small></span><span class="s">${x.p.score}/10</span></div>`;
+const noRate = empty('Not rated yet. Say <i>"rate my pillars"</i> and give each one a score from 1 to 10.');
+const best = sorted.slice(0, 3);
+$('top').innerHTML = best.length ? best.map(rank).join('') : noRate;
+$('bottom').innerHTML = sorted.length >= 4 ? sorted.slice(-3).reverse().map(rank).join('') : sorted.length ? empty('Rate at least four pillars to separate strongest from weakest.') : noRate;
+
+// ---- 168-hour table ----
+const hasAct = budget.some(b => num(b.actual) != null);
+const pt = budget.reduce((a, b) => a + (num(b.hours) || 0), 0), at = budget.reduce((a, b) => a + (num(b.actual) || 0), 0);
+$('w-sum').textContent = D.actual_week ? 'actual: ' + D.actual_week : '';
+$('week').innerHTML = budget.length ? `<table><thead><tr><th>Block</th><th class="num">Planned</th><th class="num">Actual</th><th class="num">Diff</th><th class="num">vs plan</th></tr></thead><tbody>` +
+  budget.map(b => {
+    const h = num(b.hours) || 0, ac = num(b.actual), d = ac == null ? null : ac - h, pc = ac == null || !h ? null : Math.round(ac / h * 100);
+    const flag = ac != null && (h ? Math.abs(d) > h * .25 : ac > 0);
+    return `<tr><td>${esc(nice(b.name))}</td><td class="num">${fmt1(h)}h</td><td class="num">${ac == null ? '—' : fmt1(ac) + 'h'}</td><td class="num${flag ? ' flag' : ''}">${d == null ? '—' : (d > 0 ? '+' : '') + fmt1(d)}</td><td class="num${flag ? ' flag' : ''}">${pc == null ? '—' : pc + '%'}${flag ? ' ▲' : ''}</td></tr>`;
+  }).join('') + `</tbody><tfoot><tr><td>Total</td><td class="num">${fmt1(pt)}h</td><td class="num">${hasAct ? fmt1(at) + 'h' : '—'}</td><td class="num">${hasAct ? (at - pt > 0 ? '+' : '') + fmt1(at - pt) : '—'}</td><td class="num">${hasAct ? '' : ''}</td></tr></tfoot></table>` +
+  `<div class="key">▲ more than 25% off plan.${Math.round(pt) !== 168 ? ` Planned hours add up to ${fmt1(pt)}, not 168.` : ''}${hasAct ? '' : ' No actual week logged yet: say <i>"log my week"</i> on Sunday.'}</div>`
+  : empty('No 168-hour budget yet. Say <i>"plan my 168 hours"</i> to split your week.');
+
+// ---- milestones ----
+const done = ms.filter(m => m.done).length;
+const pT = id => short(P.find(q => pad(q.id) === pad(id)));
+$('m-sum').textContent = ms.length ? `${done} of ${ms.length} done` : '';
+$('ms').innerHTML = ms.length ? ms.map(m => `<div class="ck${m.done ? ' done' : ''}"><span class="b"></span><span class="tx">${esc(m.text)}</span><small>${[m.pillar ? pT(m.pillar) : '', m.target].filter(Boolean).map(esc).join(' · ')}</small></div>`).join('')
+  : empty('No milestones yet. They come from your vision board during the Identity round: say <i>"let\'s do onboarding"</i>.');
+
+// ---- season focus ----
+const focus = arr(D.focus).map(f => String(f ?? '').trim()).filter(f => f && !/^(#|\||-{3})/.test(f)).slice(0, 5);
+const ns = arr(D.north_star).filter(n => n && n.text).slice(0, 3);
+$('focus').innerHTML = (D.season ? `<p class="ns" style="font-style:normal;color:var(--ink);font-size:15px">${esc(D.season)}</p>` : '') +
+  (focus.length ? `<ol class="focus">${focus.map(f => `<li>${esc(f)}</li>`).join('')}</ol>` : empty('No season focus set. Say <i>"set my season focus"</i> and name up to five priorities.')) +
+  (ns.length ? `<div class="k" style="margin-top:14px">North star</div>${ns.map(n => `<p class="ns">${esc(n.area)}: ${esc(n.text)}</p>`).join('')}` : '');
+
+// ---- motion ----
+const bars = document.querySelectorAll('[data-w]');
+const grow = () => bars.forEach(b => b.style.width = b.dataset.w + '%');
+if (RM) grow(); else { requestAnimationFrame(() => requestAnimationFrame(grow)); setTimeout(grow, 80); }
+window.addEventListener('beforeprint', grow);
+</script>
+</body>
+</html>

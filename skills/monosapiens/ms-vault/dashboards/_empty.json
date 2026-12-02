@@ -1,0 +1,269 @@
+{
+  "built": "Thu 03 Dec 2026, 01:59",
+  "today": "2026-12-03",
+  "alias": "",
+  "onboarding": "not-started",
+  "season": "",
+  "vault_version": "1.0",
+  "pillars": [
+    {
+      "id": "01",
+      "folder": "01-faith",
+      "title": "Faith & Inner Compass",
+      "gives": "direction",
+      "governs": "What you believe, why you are here, and the practices that keep you centred: prayer, meditation, reflection, inner review.",
+      "score": null,
+      "answered": 0,
+      "total": 10,
+      "notes": 3,
+      "filled": 0,
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "02",
+      "folder": "02-identity",
+      "title": "Identity & Life Vision",
+      "gives": "clarity",
+      "governs": "Who you are (personality, values, story) and where you are going (vision, missions, milestones).",
+      "score": null,
+      "answered": 0,
+      "total": 10,
+      "notes": 5,
+      "filled": 0,
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "03",
+      "folder": "03-health",
+      "title": "Health & Longevity",
+      "gives": "capacity",
+      "governs": "Body and mind: tests and diagnostics, air, water, food and nutrition, supplements, strength and mobility, looks, mental wellness, sleep.",
+      "score": null,
+      "answered": 0,
+      "total": 10,
+      "notes": 2,
+      "filled": 0,
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "04",
+      "folder": "04-time",
+      "title": "Time & Energy",
+      "gives": "allocation",
+      "governs": "How the 168 hours of every week are spent: yearly commitments, quarterly reserves, weekly blocks, time boxing, energy drainers and chargers.",
+      "score": null,
+      "answered": 0,
+      "total": 10,
+      "notes": 6,
+      "filled": 0,
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "05",
+      "folder": "05-people",
+      "title": "People & Relationships",
+      "gives": "access",
+      "governs": "Your Rolodex: family, friends, partners, clients. Circles, how often you meet, what each relationship needs, and what you know about each person.",
+      "score": null,
+      "answered": 0,
+      "total": 10,
+      "notes": 1,
+      "filled": 0,
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "06",
+      "folder": "06-learning",
+      "title": "Learning & Development",
+      "gives": "skill",
+      "governs": "Education, exposure, experience and evidence. Your gifting, your skill stack, what to learn next, and your library of books, courses and saved content.",
+      "score": null,
+      "answered": 0,
+      "total": 10,
+      "notes": 3,
+      "filled": 0,
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "07",
+      "folder": "07-career",
+      "title": "Career & Profession",
+      "gives": "credibility",
+      "governs": "Your professional record and path: resume, roles, clients served, references and testimonials, and where your career should go next.",
+      "score": null,
+      "answered": 0,
+      "total": 10,
+      "notes": 3,
+      "filled": 0,
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "08",
+      "folder": "08-brand",
+      "title": "Branding & Authority",
+      "gives": "visibility",
+      "governs": "What the world knows about you: positioning, platforms, content, talks, press, and the content engine.",
+      "score": null,
+      "answered": 0,
+      "total": 10,
+      "notes": 3,
+      "filled": 0,
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "09",
+      "folder": "09-work",
+      "title": "Work & Opportunity",
+      "gives": "opportunity",
+      "governs": "Your businesses, projects and roles, the work you need to do, and every opportunity that comes in, assessed with deal cards.",
+      "score": null,
+      "answered": 0,
+      "total": 10,
+      "notes": 2,
+      "filled": 0,
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "10",
+      "folder": "10-finance",
+      "title": "Finance & Wealth",
+      "gives": "resources",
+      "governs": "Net worth, cash flow, spending tiers, commitments, investments and financial goals.",
+      "score": null,
+      "answered": 0,
+      "total": 10,
+      "notes": 3,
+      "filled": 0,
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "11",
+      "folder": "11-lifestyle",
+      "title": "Lifestyle & Fulfilment",
+      "gives": "fulfilment",
+      "governs": "What you enjoy and want: travel, hobbies, collections, homes, cars, favourite places, and when each want becomes affordable.",
+      "score": null,
+      "answered": 0,
+      "total": 10,
+      "notes": 3,
+      "filled": 0,
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "12",
+      "folder": "12-legacy",
+      "title": "Legacy & Stewardship",
+      "gives": "meaning",
+      "governs": "What outlives you: giving, ministry, foundations, succession, and what you pass on to family and the people you lead.",
+      "score": null,
+      "answered": 0,
+      "total": 10,
+      "notes": 2,
+      "filled": 0,
+      "updated": "2026-12-03"
+    }
+  ],
+  "people_total": 0,
+  "circles": {},
+  "due": [],
+  "birthdays": [],
+  "deals": [],
+  "deals_total": 0,
+  "milestones": [],
+  "journal": {},
+  "streak": 0,
+  "budget": [
+    {
+      "name": "sleep",
+      "hours": 49.0,
+      "actual": null
+    },
+    {
+      "name": "health-and-grooming",
+      "hours": 8.0,
+      "actual": null
+    },
+    {
+      "name": "faith",
+      "hours": 6.0,
+      "actual": null
+    },
+    {
+      "name": "spouse-or-partner",
+      "hours": 8.0,
+      "actual": null
+    },
+    {
+      "name": "family",
+      "hours": 8.0,
+      "actual": null
+    },
+    {
+      "name": "social",
+      "hours": 6.0,
+      "actual": null
+    },
+    {
+      "name": "commute",
+      "hours": 10.0,
+      "actual": null
+    },
+    {
+      "name": "admin",
+      "hours": 10.0,
+      "actual": null
+    },
+    {
+      "name": "personal-development",
+      "hours": 10.0,
+      "actual": null
+    },
+    {
+      "name": "work",
+      "hours": 53.0,
+      "actual": null
+    }
+  ],
+  "actual_week": "2026-W49",
+  "setup": "not-started",
+  "recent": [
+    {
+      "path": "00-core/current-season.md",
+      "when": "03 Dec 01:59"
+    },
+    {
+      "path": "04-time/weeks/2026-W49.md",
+      "when": "03 Dec 01:19"
+    },
+    {
+      "path": "Home.md",
+      "when": "03 Dec 01:19"
+    },
+    {
+      "path": "04-time/tags.md",
+      "when": "03 Dec 01:19"
+    },
+    {
+      "path": "04-time/168-budget.md",
+      "when": "03 Dec 01:19"
+    },
+    {
+      "path": "12-legacy/succession.md",
+      "when": "03 Dec 01:19"
+    },
+    {
+      "path": "12-legacy/giving.md",
+      "when": "03 Dec 01:19"
+    },
+    {
+      "path": "12-legacy/onboarding.md",
+      "when": "03 Dec 01:19"
+    }
+  ],
+  "inbox": 0,
+  "north_star": [],
+  "focus": [],
+  "last_journal": {},
+  "dashboard": "wheel",
+  "demo": false
+}

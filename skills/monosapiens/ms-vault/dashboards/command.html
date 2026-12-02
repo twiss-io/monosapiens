@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mono Sapiens · Command Center</title>
+<style>
+:root{--bg:#070b16;--glass:rgba(22,30,52,.52);--glass2:rgba(34,44,72,.42);--edge:rgba(160,180,230,.13);--edge2:rgba(160,180,230,.22);--ink:#e7ebf5;--muted:#93a0bd;--dim:#5f6b88;--cool:#8fb4ff;--cyan:#7fd8e6;--good:#86d2a6;--warm:#f3b05a;--hot:#ff8a5c;--mono:ui-monospace,SFMono-Regular,Menlo,monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:var(--sans);font-size:13px;padding:18px clamp(12px,2.4vw,30px) 28px;position:relative;overflow-x:hidden;
+background:radial-gradient(900px 520px at 88% -8%,rgba(243,150,70,.16),transparent 60%),radial-gradient(760px 600px at -10% 105%,rgba(80,110,230,.20),transparent 60%),radial-gradient(600px 400px at 50% 40%,rgba(40,70,140,.14),transparent 70%),linear-gradient(180deg,#0a1020,#060912 70%)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.07;background-image:var(--grain,none)}
+.wrap{max-width:1540px;margin:0 auto;position:relative;z-index:1}
+.k{font:10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+h1{margin:5px 0 0;font-size:clamp(22px,3vw,32px);font-weight:560;letter-spacing:-.035em}
+h1 em{font-style:normal;color:var(--muted);font-weight:400}
+.hmeta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font:11px var(--mono);color:var(--muted)}
+.chip{border:1px solid var(--edge2);border-radius:20px;padding:4px 10px;background:var(--glass2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);white-space:nowrap}
+.chip.demo{border-color:rgba(243,176,90,.5);color:var(--warm)}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--good);box-shadow:0 0 8px var(--good);margin-right:6px;vertical-align:1px;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.banner{margin:0 0 12px;border:1px solid rgba(243,176,90,.35);background:rgba(60,40,18,.45);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#f4dcb6;padding:9px 13px;border-radius:9px;font-size:12.5px;line-height:1.5}
+.panel{background:var(--glass);border:1px solid var(--edge);border-radius:12px;padding:13px 14px;min-width:0;backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 10px 30px rgba(0,0,0,.25);animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.panel h2{margin:0 0 10px;font:600 10.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.panel h2 span{color:var(--dim);letter-spacing:.06em;font-weight:400;text-transform:none}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.kpi{padding:12px 13px 11px;position:relative;overflow:hidden}
+.kpi .v{font:500 clamp(22px,2.4vw,30px)/1.05 var(--mono);letter-spacing:-.04em;margin:8px 0 4px;white-space:nowrap}
+.kpi .v small{font-size:.5em;color:var(--muted);letter-spacing:0;margin-left:2px}
+.kpi .s{font:10.5px var(--mono);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .g{position:absolute;left:0;bottom:0;height:2px;width:0;background:linear-gradient(90deg,var(--cool),var(--cyan));transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.kpi.warn .g{background:linear-gradient(90deg,var(--warm),var(--hot))}
+.kpi.warn .v{color:var(--warm)}
+.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,330px);gap:10px}
+.col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.pgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.pt{background:var(--glass2);border:1px solid var(--edge);border-radius:9px;padding:9px 9px 8px;min-width:0;transition:border-color .2s}
+.pt:hover{border-color:var(--edge2)}
+.pt .top{display:flex;justify-content:space-between;align-items:baseline;gap:4px;font:10px var(--mono);color:var(--dim)}
+.pt .sc{font:500 18px var(--mono);color:var(--ink);letter-spacing:-.03em}
+.pt .sc.na{font-size:11px;color:var(--dim)}
+.pt .t{font-size:11.5px;font-weight:540;margin:3px 0 1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pt .gv{font:10px var(--mono);color:var(--muted);margin-bottom:7px}
+.bar{height:4px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;width:0;border-radius:3px;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.bar.s i{background:linear-gradient(90deg,var(--cool),var(--cyan))}
+.bar.o i{background:rgba(231,235,245,.55)}
+.bar.lo i{background:linear-gradient(90deg,var(--warm),var(--hot))}
+.pt .ft{display:flex;justify-content:space-between;font:9.5px var(--mono);color:var(--dim);margin-top:6px}
+.two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px}
+.hrs{display:flex;flex-direction:column;gap:7px}
+.hr{display:grid;grid-template-columns:118px minmax(0,1fr) 78px;gap:9px;align-items:center;font:10.5px var(--mono)}
+.hr .n{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hr .tr{position:relative;height:14px}
+.hr .pl,.hr .ac{position:absolute;left:0;border-radius:2px;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.hr .pl{top:0;height:14px;background:rgba(143,180,255,.13);border:1px solid rgba(143,180,255,.35)}
+.hr .ac{top:4px;height:6px;background:var(--cool);box-shadow:0 0 10px rgba(143,180,255,.5)}
+.hr.gap .ac{background:var(--warm);box-shadow:0 0 10px rgba(243,176,90,.6)}
+.hr .d{text-align:right;color:var(--ink);white-space:nowrap}
+.hr.gap .d{color:var(--warm)}
+.hr .d small{color:var(--dim)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font:10px var(--mono);color:var(--dim)}
+.legend i{display:inline-block;width:12px;height:6px;border-radius:2px;margin-right:5px;vertical-align:1px}
+.list{display:flex;flex-direction:column;gap:5px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 9px;background:var(--glass2);border:1px solid rgba(160,180,230,.07);border-radius:7px;font-size:12px;min-width:0}
+.row>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row small{font:10px var(--mono);color:var(--muted);white-space:nowrap}
+.row .tag{font:9.5px var(--mono);color:var(--dim);margin-left:6px}
+.cd{font:500 11px var(--mono);padding:2px 7px;border-radius:5px;background:rgba(143,180,255,.12);color:var(--cool);white-space:nowrap}
+.cd.soon{background:rgba(243,176,90,.15);color:var(--warm)}
+.cd.over{background:rgba(255,138,92,.18);color:var(--hot)}
+.cd.none{background:rgba(255,255,255,.05);color:var(--dim)}
+.hot{color:var(--warm)!important}
+.empty{color:var(--muted);font-size:12px;line-height:1.5;padding:10px 11px;border:1px dashed var(--edge2);border-radius:8px;background:rgba(255,255,255,.015)}
+.empty i{color:var(--ink);font-style:normal}
+.ms{display:flex;gap:8px;align-items:flex-start;font-size:12px;padding:6px 0;border-top:1px solid rgba(160,180,230,.08)}
+.ms .b{width:12px;height:12px;border:1px solid var(--muted);border-radius:3px;flex:none;margin-top:2px}
+.ms.done .b{background:var(--good);border-color:var(--good);box-shadow:0 0 8px rgba(134,210,166,.5)}
+.ms.done span{color:var(--dim);text-decoration:line-through}
+.ms small{font:10px var(--mono);color:var(--dim)}
+.big{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
+.big b{font:500 24px var(--mono);letter-spacing:-.04em}
+.big span{font:10.5px var(--mono);color:var(--muted)}
+svg.spark{width:100%;height:92px;display:block;overflow:visible}
+.ex{margin-top:10px;font-size:12px;line-height:1.5;color:var(--muted);border-left:2px solid rgba(243,176,90,.5);padding:2px 0 2px 10px}
+.ex b{font:10px var(--mono);color:var(--dim);display:block;margin-bottom:2px;font-weight:400}
+footer{margin-top:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:10.5px var(--mono);color:var(--dim)}
+@media(max-width:1180px){.pgrid{grid-template-columns:repeat(4,minmax(0,1fr))}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:940px){.main{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
+@media(max-width:700px){.pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.hr{grid-template-columns:96px minmax(0,1fr) 70px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><div class="k">Mono Sapiens · command center</div><h1 id="hello">Your clone</h1></div>
+  <div class="hmeta" id="hmeta"></div>
+</header>
+<div id="banner"></div>
+
+<section class="kpis" id="kpis"></section>
+
+<div class="main">
+  <div class="col">
+    <section class="panel"><h2>12-pillar flywheel <span id="p-sum"></span></h2><div class="pgrid" id="pgrid"></div></section>
+    <div class="two">
+      <section class="panel"><h2>168-hour week <span id="h-sum"></span></h2><div class="hrs" id="hrs"></div>
+        <div class="legend"><span><i style="background:rgba(143,180,255,.2);border:1px solid rgba(143,180,255,.45)"></i>plan</span><span><i style="background:var(--cool)"></i>actual</span><span><i style="background:var(--warm)"></i>gap &gt;25%</span></div></section>
+      <section class="panel"><h2>Journal energy · 30 days <span id="j-sum"></span></h2><div id="journal"></div></section>
+    </div>
+  </div>
+  <div class="col">
+    <section class="panel"><h2>People due <span id="d-sum"></span></h2><div class="list" id="due"></div></section>
+    <section class="panel"><h2>Open deals <span id="deal-sum"></span></h2><div class="list" id="deals"></div></section>
+    <section class="panel"><h2>Milestones <span id="ms-sum"></span></h2><div id="milestones"></div></section>
+  </div>
+</div>
+
+<footer><span id="built"></span><span>Private · built from files on this computer</span></footer>
+</div>
+
+<script>
+const D = __DATA__;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const arr = x => Array.isArray(x) ? x : [];
+const num = x => (typeof x === 'number' && isFinite(x)) ? x : null;
+const P = arr(D.pillars), due = arr(D.due), deals = arr(D.deals), ms = arr(D.milestones), budget = arr(D.budget);
+const J = (D.journal && typeof D.journal === 'object') ? D.journal : {};
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pad = id => String(id ?? '').padStart(2, '0');
+const empty = m => `<div class="empty">${m}</div>`;
+const day = s => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ''); return m ? Date.UTC(+m[1], m[2]-1, +m[3]) / 864e5 : null; };
+const T = day(D.today) ?? Math.floor(Date.now() / 864e5);
+const ago = s => { const d = day(s); if (d == null) return '—'; const n = T - d; return n <= 0 ? 'today' : n === 1 ? '1d ago' : n < 60 ? n + 'd ago' : Math.round(n / 30) + 'mo ago'; };
+const nice = s => { s = String(s || '').replace(/-and-/g, ' & ').replace(/-/g, ' '); return s.charAt(0).toUpperCase() + s.slice(1); };
+const fmt1 = n => (Math.round(n * 10) / 10).toString();
+
+// ---- film grain (generated locally on a canvas) ----
+try { const c = document.createElement('canvas'); c.width = c.height = 140; const x = c.getContext('2d'), im = x.createImageData(140, 140);
+  for (let i = 0; i < im.data.length; i += 4) { const v = Math.random() * 255 | 0; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
+  x.putImageData(im, 0, 0); document.documentElement.style.setProperty('--grain', `url(${c.toDataURL()})`); } catch (e) {}
+
+// ---- header & banner ----
+$('hello').innerHTML = D.alias ? `${esc(D.alias)} <em>· control room</em>` : 'Your clone <em>· control room</em>';
+let meta = `<span class="chip"><span class="dot"></span>${esc(D.season || 'No season set')}</span>`;
+if (D.actual_week) meta += `<span class="chip">week ${esc(D.actual_week)}</span>`;
+if (D.today) meta += `<span class="chip">${esc(D.today)}</span>`;
+if (D.demo) meta += `<span class="chip demo">Sample data</span>`;
+$('hmeta').innerHTML = meta;
+if (D.setup !== 'done') $('banner').innerHTML = `<div class="banner"><b>Setup not finished.</b> Say <i>"set me up"</i> to your Mono Sapiens to connect the vault, check-ins and calendar.</div>`;
+else if (D.onboarding !== 'done') $('banner').innerHTML = `<div class="banner"><b>Onboarding ${D.onboarding === 'in-progress' ? 'in progress' : 'not started'}.</b> Say <i>"let's do onboarding"</i> to keep filling your pillars; every answer moves the bars below.</div>`;
+$('built').textContent = 'Built ' + (D.built || '—') + (num(D.inbox) ? ` · ${D.inbox} item(s) in inbox to sort` : '');
+
+// ---- KPIs ----
+const rated = P.filter(p => num(p.score) != null);
+const avg = rated.length ? rated.reduce((a, p) => a + p.score, 0) / rated.length : null;
+const ans = P.reduce((a, p) => a + (num(p.answered) || 0), 0), tot = P.reduce((a, p) => a + (num(p.total) || 0), 0);
+const onb = tot ? Math.round(ans / tot * 100) : 0;
+const work = budget.find(b => String(b.name).toLowerCase() === 'work');
+const wPlan = work ? num(work.hours) : null, wAct = work ? num(work.actual) : null;
+const wGap = wPlan && wAct != null && Math.abs(wAct - wPlan) > wPlan * .25;
+const streak = num(D.streak) || 0;
+const kpis = [
+  {k: 'Avg pillar score', v: avg, dec: 1, unit: '/10', s: rated.length ? `${rated.length}/${P.length} pillars rated` : 'say "rate my pillars"', g: avg != null ? avg * 10 : 0},
+  {k: 'Onboarding', v: onb, unit: '%', s: `${ans}/${tot} answers`, g: onb},
+  {k: 'Journal streak', v: streak, unit: streak === 1 ? 'day' : 'days', s: streak ? 'consecutive to today' : 'say "journal for today"', g: Math.min(100, streak / 30 * 100)},
+  {k: 'People due', v: due.length, unit: '', s: `${num(D.people_total) || 0} in Rolodex`, g: D.people_total ? Math.min(100, due.length / D.people_total * 100) : 0, warn: due.length > 3},
+  {k: 'Open deals', v: deals.length, unit: '', s: `${num(D.deals_total) || 0} deals on file`, g: D.deals_total ? deals.length / D.deals_total * 100 : 0},
+  {k: 'Work hours', v: wAct, unit: wPlan != null ? `/${fmt1(wPlan)}h` : 'h', s: wAct == null ? (wPlan != null ? 'plan set · no actuals logged' : 'no 168-hour budget yet') : `${wAct - wPlan >= 0 ? '+' : ''}${fmt1(wAct - wPlan)}h vs plan`, g: wPlan && wAct != null ? Math.min(100, wAct / wPlan * 100) : 0, warn: wGap}
+];
+$('kpis').innerHTML = kpis.map((x, i) => `<div class="panel kpi${x.warn ? ' warn' : ''}" style="animation-delay:${i * 50}ms"><div class="k">${esc(x.k)}</div><div class="v"><span data-n="${x.v ?? ''}" data-d="${x.dec || 0}">${x.v == null ? '—' : '0'}</span><small>${esc(x.unit)}</small></div><div class="s">${esc(x.s)}</div><i class="g" data-w="${Math.max(0, Math.min(100, x.g || 0))}"></i></div>`).join('');
+
+// ---- pillars ----
+const minScore = rated.length ? Math.min(...rated.map(p => p.score)) : null;
+$('p-sum').textContent = `score · onboarding · last touched`;
+$('pgrid').innerHTML = P.map(p => {
+  const s = num(p.score), a = num(p.answered) || 0, t = num(p.total) || 10;
+  const low = s != null && rated.length > 1 && s === minScore;
+  return `<div class="pt" title="${esc(p.governs)}"><div class="top"><span>${esc(pad(p.id))}</span>${s == null ? '<span class="sc na">unrated</span>' : `<span class="sc${low ? ' hot' : ''}">${s}<small style="font-size:10px;color:var(--dim)">/10</small></span>`}</div>
+  <div class="t">${esc(p.title)}</div><div class="gv">gives ${esc(p.gives)}</div>
+  <div class="bar ${low ? 'lo' : 's'}"><i data-w="${s != null ? s * 10 : 0}"></i></div>
+  <div class="bar o"><i data-w="${Math.min(100, a / t * 100)}"></i></div>
+  <div class="ft"><span>${a}/${t} ans</span><span>${esc(ago(p.updated))}</span></div></div>`;
+}).join('') || empty('No pillars found in the vault.');
+
+// ---- 168 hours ----
+const planTot = budget.reduce((a, b) => a + (num(b.hours) || 0), 0);
+const hasAct = budget.some(b => num(b.actual) != null);
+const actTot = budget.reduce((a, b) => a + (num(b.actual) || 0), 0);
+const maxH = Math.max(1, ...budget.map(b => Math.max(num(b.hours) || 0, num(b.actual) || 0)));
+$('h-sum').textContent = budget.length ? `${fmt1(planTot)}h plan${hasAct ? ` · ${fmt1(actTot)}h logged` : ''}` : '';
+$('hrs').innerHTML = budget.length ? budget.map(b => {
+  const h = num(b.hours) || 0, ac = num(b.actual);
+  const gap = ac != null && h > 0 ? Math.abs(ac - h) > h * .25 : (ac != null && ac > 0 && h === 0);
+  const diff = ac != null ? ac - h : null;
+  return `<div class="hr${gap ? ' gap' : ''}"><span class="n" title="${esc(b.name)}">${esc(nice(b.name))}</span><div class="tr"><i class="pl" data-w="${h / maxH * 100}"></i>${ac != null ? `<i class="ac" data-w="${ac / maxH * 100}"></i>` : ''}</div><span class="d">${ac != null ? `${fmt1(ac)}<small>/${fmt1(h)}h</small> ${diff >= 0 ? '+' : ''}${fmt1(diff)}` : `<small>—/${fmt1(h)}h</small>`}</span></div>`;
+}).join('') + (hasAct ? '' : empty('No actual week logged yet. Say <i>"log my week"</i> on Sunday and the actual bars appear here.')) + (planTot && Math.round(planTot) !== 168 ? `<div class="k" style="margin-top:4px">plan adds up to ${fmt1(planTot)}h, not 168</div>` : '')
+  : empty('No 168-hour budget yet. Say <i>"plan my 168 hours"</i> to split your week.');
+
+// ---- journal sparkline ----
+(() => {
+  const pts = [];
+  for (let i = 29; i >= 0; i--) { const d = new Date((T - i) * 864e5).toISOString().slice(0, 10); const e = num(J[d]); pts.push({d, e: e && e > 0 ? e : null, has: d in J}); }
+  const vals = pts.filter(p => p.e != null), entries = pts.filter(p => p.has).length;
+  $('j-sum').textContent = entries ? `${entries}/30 days journaled` : '';
+  if (!vals.length) { $('journal').innerHTML = empty(entries ? 'Entries found, but no energy scores recorded. Mention your energy 1-10 when you journal.' : 'No journal entries in the last 30 days. Say <i>"journal for today"</i> and tell your clone how your day went.'); return; }
+  const av = vals.reduce((a, p) => a + p.e, 0) / vals.length;
+  const W = 300, H = 92, x = i => 4 + i * (W - 8) / 29, y = e => H - 6 - (e - 1) / 9 * (H - 14);
+  let path = '', area = '', seg = [];
+  const flush = () => { if (seg.length) { path += 'M' + seg.map(p => p.join(' ')).join('L'); if (seg.length > 1) area += `M${seg[0][0]} ${H}L` + seg.map(p => p.join(' ')).join('L') + `L${seg[seg.length - 1][0]} ${H}Z`; } seg = []; };
+  pts.forEach((p, i) => { if (p.e == null) flush(); else seg.push([x(i).toFixed(1), y(p.e).toFixed(1)]); }); flush();
+  const dots = pts.map((p, i) => p.e != null ? `<circle cx="${x(i).toFixed(1)}" cy="${y(p.e).toFixed(1)}" r="${i === 29 ? 3 : 1.6}" fill="${p.e <= 4 ? '#f3b05a' : '#8fb4ff'}"><title>${esc(p.d)} · energy ${p.e}</title></circle>` : `<circle cx="${x(i).toFixed(1)}" cy="${H - 2}" r="1" fill="#3a4560"><title>${esc(p.d)} · ${p.has ? 'no energy' : 'no entry'}</title></circle>`).join('');
+  const lj = D.last_journal && D.last_journal.date ? D.last_journal : null;
+  const last = vals[vals.length - 1];
+  $('journal').innerHTML = `<div class="big"><b>${last.e}</b><span>latest · avg ${fmt1(av)} · ${vals.filter(v => v.e <= 4).length} low days</span></div>
+  <svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Energy over 30 days">
+   <defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb4ff" stop-opacity=".35"/><stop offset="1" stop-color="#8fb4ff" stop-opacity="0"/></linearGradient></defs>
+   <line x1="0" x2="${W}" y1="${y(5).toFixed(1)}" y2="${y(5).toFixed(1)}" stroke="rgba(160,180,230,.15)" stroke-dasharray="2 4"/>
+   <path d="${area}" fill="url(#ga)" class="sa"/><path d="${path}" fill="none" stroke="#8fb4ff" stroke-width="1.6" stroke-linejoin="round" vector-effect="non-scaling-stroke" class="sl" pathLength="1"/>${dots}</svg>
+  <div class="legend" style="justify-content:space-between;margin-top:4px"><span>${esc(pts[0].d.slice(5))}</span><span>dashed = 5/10</span><span>${esc(pts[29].d.slice(5))}</span></div>
+  ${lj ? `<div class="ex"><b>${esc(lj.date)}${num(lj.energy) ? ' · energy ' + lj.energy : ''}</b>${esc(lj.excerpt)}</div>` : ''}`;
+  const sl = document.querySelector('.sl');
+  if (sl && !RM) { sl.style.strokeDasharray = '1'; sl.style.strokeDashoffset = '1'; sl.style.transition = 'stroke-dashoffset 1s ease-out'; requestAnimationFrame(() => requestAnimationFrame(() => sl.style.strokeDashoffset = '0')); }
+})();
+
+// ---- people due ----
+$('d-sum').textContent = due.length ? `${due.length} to reach` : '';
+$('due').innerHTML = due.length ? due.slice().sort((a, b) => (num(b.days_since) ?? 1e4) - (num(a.days_since) ?? 1e4)).slice(0, 8).map(p => {
+  const ds = num(p.days_since);
+  return `<div class="row"><span>${esc(p.name)}<span class="tag">${esc(p.circle)}</span></span><small class="${ds != null && ds > 60 ? 'hot' : ''}">${ds != null ? ds + 'd since' : 'never logged'}</small></div>`;
+}).join('') + (due.length > 8 ? `<div class="k" style="margin-top:3px">+${due.length - 8} more</div>` : '')
+  : empty(D.people_total ? 'Nobody due right now. Everyone in your circles is up to date.' : 'No people yet. Tell your clone about someone you met (<i>"I had lunch with…"</i>) to start your Rolodex.');
+
+// ---- deals ----
+$('deal-sum').textContent = deals.length ? `${deals.length} open` : '';
+$('deals').innerHTML = deals.length ? deals.slice().sort((a, b) => (day(a.decide_by) ?? 1e9) - (day(b.decide_by) ?? 1e9)).map(d => {
+  const dd = day(d.decide_by), n = dd == null ? null : dd - T;
+  const cls = n == null ? 'none' : n < 0 ? 'over' : n <= 10 ? 'soon' : '';
+  const lab = n == null ? 'no date' : n < 0 ? `${-n}d overdue` : n === 0 ? 'today' : `T−${n}d`;
+  return `<div class="row"><span title="${esc(d.title)}">${esc(d.title)}${d.decide_by ? `<span class="tag">${esc(d.decide_by)}</span>` : ''}</span><span class="cd ${cls}">${lab}</span></div>`;
+}).join('') : empty('No open deals. Describe an opportunity to your clone and it will create a deal card with a decide-by date.');
+
+// ---- milestones ----
+const done = ms.filter(m => m.done).length;
+const pName = id => { const p = P.find(q => pad(q.id) === pad(id)); return p ? p.title.split(' & ')[0] : ''; };
+$('ms-sum').textContent = ms.length ? `${done}/${ms.length} done` : '';
+$('milestones').innerHTML = ms.length ? `<div class="big"><b>${Math.round(done / ms.length * 100)}%</b><span>complete</span></div><div class="bar s" style="margin-bottom:8px"><i data-w="${done / ms.length * 100}"></i></div>` +
+  ms.slice().sort((a, b) => (a.done - b.done)).slice(0, 7).map(m => `<div class="ms${m.done ? ' done' : ''}"><div class="b"></div><div><span>${esc(m.text)}</span><br><small>${[m.pillar ? pad(m.pillar) + ' ' + pName(m.pillar) : '', m.target].filter(Boolean).map(esc).join(' · ')}</small></div></div>`).join('') + (ms.length > 7 ? `<div class="k" style="margin-top:6px">+${ms.length - 7} more</div>` : '')
+  : empty('No milestones yet. They come from your vision board: say <i>"let\'s do onboarding"</i> and start with Identity.');
+
+// ---- motion: bars grow, numbers count up ----
+const bars = document.querySelectorAll('[data-w]');
+const grow = () => bars.forEach(b => b.style.width = b.dataset.w + '%');
+const nums = document.querySelectorAll('[data-n]');
+const setN = k => nums.forEach(e => { if (e.dataset.n === '') return; const v = +e.dataset.n * k, d = +e.dataset.d; e.textContent = d ? v.toFixed(d) : Math.round(v); });
+if (RM) { grow(); setN(1); }
+else {
+  requestAnimationFrame(() => requestAnimationFrame(grow)); setTimeout(grow, 80);
+  setTimeout(() => setN(1), 1100);
+  let t0 = null; const step = ts => { t0 ??= ts; const k = Math.min(1, (ts - t0) / 900); setN(1 - Math.pow(1 - k, 3)); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+</script>
+</body>
+</html>

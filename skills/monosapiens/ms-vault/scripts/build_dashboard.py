@@ -145,7 +145,7 @@ def collect(vault: Path) -> dict:
         total = int(num(meta.get("onboarding_total"), 10)) or 10
         score = meta.get("score")
         pillars.append({
-            "id": str(meta.get("pillar", folder.name[:2])),
+            "id": str(meta.get("pillar", folder.name[:2])).zfill(2),
             "folder": folder.name,
             "title": meta.get("title", folder.name),
             "gives": meta.get("gives", ""),
@@ -259,6 +259,41 @@ def collect(vault: Path) -> dict:
 
     inbox = len([p for p in (vault / "inbox").glob("*") if p.is_file()])
 
+    # north star declarations, grouped by pillar heading
+    north_star = []
+    _, nb = read(vault / "00-core" / "north-star.md")
+    section = ""
+    for line in nb.splitlines():
+        h = re.match(r"^##\s+(.+)$", line)
+        if h:
+            section = h.group(1).strip()
+            continue
+        m = re.match(r"^\s*[-*]\s+(.+)$", line)
+        if m and section:
+            north_star.append({"area": section, "text": m.group(1).strip()})
+
+    # season focus
+    focus = []
+    _, sb = read(vault / "00-core" / "current-season.md")
+    fm = re.search(r"##\s*Focus this season[^\n]*\n(.*?)(?=^#{1,6}\s|\Z)", sb, flags=re.S | re.M)
+    if fm:
+        for line in fm.group(1).splitlines():
+            t = line.strip()
+            if not t or t[0] in "#|>" or t.startswith("---"):
+                continue
+            t = re.sub(r"^(?:[-*+]|\d+[.)])\s*(?:\[[ xX]\]\s*)?", "", t).strip()
+            if t:
+                focus.append(t)
+        focus = focus[:5]
+
+    # latest journal entry
+    last_journal = {}
+    jfiles = sorted((vault / "journal").rglob("*.md"))
+    if jfiles:
+        jm, jb = read(jfiles[-1])
+        text = re.sub(r"^#.*$", "", jb, flags=re.M).strip()
+        last_journal = {"date": jfiles[-1].stem[:10], "energy": jm.get("energy"), "excerpt": text[:280]}
+
     return {
         "built": dt.datetime.now().strftime("%a %d %b %Y, %H:%M"),
         "today": today.isoformat(),
@@ -281,239 +316,92 @@ def collect(vault: Path) -> dict:
         "setup": (profile.get("setup") or {}).get("status", "not-started") if isinstance(profile.get("setup"), dict) else "not-started",
         "recent": recent,
         "inbox": inbox,
+        "north_star": north_star,
+        "focus": focus,
+        "last_journal": last_journal,
+        "dashboard": str(profile.get("dashboard") or "wheel"),
+        "demo": False,
     }
 
 
 # ---------- page ----------
 
-PAGE = r"""<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mono Sapiens</title>
-<style>
-:root{--bg:#0f1011;--card:#16181a;--card2:#1b1e20;--line:#2b2f31;--ink:#eceeea;--muted:#9a9f9c;--dim:#666b69;--accent:#e8ebe6;--warm:#e0b46a;--good:#8fc79a;--mono:ui-monospace,SFMono-Regular,Menlo,monospace;--sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans)}
-body{padding:22px clamp(14px,3vw,34px) 34px}
-.wrap{max-width:1180px;margin:0 auto}
-header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:16px}
-.k{font:10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
-h1{margin:6px 0 0;font-size:clamp(26px,4vw,40px);letter-spacing:-.045em;font-weight:560}
-.meta{display:flex;gap:18px;flex-wrap:wrap}
-.meta div{font:11px var(--mono);color:var(--muted)}.meta b{display:block;color:var(--ink);font-weight:500;font-size:13px;margin-top:3px}
-.banner{margin-top:16px;border:1px solid #4a4030;background:#1d1a14;color:#ead7b0;padding:12px 14px;border-radius:6px;font-size:13px;line-height:1.5}
-.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:16px;margin-top:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;min-width:0}
-.card h2{margin:0 0 12px;font-size:13px;font-weight:540;display:flex;justify-content:space-between;align-items:center}
-.card h2 span{font:10px var(--mono);color:var(--dim);font-weight:400}
-.wheelbox{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:14px;align-items:center}
-svg.wheel{width:100%;height:auto;max-height:440px;display:block}
-.wedge{cursor:pointer;transition:opacity .2s}
-.wedge:hover{opacity:.85}
-.detail .t{font-size:18px;font-weight:540;letter-spacing:-.02em;margin:4px 0 6px}
-.detail p{color:var(--muted);font-size:12.5px;line-height:1.55;margin:0 0 12px}
-.stat{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:8px 0;font:11.5px var(--mono);color:var(--muted)}
-.stat b{color:var(--ink);font-weight:500}
-.bar{height:5px;background:var(--card2);border-radius:3px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
-.list{display:flex;flex-direction:column;gap:6px}
-.row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:9px 10px;background:var(--card2);border-radius:6px;font-size:12.5px}
-.row small{font:10.5px var(--mono);color:var(--muted);white-space:nowrap}
-.empty{color:var(--dim);font-size:12px;line-height:1.5;padding:10px;border:1px dashed var(--line);border-radius:6px}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
-.budget{display:flex;height:26px;border-radius:5px;overflow:hidden;margin:6px 0 10px}
-.budget i{display:block;height:100%;transition:flex-grow 1s}
-.legend{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
-.legend div{display:flex;align-items:center;gap:7px;font:10.5px var(--mono);color:var(--muted)}
-.legend span{width:8px;height:8px;border-radius:2px;display:inline-block}
-.heat{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}
-.heat .col{display:grid;grid-template-rows:repeat(7,1fr);gap:3px}
-.heat i{aspect-ratio:1;border-radius:2px;background:var(--card2)}
-.pills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
-.pill{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:11px;cursor:pointer;transition:border-color .2s}
-.pill:hover,.pill.on{border-color:#7d837f}
-.pill .n{font:10px var(--mono);color:var(--dim)}.pill .t{font-size:12.5px;font-weight:520;margin:3px 0 7px}
-.pill .g{font:10px var(--mono);color:var(--muted)}
-.ms{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;padding:7px 0;border-top:1px solid var(--line)}
-.ms .b{width:13px;height:13px;border:1px solid var(--muted);border-radius:3px;flex:none;margin-top:2px}
-.ms.done .b{background:var(--good);border-color:var(--good)}.ms.done span{color:var(--dim);text-decoration:line-through}
-footer{margin-top:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:10.5px var(--mono);color:var(--dim)}
-@media(max-width:900px){.grid{grid-template-columns:1fr}.three{grid-template-columns:1fr}.pills{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:620px){.wheelbox{grid-template-columns:1fr}.pills{grid-template-columns:repeat(2,1fr)}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-</style>
-</head>
-<body>
-<div class="wrap">
-<header>
-  <div><div class="k">Mono Sapiens · life OS</div><h1 id="hello">Your clone</h1></div>
-  <div class="meta">
-    <div>Season<b id="m-season">—</b></div>
-    <div>Onboarding<b id="m-onb">—</b></div>
-    <div>Journal streak<b id="m-streak">—</b></div>
-    <div>Vault<b id="m-ver">—</b></div>
-  </div>
-</header>
-<div id="banner"></div>
+DASHBOARDS = [
+    # id, name, one-line pitch
+    ("wheel", "Flywheel", "The 12 pillars as one wheel: score, onboarding, today."),
+    ("command", "Command Center", "Dense dark control room: every number at a glance."),
+    ("today", "Today", "A calm daily front door: agenda, people, one move."),
+    ("constellation", "Constellation", "Your life as a star map of linked nodes."),
+    ("journey", "Journey", "Season and milestones on a road to your north star."),
+    ("vision", "Vision Board", "Your declarations as a mood-board wall."),
+    ("scorecard", "Scorecard", "A printable report card of all 12 pillars."),
+    ("quest", "Quest", "Your life as an RPG character sheet: stats, XP, quests."),
+    ("garden", "Garden", "Each pillar a plant that grows as you tend it."),
+    ("broadsheet", "Broadsheet", "Your life as this morning's newspaper."),
+]
 
-<div class="grid">
-  <section class="card">
-    <h2>The 12-pillar flywheel <span>wedge = your score · ring = onboarding</span></h2>
-    <div class="wheelbox">
-      <svg class="wheel" id="wheel" viewBox="-220 -220 440 440" role="img" aria-label="Twelve pillar wheel"></svg>
-      <div class="detail" id="detail"></div>
-    </div>
-  </section>
-  <section class="card">
-    <h2>Today <span id="today"></span></h2>
-    <div class="k" style="margin-bottom:7px">People to reach</div>
-    <div class="list" id="due"></div>
-    <div class="k" style="margin:14px 0 7px">Birthdays in the next 30 days</div>
-    <div class="list" id="bdays"></div>
-    <div class="k" style="margin:14px 0 7px">Open deals</div>
-    <div class="list" id="deals"></div>
-  </section>
-</div>
 
-<div class="pills" id="pills"></div>
+def templates_dir() -> Path:
+    """Templates ship next to this script (skill copy) or in the vault's .system copy."""
+    here = Path(__file__).resolve().parent
+    for cand in (here.parent / "dashboards", here / "dashboards"):
+        if cand.is_dir():
+            return cand
+    return here.parent / "dashboards"
 
-<div class="three">
-  <section class="card"><h2>168-hour week <span id="b-total"></span></h2><div class="budget" id="budget"></div><div class="legend" id="legend"></div></section>
-  <section class="card"><h2>Milestones <span id="ms-count"></span></h2><div id="milestones"></div></section>
-  <section class="card"><h2>Journal · 12 weeks <span id="j-count"></span></h2><div class="heat" id="heat"></div>
-    <div class="k" style="margin:16px 0 7px">Recently changed</div><div class="list" id="recent"></div></section>
-</div>
 
-<footer><span id="built"></span><span>Private. Built from files on this computer. Nothing here is sent anywhere.</span></footer>
-</div>
+def render(tpl: Path, data: dict) -> str:
+    payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    return tpl.read_text(encoding="utf-8").replace("__DATA__", payload)
 
-<script>
-const D = __DATA__;
-const $ = id => document.getElementById(id);
-const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const palette = ['#d9dcd7','#bfc4c0','#a6aca8','#8e9590','#e0b46a','#c99f5e','#b08a52','#8fc79a','#7bb087','#699a75','#9db4d6','#8399bb'];
 
-$('hello').textContent = D.alias ? D.alias + "'s clone" : 'Your clone';
-$('m-season').textContent = D.season || 'not set';
-const answered = D.pillars.reduce((a,p)=>a+p.answered,0), total = D.pillars.reduce((a,p)=>a+p.total,0);
-$('m-onb').textContent = `${answered}/${total} answers`;
-$('m-streak').textContent = D.streak + (D.streak === 1 ? ' day' : ' days');
-$('m-ver').textContent = 'v' + D.vault_version;
-$('today').textContent = new Date(D.today).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});
-$('built').textContent = 'Built ' + D.built + (D.inbox ? ` · ${D.inbox} item(s) in inbox to sort` : '');
-if (D.setup !== 'done') {
-  $('banner').innerHTML = `<div class="banner"><b>Setup not finished.</b> Say <i>"set me up"</i> to your Mono Sapiens: vault, Telegram, Google Calendar and check-ins, about 15 minutes.</div>`;
-} else if (D.onboarding !== 'done') {
-  $('banner').innerHTML = `<div class="banner"><b>Onboarding ${D.onboarding === 'in-progress' ? 'in progress' : 'not started'}.</b> Say <i>"let's do onboarding"</i> to your Mono Sapiens. Start with any pillar; each answer fills the ring around the wheel.</div>`;
-}
-
-// ---- wheel ----
-const svg = $('wheel'), NS = 'http://www.w3.org/2000/svg', N = D.pillars.length || 12;
-const R0 = 46, R1 = 168, RING = 180;
-function arc(r0, r1, a0, a1){
-  const p = (r,a)=>[r*Math.cos(a), r*Math.sin(a)];
-  const [x0,y0]=p(r1,a0),[x1,y1]=p(r1,a1),[x2,y2]=p(r0,a1),[x3,y3]=p(r0,a0), big = a1-a0>Math.PI?1:0;
-  return `M${x0} ${y0}A${r1} ${r1} 0 ${big} 1 ${x1} ${y1}L${x2} ${y2}A${r0} ${r0} 0 ${big} 0 ${x3} ${y3}Z`;
-}
-function el(tag, attrs){ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); return e; }
-for (let i=1;i<=5;i++) svg.appendChild(el('circle',{r:R0+(R1-R0)*i/5,fill:'none',stroke:'#24282a','stroke-width':1}));
-const wedges = [];
-D.pillars.forEach((p,i)=>{
-  const gap=.012, a0=-Math.PI/2+i*2*Math.PI/N+gap, a1=-Math.PI/2+(i+1)*2*Math.PI/N-gap, mid=(a0+a1)/2;
-  const g = el('g',{class:'wedge'});
-  g.appendChild(el('path',{d:arc(R0,R1,a0,a1),fill:'#191c1e'}));
-  const fill = el('path',{fill:palette[i%12],opacity:p.score==null?.28:.9});
-  g.appendChild(fill);
-  g.appendChild(el('path',{d:arc(RING,RING+7,a0,a1),fill:'#262a2c'}));
-  const ring = el('path',{fill:'#eceeea'});
-  g.appendChild(ring);
-  const lx=(R1+34)*Math.cos(mid), ly=(R1+34)*Math.sin(mid);
-  const t = el('text',{x:lx,y:ly+3,'text-anchor':'middle',fill:'#9a9f9c','font-size':10,'font-family':'ui-monospace,Menlo,monospace'});
-  t.textContent = p.id; g.appendChild(t);
-  g.addEventListener('click',()=>select(i));
-  svg.appendChild(g);
-  const target = p.score!=null ? Math.max(.05,Math.min(1,p.score/10)) : Math.max(.08,p.filled/Math.max(1,p.notes)*.6);
-  wedges.push({fill,ring,a0,a1,target,onb:Math.min(1,p.answered/p.total)});
-});
-const hub = el('circle',{r:R0-6,fill:'#121415',stroke:'#2b2f31'}); svg.appendChild(hub);
-const ht = el('text',{y:-2,'text-anchor':'middle',fill:'#eceeea','font-size':17,'font-weight':560}); ht.textContent=Math.round(answered/Math.max(1,total)*100)+'%'; svg.appendChild(ht);
-const hs = el('text',{y:13,'text-anchor':'middle',fill:'#666b69','font-size':8,'font-family':'ui-monospace,Menlo,monospace'}); hs.textContent='ONBOARDED'; svg.appendChild(hs);
-let start=null;
-function tick(ts){ start??=ts; const k=Math.min(1,(ts-start)/1100), e=1-Math.pow(1-k,3);
-  wedges.forEach((w,i)=>{ const kk=Math.max(0,Math.min(1,e*1.25-i*.02));
-    w.fill.setAttribute('d',arc(R0,R0+(R1-R0)*w.target*kk,w.a0,w.a1));
-    const a1=w.a0+(w.a1-w.a0)*Math.max(.0001,w.onb*kk); w.ring.setAttribute('d',arc(RING,RING+7,w.a0,a1)); });
-  if(k<1) requestAnimationFrame(tick); }
-requestAnimationFrame(tick);
-
-function select(i){
-  const p = D.pillars[i]; if(!p) return;
-  document.querySelectorAll('.pill').forEach((x,j)=>x.classList.toggle('on',j===i));
-  const pct = Math.round(p.answered/p.total*100);
-  $('detail').innerHTML = `<div class="k">Pillar ${esc(p.id)} · gives ${esc(p.gives)}</div>
-    <div class="t">${esc(p.title)}</div><p>${esc(p.governs)}</p>
-    <div class="stat"><span>Your score</span><b>${p.score==null?'not rated':p.score+'/10'}</b></div>
-    <div class="stat"><span>Onboarding</span><b>${p.answered}/${p.total}</b></div>
-    <div class="bar"><i id="pb"></i></div>
-    <div class="stat" style="margin-top:8px"><span>Notes with content</span><b>${p.filled}/${p.notes}</b></div>
-    <div class="stat"><span>Last touched</span><b>${esc(p.updated||'—')}</b></div>
-    <div class="stat"><span>Folder</span><b>${esc(p.folder)}/</b></div>`;
-  requestAnimationFrame(()=>{ const b=$('pb'); if(b) b.style.width=pct+'%'; });
-}
-
-// ---- pills ----
-$('pills').innerHTML = D.pillars.map((p,i)=>`<div class="pill" data-i="${i}"><div class="n">${esc(p.id)} · ${esc(p.gives)}</div><div class="t">${esc(p.title)}</div><div class="g">${p.answered}/${p.total} answered${p.score!=null?' · '+p.score+'/10':''}</div><div class="bar"><i style="width:${Math.round(p.answered/p.total*100)}%"></i></div></div>`).join('');
-document.querySelectorAll('.pill').forEach(x=>x.addEventListener('click',()=>select(+x.dataset.i)));
-select(0);
-
-// ---- today ----
-const empty = msg => `<div class="empty">${msg}</div>`;
-$('due').innerHTML = D.due.length ? D.due.map(p=>`<div class="row"><span>${esc(p.name)} <small>· ${esc(p.circle)}</small></span><small>${p.days_since!=null?p.days_since+' days since':'never logged'}</small></div>`).join('') : empty(D.people_total? 'Nobody due this week.' : 'No people yet. Tell your clone about someone you met and it will start your Rolodex.');
-$('bdays').innerHTML = D.birthdays.length ? D.birthdays.map(b=>`<div class="row"><span>${esc(b.name)}</span><small>${b.in_days===0?'today':'in '+b.in_days+' days'}</small></div>`).join('') : empty('None in the next 30 days.');
-$('deals').innerHTML = D.deals.length ? D.deals.map(d=>`<div class="row"><span>${esc(d.title)}</span><small>${d.decide_by?'decide by '+esc(d.decide_by):'open'}</small></div>`).join('') : empty('No open deals. Describe an opportunity to your clone to create a deal card.');
-
-// ---- 168 ----
-const tot = D.budget.reduce((a,b)=>a+b.hours,0);
-$('b-total').textContent = tot ? `${tot}/168 h planned` : '';
-$('budget').innerHTML = D.budget.map((b,i)=>`<i title="${esc(b.name)}: ${b.hours}h" style="flex-grow:${b.hours};background:${palette[(i*5)%12]}"></i>`).join('') || '';
-$('legend').innerHTML = D.budget.map((b,i)=>`<div><span style="background:${palette[(i*5)%12]}"></span>${esc(b.name)} ${b.actual!=null?`<b style="color:${Math.abs(b.actual-b.hours)>b.hours*0.25?'var(--warm)':'var(--ink)'}">${b.actual}</b>/`:''}${b.hours}h</div>`).join('');
-if (D.actual_week) $('b-total').textContent += ` · actual ${D.actual_week}`;
-if (tot && tot!==168) $('legend').insertAdjacentHTML('afterend', `<div class="empty" style="margin-top:10px">Planned hours add up to ${tot}, not 168.</div>`);
-
-// ---- milestones ----
-const done = D.milestones.filter(m=>m.done).length;
-$('ms-count').textContent = D.milestones.length ? `${done}/${D.milestones.length} done` : '';
-$('milestones').innerHTML = D.milestones.length ? D.milestones.slice(0,9).map(m=>`<div class="ms ${m.done?'done':''}"><div class="b"></div><span>${esc(m.text)}${m.target?` <small style="color:var(--dim);font-family:var(--mono);font-size:10px">· ${esc(m.target)}</small>`:''}</span></div>`).join('') : empty('No milestones yet. They come from your vision board during the identity round of onboarding.');
-
-// ---- journal heatmap ----
-const today = new Date(D.today+'T00:00:00'); const start0 = new Date(today); start0.setDate(start0.getDate()-83-((today.getDay()+6)%7)+6);
-let cols=''; let count=0;
-for(let w=0;w<12;w++){ let c='<div class="col">';
-  for(let d=0;d<7;d++){ const dd=new Date(start0); dd.setDate(start0.getDate()+w*7+d); const key=dd.toISOString().slice(0,10);
-    const has = key in D.journal; if(has) count++;
-    const e = has ? Math.max(.35, (D.journal[key]||6)/10) : 0;
-    c+=`<i title="${key}${has?' · energy '+(D.journal[key]||'—'):''}" style="${has?`background:rgba(143,199,154,${e})`:''}"></i>`; }
-  cols+=c+'</div>'; }
-$('heat').innerHTML = cols; $('j-count').textContent = count+' entries';
-
-$('recent').innerHTML = D.recent.map(r=>`<div class="row"><span style="font:11px var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.path)}</span><small>${esc(r.when)}</small></div>`).join('');
-</script>
-</body>
-</html>
-"""
-
+def gallery(data: dict, available: list, chosen: str) -> str:
+    cards = []
+    for did, name, pitch in DASHBOARDS:
+        if did not in available:
+            continue
+        cur = ' <em>current</em>' if did == chosen else ''
+        cards.append(
+            f'<a class="c{" on" if did == chosen else ""}" href="{did}.html">'
+            f'<div class="t"><iframe src="{did}.html" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>'
+            f'<div class="m"><b>{html.escape(name)}{cur}</b><span>{html.escape(pitch)}</span>'
+            f'<code>say: "use the {html.escape(name)} dashboard"</code></div></a>'
+        )
+    css = """:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;background:#0e0f10;color:#ecedea;font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:28px clamp(14px,3vw,36px)}
+h1{font-size:28px;letter-spacing:-.03em;margin:0 0 6px}p{color:#9a9e9b;margin:0 0 22px;max-width:680px;line-height:1.5}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.c{display:block;text-decoration:none;color:inherit;border:1px solid #2a2e30;border-radius:12px;overflow:hidden;background:#151718;transition:border-color .2s,transform .2s}
+.c:hover{border-color:#7e8480;transform:translateY(-2px)}.c.on{border-color:#e0b46a}
+.t{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0b0c0d}
+.t iframe{position:absolute;top:0;left:0;width:1280px;height:800px;border:0;transform-origin:0 0;pointer-events:none}
+.m{padding:12px 14px;border-top:1px solid #2a2e30}.m b{display:block;margin-bottom:3px}.m em{font-style:normal;font-size:11px;color:#e0b46a;margin-left:6px}
+.m span{color:#9a9e9b;font-size:12.5px}code{display:block;margin-top:8px;font:11px ui-monospace,Menlo,monospace;color:#7a7e7b}"""
+    js = """const fit=()=>document.querySelectorAll('.t').forEach(t=>{const f=t.querySelector('iframe');f.style.transform='scale('+(t.clientWidth/1280)+')'});
+addEventListener('resize',fit);fit();"""
+    return ("<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
+            "<title>Mono Sapiens · choose a dashboard</title><style>" + css + "</style></head><body>"
+            "<h1>Choose your dashboard</h1><p>Same data, ten ways to see it. Click one to open it full size. "
+            "To make one your default, tell your Mono Sapiens which one you want.</p>"
+            "<div class=\"g\">" + "".join(cards) + "</div><script>" + js + "</script></body></html>")
 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--vault", default=os.environ.get("MONOSAPIENS_VAULT", "~/monosapiens"))
     vault = Path(ap.parse_args().vault).expanduser()
     data = collect(vault)
-    out = vault / "dashboard" / "index.html"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
-    out.write_text(PAGE.replace("__DATA__", payload), encoding="utf-8")
-    (vault / "dashboard" / "data.json").write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"Dashboard: {out}")
+    outdir = vault / "dashboard"
+    outdir.mkdir(parents=True, exist_ok=True)
+    tdir = templates_dir()
+    available = [d for d, _, _ in DASHBOARDS if (tdir / f"{d}.html").exists()]
+    chosen = data.get("dashboard") if data.get("dashboard") in available else "wheel"
+    for did in available:
+        (outdir / f"{did}.html").write_text(render(tdir / f"{did}.html", data), encoding="utf-8")
+    if chosen in available:
+        (outdir / "index.html").write_text(render(tdir / f"{chosen}.html", data), encoding="utf-8")
+    (outdir / "gallery.html").write_text(gallery(data, available, chosen), encoding="utf-8")
+    (outdir / "data.json").write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(f"Dashboard: {outdir / 'index.html'} (style: {chosen}; {len(available)} styles, gallery.html)")
     print(f"Pillars: {len(data['pillars'])} · people: {data['people_total']} · deals: {data['deals_total']} · journal entries (84d): {len(data['journal'])}")
 
 
